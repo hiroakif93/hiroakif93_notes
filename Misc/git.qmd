@@ -9,6 +9,7 @@ git init
 git add .
 git commit -m "first commit"
 git remote add server <URL>
+git pull --rebase server main
 git push -u server main
 ```
 
