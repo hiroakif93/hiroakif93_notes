@@ -6,8 +6,9 @@
 
 <meta name="viewport" content="width=device-width, initial-scale=1.0, user-scalable=yes">
 
+<meta name="description" content="Nix for R (rix)">
 
-<title>Unixコマンド – hiroakif93’s Notes</title>
+<title>再現可能な環境構築 – hiroakif93’s Notes</title>
 <style>
 code{white-space: pre-wrap;}
 span.smallcaps{font-variant: small-caps;}
@@ -100,6 +101,10 @@ ul.task-list li input[type="checkbox"] {
     <a class="nav-link" href="../systems/index.html"> 
 <span class="menu-text">Dynamical systems</span></a>
   </li>  
+  <li class="nav-item">
+    <a class="nav-link" href="../Misc/index.html"> 
+<span class="menu-text">Misc</span></a>
+  </li>  
 </ul>
           </div> <!-- /navcollapse -->
             <div class="quarto-navbar-tools">
@@ -112,16 +117,33 @@ ul.task-list li input[type="checkbox"] {
 <!-- sidebar -->
 <!-- margin-sidebar -->
     <div id="quarto-margin-sidebar" class="sidebar margin-sidebar">
-        
-    <div class="quarto-other-links"><h2>Other Links</h2><ul><li><a href="https://hiroakif93.github.io/"><i class="bi bi-link-45deg"></i>Hiroaki Fujita's Website</a></li></ul></div></div>
+        <nav id="TOC" role="doc-toc" class="toc-active">
+    <h2 id="toc-title">On this page</h2>
+   
+  <ul>
+  <li><a href="#rの環境を管理できるツール" id="toc-rの環境を管理できるツール" class="nav-link active" data-scroll-target="#rの環境を管理できるツール">Rの環境を管理できるツール</a>
+  <ul class="collapse">
+  <li><a href="#renv" id="toc-renv" class="nav-link" data-scroll-target="#renv">renv</a></li>
+  <li><a href="#dockerpodman" id="toc-dockerpodman" class="nav-link" data-scroll-target="#dockerpodman">docker/podman</a></li>
+  <li><a href="#rix" id="toc-rix" class="nav-link" data-scroll-target="#rix">rix</a></li>
+  </ul></li>
+  <li><a href="#re-build" id="toc-re-build" class="nav-link" data-scroll-target="#re-build">re-build</a></li>
+  </ul>
+<div class="quarto-other-links"><h2>Other Links</h2><ul><li><a href="https://hiroakif93.github.io/"><i class="bi bi-link-45deg"></i>Hiroaki Fujita's Website</a></li></ul></div></nav>
+    </div>
 <!-- main -->
 <main class="content" id="quarto-document-content">
 
 <header id="title-block-header" class="quarto-title-block default">
 <div class="quarto-title">
-<h1 class="title">Unixコマンド</h1>
+<h1 class="title">再現可能な環境構築</h1>
 </div>
 
+<div>
+  <div class="description">
+    Nix for R (rix)
+  </div>
+</div>
 
 
 <div class="quarto-title-meta">
@@ -136,29 +158,67 @@ ul.task-list li input[type="checkbox"] {
 </header>
 
 
+<section id="rの環境を管理できるツール" class="level2">
+<h2 data-anchor-id="rの環境を管理できるツール">Rの環境を管理できるツール</h2>
 <table class="caption-top table">
-<colgroup>
-<col style="width: 33%">
-<col style="width: 33%">
-<col style="width: 33%">
-</colgroup>
 <thead>
 <tr class="header">
-<th style="text-align: left;">コマンド</th>
-<th style="text-align: left;">説明</th>
-<th style="text-align: left;">例</th>
+<th style="text-align: left;">名前</th>
+<th style="text-align: left;">主な役割</th>
+<th style="text-align: left;">弱点</th>
 </tr>
 </thead>
 <tbody>
 <tr class="odd">
-<td style="text-align: left;">scp</td>
-<td style="text-align: left;">サーバーからのファイルをダウンロード</td>
-<td style="text-align: left;">scp ユーザ名@サーバのホスト名:ファイル名 ローカルのフォルダ</td>
+<td style="text-align: left;">renv</td>
+<td style="text-align: left;">- パッケージのバージョン管理</td>
+<td style="text-align: left;">R本体のバージョン管理</td>
+</tr>
+<tr class="even">
+<td style="text-align: left;">docker</td>
+<td style="text-align: left;">R本体のバージョン管理</td>
+<td style="text-align: left;">マシンのフルスペックを活用できない</td>
+</tr>
+<tr class="odd">
+<td style="text-align: left;">rix</td>
+<td style="text-align: left;">R本体とパッケージのバージョン管理</td>
+<td style="text-align: left;">学習コストが高い</td>
 </tr>
 </tbody>
 </table>
+<section id="renv" class="level3">
+<h3 data-anchor-id="renv">renv</h3>
+<p>Rの環境管理に使われる定番のRパッケージ.<br>
+- そのプロジェクトで使われたRパッケージとそのバージョンをlockファイルに記録 別環境下で、lockファイル内のバージョンをインストール可能. - R本体とパッケージが依存するプログラムは管理できない.</p>
+</section>
+<section id="dockerpodman" class="level3">
+<h3 data-anchor-id="dockerpodman">docker/podman</h3>
+<ul>
+<li>コンテナと呼ばれる仮想環境(仮想のPC)を、一から構築. そのため、柔軟にR本体とそれが動く背後の環境も管理可能. renvと併用することで、バージョン管理も可能.</li>
+<li>ファイルサイズを圧迫しがちなのと学習コストが少し高いが、柔軟性は一番高い</li>
+</ul>
+</section>
+<section id="rix" class="level3">
+<h3 data-anchor-id="rix">rix</h3>
+<ul>
+<li>Nixと呼ばれる環境管理プログラムを使ったRパッケージ.</li>
+<li>Rのパッケージが依存する環境を、各バージョンごとに用意してやる完全に依存関係が独立した環境をつくる.</li>
+<li>その分、インストールできる環境がrixの管理者依存になるが、不都合がないくらい充実したパッケージが用意されている.</li>
+</ul>
+</section>
+</section>
+<section id="re-build" class="level1">
+<h1>re-build</h1>
+<ol type="1">
+<li>rm -f default.nix .Rprofile result</li>
+<li>Rscript _setup.R</li>
+<li>direnv allow direnv reload</li>
+<li>nix-build</li>
+<li>positron .</li>
+</ol>
 
 
+</section>
 
 </main> <!-- /main -->
 </div> <!-- /content -->

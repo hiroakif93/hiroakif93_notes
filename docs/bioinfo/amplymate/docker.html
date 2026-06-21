@@ -1,0 +1,312 @@
+<!DOCTYPE html>
+<html xmlns="http://www.w3.org/1999/xhtml" lang="en" xml:lang="en"><head>
+
+<meta charset="utf-8">
+<meta name="generator" content="quarto-1.5.57">
+
+<meta name="viewport" content="width=device-width, initial-scale=1.0, user-scalable=yes">
+
+
+<title>Docker – hiroakif93’s Notes</title>
+<style>
+code{white-space: pre-wrap;}
+span.smallcaps{font-variant: small-caps;}
+div.columns{display: flex; gap: min(4vw, 1.5em);}
+div.column{flex: auto; overflow-x: auto;}
+div.hanging-indent{margin-left: 1.5em; text-indent: -1.5em;}
+ul.task-list{list-style: none;}
+ul.task-list li input[type="checkbox"] {
+  width: 0.8em;
+  margin: 0 0.8em 0.2em -1em; /* quarto-specific, see https://github.com/quarto-dev/quarto-cli/issues/4556 */ 
+  vertical-align: middle;
+}
+/* CSS for syntax highlighting */
+pre > code.sourceCode { white-space: pre; position: relative; }
+pre > code.sourceCode > span { line-height: 1.25; }
+pre > code.sourceCode > span:empty { height: 1.2em; }
+.sourceCode { overflow: visible; }
+code.sourceCode > span { color: inherit; text-decoration: inherit; }
+div.sourceCode { margin: 1em 0; }
+pre.sourceCode { margin: 0; }
+@media screen {
+div.sourceCode { overflow: auto; }
+}
+@media print {
+pre > code.sourceCode { white-space: pre-wrap; }
+pre > code.sourceCode > span { display: inline-block; text-indent: -5em; padding-left: 5em; }
+}
+pre.numberSource code
+  { counter-reset: source-line 0; }
+pre.numberSource code > span
+  { position: relative; left: -4em; counter-increment: source-line; }
+pre.numberSource code > span > a:first-child::before
+  { content: counter(source-line);
+    position: relative; left: -1em; text-align: right; vertical-align: baseline;
+    border: none; display: inline-block;
+    -webkit-touch-callout: none; -webkit-user-select: none;
+    -khtml-user-select: none; -moz-user-select: none;
+    -ms-user-select: none; user-select: none;
+    padding: 0 4px; width: 4em;
+  }
+pre.numberSource { margin-left: 3em;  padding-left: 4px; }
+div.sourceCode
+  {   }
+@media screen {
+pre > code.sourceCode > span > a:first-child::before { text-decoration: underline; }
+}
+</style>
+
+
+<script src="../../site_libs/quarto-nav/quarto-nav.js"></script>
+<script src="../../site_libs/quarto-nav/headroom.min.js"></script>
+<script src="../../site_libs/clipboard/clipboard.min.js"></script>
+<script src="../../site_libs/quarto-search/autocomplete.umd.js"></script>
+<script src="../../site_libs/quarto-search/fuse.min.js"></script>
+<script src="../../site_libs/quarto-search/quarto-search.js"></script>
+<meta name="quarto:offset" content="../../">
+<script src="../../site_libs/quarto-html/quarto.js"></script>
+<script src="../../site_libs/quarto-html/popper.min.js"></script>
+<script src="../../site_libs/bootstrap/bootstrap.min.js"></script>
+<link href="../../site_libs/bootstrap/bootstrap-icons.css" rel="stylesheet">
+<link href="../../site_libs/bootstrap/bootstrap.min.css" rel="stylesheet" id="quarto-bootstrap" data-mode="light">
+<script id="quarto-search-options" type="application/json">{
+  "location": "navbar",
+  "copy-button": false,
+  "collapse-after": 3,
+  "panel-placement": "end",
+  "type": "overlay",
+  "limit": 50,
+  "keyboard-shortcut": [
+    "f",
+    "/",
+    "s"
+  ],
+  "show-item-context": false,
+  "language": {
+    "search-no-results-text": "No results",
+    "search-matching-documents-text": "matching documents",
+    "search-copy-link-title": "Copy link to search",
+    "search-hide-matches-text": "Hide additional matches",
+    "search-more-match-text": "more match in this document",
+    "search-more-matches-text": "more matches in this document",
+    "search-clear-button-title": "Clear",
+    "search-text-placeholder": "",
+    "search-detached-cancel-button-title": "Cancel",
+    "search-submit-button-title": "Submit",
+    "search-label": "Search"
+  }
+}</script>
+
+
+<link rel="stylesheet" href="../../styles.css">
+</head>
+
+<body class="nav-fixed">
+
+<div id="quarto-search-results"></div>
+  <header id="quarto-header" class="headroom fixed-top">
+    <nav class="navbar navbar-expand-lg " data-bs-theme="dark">
+      <div class="navbar-container container-fluid">
+      <div class="navbar-brand-container mx-auto">
+    <a class="navbar-brand" href="../../index.html">
+    <span class="navbar-title">hiroakif93’s Notes</span>
+    </a>
+  </div>
+            <div id="quarto-search" class="" title="Search"></div>
+          <button class="navbar-toggler" type="button" data-bs-toggle="collapse" data-bs-target="#navbarCollapse" aria-controls="navbarCollapse" role="menu" aria-expanded="false" aria-label="Toggle navigation" onclick="if (window.quartoToggleHeadroom) { window.quartoToggleHeadroom(); }">
+  <span class="navbar-toggler-icon"></span>
+</button>
+          <div class="collapse navbar-collapse" id="navbarCollapse">
+            <ul class="navbar-nav navbar-nav-scroll me-auto">
+  <li class="nav-item">
+    <a class="nav-link" href="../../index.html"> 
+<span class="menu-text">HOME</span></a>
+  </li>  
+  <li class="nav-item">
+    <a class="nav-link" href="../../r/index.html"> 
+<span class="menu-text">R wiki</span></a>
+  </li>  
+  <li class="nav-item">
+    <a class="nav-link" href="../../bioinfo/index.html"> 
+<span class="menu-text">Bioinfomatics</span></a>
+  </li>  
+  <li class="nav-item">
+    <a class="nav-link" href="../../systems/index.html"> 
+<span class="menu-text">Dynamical systems</span></a>
+  </li>  
+  <li class="nav-item">
+    <a class="nav-link" href="../../Misc/index.html"> 
+<span class="menu-text">Misc</span></a>
+  </li>  
+</ul>
+          </div> <!-- /navcollapse -->
+            <div class="quarto-navbar-tools">
+</div>
+      </div> <!-- /container-fluid -->
+    </nav>
+</header>
+<!-- content -->
+<div id="quarto-content" class="quarto-container page-columns page-rows-contents page-layout-article page-navbar">
+<!-- sidebar -->
+<!-- margin-sidebar -->
+    <div id="quarto-margin-sidebar" class="sidebar margin-sidebar">
+        <nav id="TOC" role="doc-toc" class="toc-active">
+    <h2 id="toc-title">On this page</h2>
+   
+  <ul>
+  <li><a href="#研究活動におけるdockerの利点" id="toc-研究活動におけるdockerの利点" class="nav-link active" data-scroll-target="#研究活動におけるdockerの利点">研究活動におけるDockerの利点</a></li>
+  <li><a href="#用語解説" id="toc-用語解説" class="nav-link" data-scroll-target="#用語解説">用語解説</a>
+  <ul class="collapse">
+  <li><a href="#ホスト-ローカル" id="toc-ホスト-ローカル" class="nav-link" data-scroll-target="#ホスト-ローカル">ホスト / ローカル</a></li>
+  <li><a href="#コンテナ" id="toc-コンテナ" class="nav-link" data-scroll-target="#コンテナ">コンテナ</a></li>
+  <li><a href="#イメージ" id="toc-イメージ" class="nav-link" data-scroll-target="#イメージ">イメージ</a></li>
+  <li><a href="#マウント" id="toc-マウント" class="nav-link" data-scroll-target="#マウント">マウント</a></li>
+  <li><a href="#dockerfile" id="toc-dockerfile" class="nav-link" data-scroll-target="#dockerfile">Dockerfile</a></li>
+  <li><a href="#compose.yaml" id="toc-compose.yaml" class="nav-link" data-scroll-target="#compose.yaml">compose.yaml</a></li>
+  </ul></li>
+  <li><a href="#実行方法" id="toc-実行方法" class="nav-link" data-scroll-target="#実行方法">実行方法</a>
+  <ul class="collapse">
+  <li><a href="#docker-run" id="toc-docker-run" class="nav-link" data-scroll-target="#docker-run">docker run</a></li>
+  <li><a href="#docker-compose-run" id="toc-docker-compose-run" class="nav-link" data-scroll-target="#docker-compose-run">docker compose run</a></li>
+  </ul></li>
+  </ul>
+<div class="quarto-other-links"><h2>Other Links</h2><ul><li><a href="https://hiroakif93.github.io/"><i class="bi bi-link-45deg"></i>Hiroaki Fujita's Website</a></li></ul></div></nav>
+    </div>
+<!-- main -->
+<main class="content" id="quarto-document-content">
+
+<header id="title-block-header" class="quarto-title-block default">
+<div class="quarto-title">
+<h1 class="title">Docker</h1>
+</div>
+
+
+
+<div class="quarto-title-meta">
+
+    
+  
+    
+  </div>
+  
+
+
+</header>
+
+
+<p>Dockerは、<strong>コンテナ</strong>と呼ばれる仮想的な実行環境を構築するためのツールです。</p>
+<p>一般的な解析パイプラインでは、解析全体を実行するスクリプトまでDockerイメージ内に組み込み、コンテナを起動すれば一連の解析が自動で実行されるように設計することがあります。</p>
+<p>一方、<strong>amplymate</strong>では、Dockerを「解析を自動実行する仕組み」としてではなく、<strong>自作スクリプトを実行するための作業環境</strong>として利用します。</p>
+<p>つまり、amplymateにおけるDockerの役割は、解析プログラムやライブラリが整った共通の実行環境を用意することです。実際の解析手順やスクリプトの実行は、ユーザー自身がコンテナ内で行います。</p>
+<section id="研究活動におけるdockerの利点" class="level2">
+<h2 data-anchor-id="研究活動におけるdockerの利点">研究活動におけるDockerの利点</h2>
+<p>研究活動でDockerを利用する主な利点は、以下の2つです。</p>
+<ul>
+<li>解析プログラムのバージョン管理がしやすい</li>
+<li>他のパソコン上でも同じ解析環境を再現しやすい</li>
+</ul>
+<p>アンプリコンシーケンス解析では、<code>cutadapt</code>、<code>dada2</code>、<code>vsearch</code>など、複数の解析ツールを組み合わせて使用します。これらのツールは、バージョンの違いによって解析結果や実行方法が変わることがあります。</p>
+<p>Dockerを使うことで、必要なプログラムやそのバージョンをあらかじめ定義した環境を作成できます。そのため、自分のパソコンだけでなく、別のパソコンでも同じ環境を再構築しやすくなります。</p>
+</section>
+<section id="用語解説" class="level2">
+<h2 data-anchor-id="用語解説">用語解説</h2>
+<section id="ホスト-ローカル" class="level3">
+<h3 data-anchor-id="ホスト-ローカル">ホスト / ローカル</h3>
+<p>自分のパソコンのことです。</p>
+<p>Dockerコンテナを起動する元の環境であり、解析データやスクリプトを保存している場所になります。</p>
+</section>
+<section id="コンテナ" class="level3">
+<h3 data-anchor-id="コンテナ">コンテナ</h3>
+<p>実際に作業を行う仮想的な実行環境です。</p>
+<p>amplymateでは、このコンテナ内で<code>cutadapt</code>、<code>dada2</code>、<code>vsearch</code>などの解析プログラムを実行します。</p>
+</section>
+<section id="イメージ" class="level3">
+<h3 data-anchor-id="イメージ">イメージ</h3>
+<p>コンテナの土台となるものです。</p>
+<p>コンテナは、イメージをもとに作成されます。そのため、まず<code>docker build</code>によってイメージを作成しないと、コンテナを起動することはできません。</p>
+</section>
+<section id="マウント" class="level3">
+<h3 data-anchor-id="マウント">マウント</h3>
+<p>ローカルのフォルダとコンテナ内のフォルダを結びつけることです。</p>
+<p>コンテナは、通常そのままではローカルのフォルダを自由に参照できません。コンテナ内で解析データやスクリプトを使うためには、必要なローカルフォルダをコンテナにマウントする必要があります。</p>
+<p>amplymateでは、マウントしたフォルダを介して、ローカルのデータやスクリプトをコンテナ内から参照します。</p>
+</section>
+<section id="dockerfile" class="level3">
+<h3 data-anchor-id="dockerfile">Dockerfile</h3>
+<p>Dockerイメージの設計図にあたるファイルです。</p>
+<p>Dockerfileには、以下のような内容を記述します。</p>
+<ul>
+<li>インストールするプログラム</li>
+<li>あらかじめ作成しておくフォルダ</li>
+<li>環境変数</li>
+<li>その他、解析環境の構築に必要な設定</li>
+</ul>
+<p>このDockerfileをもとに<code>docker build</code>を実行することで、amplymate用のDockerイメージを作成します。</p>
+</section>
+<section id="compose.yaml" class="level3">
+<h3 data-anchor-id="compose.yaml">compose.yaml</h3>
+<p>コンテナ作成時や実行時のパラメータをあらかじめ指定しておくためのファイルです。</p>
+<p>たとえば、以下のような設定を<code>compose.yaml</code>に書いておくことができます。</p>
+<ul>
+<li>使用するDockerイメージ</li>
+<li>マウントするフォルダ</li>
+<li>作業ディレクトリ</li>
+<li>コンテナ起動時のオプション</li>
+</ul>
+<p><code>compose.yaml</code>は必須ではありませんが、毎回長いオプションを指定せずにコンテナを起動できるため、作業を簡略化できます。</p>
+</section>
+</section>
+<section id="実行方法" class="level2">
+<h2 data-anchor-id="実行方法">実行方法</h2>
+<p>Dockerコンテナを実行する方法には、主に以下の2つがあります。</p>
+<section id="docker-run" class="level3">
+<h3 data-anchor-id="docker-run">docker run</h3>
+<p><code>docker run</code>は、構築済みのDockerイメージからコンテナを作成し、実行するコマンドです。</p>
+<p>ただし、マウント先や作業ディレクトリなどをコマンド実行時に毎回指定する必要があります。</p>
+<div class="sourceCode" id="cb1"><pre class="sourceCode bash"><code class="sourceCode bash"><span id="cb1-1"><a href="#cb1-1" aria-hidden="true" tabindex="-1"></a><span class="ex">docker</span> run <span class="pp">[</span><span class="ss">オプション</span><span class="pp">]</span> イメージ名</span></code></pre></div>
+</section>
+<section id="docker-compose-run" class="level3">
+<h3 data-anchor-id="docker-compose-run">docker compose run</h3>
+<p><code>docker compose run</code>は、<code>compose.yaml</code>を読み込んだうえでコンテナを実行するコマンドです。</p>
+<p>マウント先や作業ディレクトリなどの設定を<code>compose.yaml</code>に書いておけるため、毎回コマンドラインで細かく指定する必要がありません。</p>
+<div class="sourceCode" id="cb2"><pre class="sourceCode bash"><code class="sourceCode bash"><span id="cb2-1"><a href="#cb2-1" aria-hidden="true" tabindex="-1"></a><span class="ex">docker</span> compose run <span class="pp">[</span><span class="ss">サービス名</span><span class="pp">]</span></span></code></pre></div>
+<p>amplymateでは、<code>compose.yaml</code>を利用することで、解析に必要なフォルダのマウントや作業環境の指定を簡単に行えるようにしています。</p>
+
+
+</section>
+</section>
+
+</main> <!-- /main -->
+</div> <!-- /content -->
+<footer class="footer">
+  <div class="nav-footer">
+    <div class="nav-footer-left">
+<p style="text-align: left; padding-left: 5%;">
+Copyright 2024, Hiroaki Fujita.<br> Graduate School of Biostudies,<br> Center for Living Systems Information Science (CeLiSIS),<br> Kyoto University.
+</p>
+</div>   
+    <div class="nav-footer-center">
+      &nbsp;
+    </div>
+    <div class="nav-footer-right">
+      <ul class="footer-items list-unstyled">
+    <li class="nav-item compact">
+    <a class="nav-link" href="https://github.com/hiroakif93">
+      <i class="bi bi-github" role="img">
+</i> 
+    </a>
+  </li>  
+    <li class="nav-item">
+    <a class="nav-link" href="https://scholar.google.com/citations?hl=ja&amp;user=YaIBsrwAAAAJ">
+<p>Google scholar</p>
+</a>
+  </li>  
+</ul>
+    </div>
+  </div>
+</footer>
+
+
+
+
+</body></html>

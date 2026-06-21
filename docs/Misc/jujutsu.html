@@ -1,0 +1,532 @@
+<!DOCTYPE html>
+<html xmlns="http://www.w3.org/1999/xhtml" lang="en" xml:lang="en"><head>
+
+<meta charset="utf-8">
+<meta name="generator" content="quarto-1.5.57">
+
+<meta name="viewport" content="width=device-width, initial-scale=1.0, user-scalable=yes">
+
+
+<title>jujutsu – hiroakif93’s Notes</title>
+<style>
+code{white-space: pre-wrap;}
+span.smallcaps{font-variant: small-caps;}
+div.columns{display: flex; gap: min(4vw, 1.5em);}
+div.column{flex: auto; overflow-x: auto;}
+div.hanging-indent{margin-left: 1.5em; text-indent: -1.5em;}
+ul.task-list{list-style: none;}
+ul.task-list li input[type="checkbox"] {
+  width: 0.8em;
+  margin: 0 0.8em 0.2em -1em; /* quarto-specific, see https://github.com/quarto-dev/quarto-cli/issues/4556 */ 
+  vertical-align: middle;
+}
+/* CSS for syntax highlighting */
+pre > code.sourceCode { white-space: pre; position: relative; }
+pre > code.sourceCode > span { line-height: 1.25; }
+pre > code.sourceCode > span:empty { height: 1.2em; }
+.sourceCode { overflow: visible; }
+code.sourceCode > span { color: inherit; text-decoration: inherit; }
+div.sourceCode { margin: 1em 0; }
+pre.sourceCode { margin: 0; }
+@media screen {
+div.sourceCode { overflow: auto; }
+}
+@media print {
+pre > code.sourceCode { white-space: pre-wrap; }
+pre > code.sourceCode > span { display: inline-block; text-indent: -5em; padding-left: 5em; }
+}
+pre.numberSource code
+  { counter-reset: source-line 0; }
+pre.numberSource code > span
+  { position: relative; left: -4em; counter-increment: source-line; }
+pre.numberSource code > span > a:first-child::before
+  { content: counter(source-line);
+    position: relative; left: -1em; text-align: right; vertical-align: baseline;
+    border: none; display: inline-block;
+    -webkit-touch-callout: none; -webkit-user-select: none;
+    -khtml-user-select: none; -moz-user-select: none;
+    -ms-user-select: none; user-select: none;
+    padding: 0 4px; width: 4em;
+  }
+pre.numberSource { margin-left: 3em;  padding-left: 4px; }
+div.sourceCode
+  {   }
+@media screen {
+pre > code.sourceCode > span > a:first-child::before { text-decoration: underline; }
+}
+</style>
+
+
+<script src="../site_libs/quarto-nav/quarto-nav.js"></script>
+<script src="../site_libs/quarto-nav/headroom.min.js"></script>
+<script src="../site_libs/clipboard/clipboard.min.js"></script>
+<script src="../site_libs/quarto-search/autocomplete.umd.js"></script>
+<script src="../site_libs/quarto-search/fuse.min.js"></script>
+<script src="../site_libs/quarto-search/quarto-search.js"></script>
+<meta name="quarto:offset" content="../">
+<script src="../site_libs/quarto-html/quarto.js"></script>
+<script src="../site_libs/quarto-html/popper.min.js"></script>
+<script src="../site_libs/bootstrap/bootstrap.min.js"></script>
+<link href="../site_libs/bootstrap/bootstrap-icons.css" rel="stylesheet">
+<link href="../site_libs/bootstrap/bootstrap.min.css" rel="stylesheet" id="quarto-bootstrap" data-mode="light">
+<script id="quarto-search-options" type="application/json">{
+  "location": "navbar",
+  "copy-button": false,
+  "collapse-after": 3,
+  "panel-placement": "end",
+  "type": "overlay",
+  "limit": 50,
+  "keyboard-shortcut": [
+    "f",
+    "/",
+    "s"
+  ],
+  "show-item-context": false,
+  "language": {
+    "search-no-results-text": "No results",
+    "search-matching-documents-text": "matching documents",
+    "search-copy-link-title": "Copy link to search",
+    "search-hide-matches-text": "Hide additional matches",
+    "search-more-match-text": "more match in this document",
+    "search-more-matches-text": "more matches in this document",
+    "search-clear-button-title": "Clear",
+    "search-text-placeholder": "",
+    "search-detached-cancel-button-title": "Cancel",
+    "search-submit-button-title": "Submit",
+    "search-label": "Search"
+  }
+}</script>
+
+
+<link rel="stylesheet" href="../styles.css">
+</head>
+
+<body class="nav-sidebar docked nav-fixed">
+
+<div id="quarto-search-results"></div>
+  <header id="quarto-header" class="headroom fixed-top">
+    <nav class="navbar navbar-expand-lg " data-bs-theme="dark">
+      <div class="navbar-container container-fluid">
+      <div class="navbar-brand-container mx-auto">
+    <a class="navbar-brand" href="../index.html">
+    <span class="navbar-title">hiroakif93’s Notes</span>
+    </a>
+  </div>
+            <div id="quarto-search" class="" title="Search"></div>
+          <button class="navbar-toggler" type="button" data-bs-toggle="collapse" data-bs-target="#navbarCollapse" aria-controls="navbarCollapse" role="menu" aria-expanded="false" aria-label="Toggle navigation" onclick="if (window.quartoToggleHeadroom) { window.quartoToggleHeadroom(); }">
+  <span class="navbar-toggler-icon"></span>
+</button>
+          <div class="collapse navbar-collapse" id="navbarCollapse">
+            <ul class="navbar-nav navbar-nav-scroll me-auto">
+  <li class="nav-item">
+    <a class="nav-link" href="../index.html"> 
+<span class="menu-text">HOME</span></a>
+  </li>  
+  <li class="nav-item">
+    <a class="nav-link" href="../r/index.html"> 
+<span class="menu-text">R wiki</span></a>
+  </li>  
+  <li class="nav-item">
+    <a class="nav-link" href="../bioinfo/index.html"> 
+<span class="menu-text">Bioinfomatics</span></a>
+  </li>  
+  <li class="nav-item">
+    <a class="nav-link" href="../systems/index.html"> 
+<span class="menu-text">Dynamical systems</span></a>
+  </li>  
+  <li class="nav-item">
+    <a class="nav-link active" href="../Misc/index.html" aria-current="page"> 
+<span class="menu-text">Misc</span></a>
+  </li>  
+</ul>
+          </div> <!-- /navcollapse -->
+            <div class="quarto-navbar-tools">
+</div>
+      </div> <!-- /container-fluid -->
+    </nav>
+  <nav class="quarto-secondary-nav">
+    <div class="container-fluid d-flex">
+      <button type="button" class="quarto-btn-toggle btn" data-bs-toggle="collapse" role="button" data-bs-target=".quarto-sidebar-collapse-item" aria-controls="quarto-sidebar" aria-expanded="false" aria-label="Toggle sidebar navigation" onclick="if (window.quartoToggleHeadroom) { window.quartoToggleHeadroom(); }">
+        <i class="bi bi-layout-text-sidebar-reverse"></i>
+      </button>
+        <nav class="quarto-page-breadcrumbs" aria-label="breadcrumb"><ol class="breadcrumb"><li class="breadcrumb-item"><a href="../Misc/jujutsu.html">jujutsu</a></li></ol></nav>
+        <a class="flex-grow-1" role="navigation" data-bs-toggle="collapse" data-bs-target=".quarto-sidebar-collapse-item" aria-controls="quarto-sidebar" aria-expanded="false" aria-label="Toggle sidebar navigation" onclick="if (window.quartoToggleHeadroom) { window.quartoToggleHeadroom(); }">      
+        </a>
+    </div>
+  </nav>
+</header>
+<!-- content -->
+<div id="quarto-content" class="quarto-container page-columns page-rows-contents page-layout-article page-navbar">
+<!-- sidebar -->
+  <nav id="quarto-sidebar" class="sidebar collapse collapse-horizontal quarto-sidebar-collapse-item sidebar-navigation docked overflow-auto">
+    <div class="sidebar-menu-container"> 
+    <ul class="list-unstyled mt-1">
+        <li class="sidebar-item">
+  <div class="sidebar-item-container"> 
+  <a href="../Misc/index.html" class="sidebar-item-text sidebar-link">
+ <span class="menu-text">Misc</span></a>
+  </div>
+</li>
+    </ul>
+    </div>
+</nav>
+<div id="quarto-sidebar-glass" class="quarto-sidebar-collapse-item" data-bs-toggle="collapse" data-bs-target=".quarto-sidebar-collapse-item"></div>
+<!-- margin-sidebar -->
+    <div id="quarto-margin-sidebar" class="sidebar margin-sidebar">
+        <nav id="TOC" role="doc-toc" class="toc-active">
+    <h2 id="toc-title">On this page</h2>
+   
+  <ul>
+  <li><a href="#gitとの違い" id="toc-gitとの違い" class="nav-link active" data-scroll-target="#gitとの違い">Gitとの違い</a>
+  <ul class="collapse">
+  <li><a href="#キーワード" id="toc-キーワード" class="nav-link" data-scroll-target="#キーワード">キーワード</a></li>
+  </ul></li>
+  <li><a href="#install-and-setup" id="toc-install-and-setup" class="nav-link" data-scroll-target="#install-and-setup">Install and setup</a></li>
+  <li><a href="#workflow" id="toc-workflow" class="nav-link" data-scroll-target="#workflow">WorkFlow</a>
+  <ul class="collapse">
+  <li><a href="#initialization" id="toc-initialization" class="nav-link" data-scroll-target="#initialization">Initialization</a></li>
+  <li><a href="#commit-to-push" id="toc-commit-to-push" class="nav-link" data-scroll-target="#commit-to-push">Commit to push</a></li>
+  <li><a href="#fetch-to-push" id="toc-fetch-to-push" class="nav-link" data-scroll-target="#fetch-to-push">fetch to push</a></li>
+  <li><a href="#commands" id="toc-commands" class="nav-link" data-scroll-target="#commands">Commands</a></li>
+  </ul></li>
+  </ul>
+<div class="quarto-other-links"><h2>Other Links</h2><ul><li><a href="https://hiroakif93.github.io/"><i class="bi bi-link-45deg"></i>Hiroaki Fujita's Website</a></li></ul></div></nav>
+    </div>
+<!-- main -->
+<main class="content" id="quarto-document-content">
+
+<header id="title-block-header" class="quarto-title-block default"><nav class="quarto-page-breadcrumbs quarto-title-breadcrumbs d-none d-lg-block" aria-label="breadcrumb"><ol class="breadcrumb"><li class="breadcrumb-item"><a href="../Misc/jujutsu.html">jujutsu</a></li></ol></nav>
+<div class="quarto-title">
+<h1 class="title">jujutsu</h1>
+</div>
+
+
+
+<div class="quarto-title-meta">
+
+    
+  
+    
+  </div>
+  
+
+
+</header>
+
+
+<section id="gitとの違い" class="level2">
+<h2 data-anchor-id="gitとの違い">Gitとの違い</h2>
+<ul>
+<li>GitのWrapperプログラムという認識.<br>
+</li>
+<li>自動で、ファイルの変更を記録してくれる (自動更新を切ることも可能).</li>
+</ul>
+<section id="キーワード" class="level3">
+<h3 data-anchor-id="キーワード">キーワード</h3>
+<ul>
+<li>Change ID<br>
+gitと違って、jujutsuは自動で変更履歴を記録する.　　 変更履歴記録時に付与されるID<br>
+</li>
+<li>Commit ID<br>
+明示的に変更を記録するときに付与されるID.<br>
+gitのadd+commitに対応する.<br>
+</li>
+<li>Description Commitした時の内容.</li>
+<li><a href="https://jj-for-everyone.github.io/branch.html">bookmark</a><br>
+remote repositroyにアップロード(push)する時に必要なラベル.<br>
+文字通り、栞を挟む作業.(jujutsuはbranchと用語を使い分けてる)</li>
+</ul>
+</section>
+</section>
+<section id="install-and-setup" class="level2">
+<h2 data-anchor-id="install-and-setup"><a href="https://docs.jj-vcs.dev/latest/install-and-setup/">Install and setup</a></h2>
+<p>Softwareのインストール</p>
+<div class="sourceCode" id="cb1"><pre class="sourceCode bash"><code class="sourceCode bash"><span id="cb1-1"><a href="#cb1-1" aria-hidden="true" tabindex="-1"></a><span class="ex">brew</span> install jj</span>
+<span id="cb1-2"><a href="#cb1-2" aria-hidden="true" tabindex="-1"></a></span>
+<span id="cb1-3"><a href="#cb1-3" aria-hidden="true" tabindex="-1"></a><span class="co">#or</span></span>
+<span id="cb1-4"><a href="#cb1-4" aria-hidden="true" tabindex="-1"></a><span class="ex">cargo</span> install <span class="at">--git</span> https://github.com/jj-vcs/jj.git <span class="at">--locked</span> <span class="at">--bin</span> jj jj-cli</span></code></pre></div>
+<p>使用前の設定</p>
+<div class="sourceCode" id="cb2"><pre class="sourceCode bash"><code class="sourceCode bash"><span id="cb2-1"><a href="#cb2-1" aria-hidden="true" tabindex="-1"></a><span class="ex">jj</span> config set <span class="at">--user</span> user.name <span class="st">"...."</span></span>
+<span id="cb2-2"><a href="#cb2-2" aria-hidden="true" tabindex="-1"></a><span class="ex">jj</span> config set <span class="at">--user</span> user.email <span class="st">"....@...."</span></span>
+<span id="cb2-3"><a href="#cb2-3" aria-hidden="true" tabindex="-1"></a><span class="bu">source</span> <span class="op">&lt;(</span><span class="ex">jj</span> util completion bash<span class="op">)</span></span></code></pre></div>
+</section>
+<section id="workflow" class="level2">
+<h2 data-anchor-id="workflow">WorkFlow</h2>
+<section id="initialization" class="level3">
+<h3 data-anchor-id="initialization">Initialization</h3>
+<ul>
+<li>ローカル環境でのリポジトリの立ち上げ</li>
+</ul>
+<div class="sourceCode" id="cb3"><pre class="sourceCode bash"><code class="sourceCode bash"><span id="cb3-1"><a href="#cb3-1" aria-hidden="true" tabindex="-1"></a><span class="ex">jj</span> git init <span class="op">&lt;</span>path （省略可）<span class="op">&gt;</span></span>
+<span id="cb3-2"><a href="#cb3-2" aria-hidden="true" tabindex="-1"></a><span class="ex">jj</span> git remote add <span class="op">&lt;</span>repo name<span class="op">&gt;</span> <span class="op">&lt;</span>remote repo url<span class="op">&gt;</span></span>
+<span id="cb3-3"><a href="#cb3-3" aria-hidden="true" tabindex="-1"></a></span>
+<span id="cb3-4"><a href="#cb3-4" aria-hidden="true" tabindex="-1"></a><span class="co"># ブランチの設定</span></span>
+<span id="cb3-5"><a href="#cb3-5" aria-hidden="true" tabindex="-1"></a><span class="ex">jj</span> bookmark create main </span>
+<span id="cb3-6"><a href="#cb3-6" aria-hidden="true" tabindex="-1"></a><span class="ex">jj</span> bookmark track main <span class="at">--remote</span><span class="op">=</span>origin <span class="co">#自動でファイル追尾</span></span></code></pre></div>
+<ul>
+<li><code>jj git clone</code>: リモート先のリポジトリからの立ち上げ</li>
+</ul>
+<section id="詳細" class="level4">
+<h4 data-anchor-id="詳細">詳細</h4>
+<ol type="1">
+<li><code>jj</code>の見方</li>
+</ol>
+<pre><code>jj git init ./
+jj log</code></pre>
+<pre><code>@  lwkzoptu your_email 2026-04-13 11:21:48 b32fea36
+│  (no description set)
+◆  zzzzzzzz root() 00000000</code></pre>
+<ul>
+<li>lwkzoptu = Change ID</li>
+<li>b32fea36 = commit hash</li>
+<li>(no description set) = Commitした内容. Descriptionという. ファイルを変更すると、自動でcommit hashが変更される.</li>
+</ul>
+<ol start="2" type="1">
+<li><code>new commit</code></li>
+</ol>
+<pre><code>jj commit -m "change log"
+jj log</code></pre>
+<pre><code>@  vxmwqxup hiroakif93ecology@gmail.com 2026-04-13 11:33:04 96c2d9b2
+│  (empty) (no description set)
+○  lwkzoptu hiroakif93ecology@gmail.com 2026-04-13 11:33:04 055ea77a
+│  change log
+◆  zzzzzzzz root() 00000000</code></pre>
+<p>Commitすることで、Change IDが変更される.</p>
+<ol start="3" type="1">
+<li>remoteへの紐付け</li>
+</ol>
+<pre><code>jj git remote add origin &lt;url&gt;
+jj git remote list</code></pre>
+<p>bookmarkの作成 どのChangeIDをbookmarkするか指定可能. <code>--revision</code>を省略したら、最新のChangeIDにbookmarkが挟まる.</p>
+<pre><code>jj bookmark create main --revision lwkzoptu</code></pre>
+<ol start="4" type="1">
+<li>remoteへアップロード 明示的にbookmarkを指定してアップロード(Descriptionがないとエラー)</li>
+</ol>
+<pre><code>jj git push --bookmark main</code></pre>
+<p>bookmarkの指定なしでremoteに上げるには、bookmarkを先頭に紐づける</p>
+<pre><code>jj bookmark move main --to @-
+jj git push </code></pre>
+<ol start="5" type="1">
+<li>pull リモートの変更を呼び出すには以下のコマンドを用いる</li>
+</ol>
+<pre><code>jj git fetch
+jj log</code></pre>
+<p>そうすると、誰かの変更はブランチとして分かれる</p>
+<pre><code>@  mmytmqvl ... 2026-04-13 11:49:43 b7f55d0d
+│  (empty) (no description set)
+│ ○  tzsupxzz 73891758+...@users.noreply.github.com 2026-04-13 11:58:59 main2 0a30db9a
+├─╯  Create README.md
+◆  vxmwqxup ... 2026-04-13 11:49:43 main 2ec50b9c
+│  (empty) add main2
+~</code></pre>
+<p>マージするには以下のようにする.</p>
+<pre><code>jj new main2@origin @-
+jj log</code></pre>
+<pre><code>@    xtouusst ... 2026-04-13 12:04:13 33092ce3
+├─╮  (empty) (no description set)
+○ │  tzsupxzz 73891758+...@users.noreply.github.com 2026-04-13 11:58:59 main2 0a30db9a
+├─╯  Create README.md
+◆  vxmwqxup ... 2026-04-13 11:49:43 main 2ec50b9c
+│  (empty) add main2
+~</code></pre>
+<ol start="6" type="1">
+<li>どれかのBookmarkを起点にして、マージするとき</li>
+</ol>
+<pre><code>@    xtouusst hiroakif93ecology@gmail.com 2026-04-13 12:09:02 2d5ceb8c
+├─╮  (no description set)
+│ │ ○  vppvtvvu 73891758+hiroakif93@users.noreply.github.com 2026-04-13 12:08:04 **main2** 95127135
+│ │ │  Create test.md
+│ │ ○  nvnrkzmq 73891758+hiroakif93@users.noreply.github.com 2026-04-13 12:07:48 3bc870fd
+├───╯  Update README.md
+○ │  tzsupxzz 73891758+hiroakif93@users.noreply.github.com 2026-04-13 11:58:59 0a30db9a
+├─╯  Create README.md
+◆  vxmwqxup hiroakif93ecology@gmail.com 2026-04-13 11:49:43 main 2ec50b9c
+│  (empty) add main2</code></pre>
+<p>リモートの変更はmain2@originにあるとき、以下のようにする</p>
+<pre><code>jj rebase --onto main2@origin</code></pre>
+</section>
+<section id="マージとrebaseの違い" class="level4">
+<h4 data-anchor-id="マージとrebaseの違い"><a href="https://jj-for-everyone.github.io/rebase.html">マージとrebaseの違い</a></h4>
+<table class="caption-top table">
+<colgroup>
+<col style="width: 33%">
+<col style="width: 33%">
+<col style="width: 33%">
+</colgroup>
+<thead>
+<tr class="header">
+<th style="text-align: left;">方法</th>
+<th style="text-align: left;">利点</th>
+<th style="text-align: left;">欠点</th>
+</tr>
+</thead>
+<tbody>
+<tr class="odd">
+<td style="text-align: left;">merge</td>
+<td style="text-align: left;">実際に起こった履歴をそのまま保持できる。</td>
+<td style="text-align: left;">履歴が入り組んで読みにくくなることがある。</td>
+</tr>
+<tr class="even">
+<td style="text-align: left;">rebase</td>
+<td style="text-align: left;">履歴が直線的になり、読みやすい。</td>
+<td style="text-align: left;">実際に起こった順序とは違う履歴になる。</td>
+</tr>
+</tbody>
+</table>
+<ol start="7" type="1">
+<li>新しいブランチを作るとき</li>
+</ol>
+<p><code>jj new &lt;すでにあるBookmark&gt;</code></p>
+<hr>
+</section>
+</section>
+<section id="commit-to-push" class="level3">
+<h3 data-anchor-id="commit-to-push">Commit to push</h3>
+<div class="sourceCode" id="cb18"><pre class="sourceCode bash"><code class="sourceCode bash"><span id="cb18-1"><a href="#cb18-1" aria-hidden="true" tabindex="-1"></a><span class="ex">jj</span> commit <span class="at">-m</span> <span class="st">""</span> <span class="op">&lt;</span>filename<span class="op">&gt;</span></span>
+<span id="cb18-2"><a href="#cb18-2" aria-hidden="true" tabindex="-1"></a><span class="co"># 間違えた時</span></span>
+<span id="cb18-3"><a href="#cb18-3" aria-hidden="true" tabindex="-1"></a><span class="co"># jj undo</span></span>
+<span id="cb18-4"><a href="#cb18-4" aria-hidden="true" tabindex="-1"></a><span class="co"># undoの取り消しは</span></span>
+<span id="cb18-5"><a href="#cb18-5" aria-hidden="true" tabindex="-1"></a><span class="co"># jj redo</span></span>
+<span id="cb18-6"><a href="#cb18-6" aria-hidden="true" tabindex="-1"></a><span class="ex">jj</span> bookmark move main <span class="at">--to</span> @-</span>
+<span id="cb18-7"><a href="#cb18-7" aria-hidden="true" tabindex="-1"></a><span class="ex">jj</span> git push</span></code></pre></div>
+<p>bookmarkがなんでもいいときに、アップロードするには以下のようにする</p>
+<pre><code>jj commit -m "" &lt;filename&gt;
+jj git push --change @-</code></pre>
+</section>
+<section id="fetch-to-push" class="level3">
+<h3 data-anchor-id="fetch-to-push">fetch to push</h3>
+<div class="sourceCode" id="cb20"><pre class="sourceCode bash"><code class="sourceCode bash"><span id="cb20-1"><a href="#cb20-1" aria-hidden="true" tabindex="-1"></a><span class="ex">jj</span> fetch</span>
+<span id="cb20-2"><a href="#cb20-2" aria-hidden="true" tabindex="-1"></a><span class="ex">jj</span> rebase <span class="at">--onto</span> main@origin</span>
+<span id="cb20-3"><a href="#cb20-3" aria-hidden="true" tabindex="-1"></a><span class="ex">jj</span> git push</span></code></pre></div>
+</section>
+<section id="commands" class="level3">
+<h3 data-anchor-id="commands">Commands</h3>
+<table class="caption-top table">
+<colgroup>
+<col style="width: 50%">
+<col style="width: 50%">
+</colgroup>
+<thead>
+<tr class="header">
+<th style="text-align: left;">コマンド</th>
+<th>説明</th>
+</tr>
+</thead>
+<tbody>
+<tr class="odd">
+<td style="text-align: left;"><code>jj log</code></td>
+<td>変更履歴全体の確認</td>
+</tr>
+<tr class="even">
+<td style="text-align: left;"><code>jj commit</code></td>
+<td>変更内容を反映</td>
+</tr>
+<tr class="odd">
+<td style="text-align: left;"><code>jj bookmark move &lt;bookmark&gt; --to @-</code></td>
+<td>最新の変更内容をbookmarkに反映</td>
+</tr>
+<tr class="even">
+<td style="text-align: left;"><code>jj git push</code></td>
+<td>リモートに変更履歴をあげる</td>
+</tr>
+<tr class="odd">
+<td style="text-align: left;"><code>jj git fetch</code></td>
+<td>リモートの変更履歴を呼び込む</td>
+</tr>
+<tr class="even">
+<td style="text-align: left;"><code>jj new main @-</code></td>
+<td>Bookmarkにブランチを作成</td>
+</tr>
+<tr class="odd">
+<td style="text-align: left;"><code>jj git push --change @-</code></td>
+<td>最新の変更をリモートにあげる</td>
+</tr>
+<tr class="even">
+<td style="text-align: left;"><code>jj st</code></td>
+<td>Status check. Parent commit: 直前のコミット履歴、Working Copy: 次のコミットの情報</td>
+</tr>
+<tr class="odd">
+<td style="text-align: left;"><code>jj describe</code></td>
+<td>コミットの内容を記述</td>
+</tr>
+<tr class="even">
+<td style="text-align: left;"><code>jj diff</code></td>
+<td>何を変更したかの確認</td>
+</tr>
+<tr class="odd">
+<td style="text-align: left;"><code>jj new</code></td>
+<td>ブランチへ変更の反映</td>
+</tr>
+<tr class="even">
+<td style="text-align: left;"><code>jj bookmark create</code></td>
+<td>bookmarkの作成</td>
+</tr>
+<tr class="odd">
+<td style="text-align: left;"><code>jj file untrack</code></td>
+<td>変更履歴の追跡をやめる</td>
+</tr>
+<tr class="even">
+<td style="text-align: left;"><code>jj undo</code></td>
+<td>直前の操作を取り消す</td>
+</tr>
+<tr class="odd">
+<td style="text-align: left;"><code>jj redo</code></td>
+<td>取り消した操作をやり直す</td>
+</tr>
+<tr class="even">
+<td style="text-align: left;"><code>jj bookmark track &lt;NAME&gt;</code></td>
+<td>bookmarkを追跡する</td>
+</tr>
+<tr class="odd">
+<td style="text-align: left;"><code>jj abandon &lt;CHANGE_ID&gt;</code></td>
+<td>コミットを削除する（それを指しているbookmarkも含む）</td>
+</tr>
+<tr class="even">
+<td style="text-align: left;"><code>jj restore [--from &lt;CHANGE_ID&gt;] [FILE_TO_RESTORE]</code></td>
+<td>ファイルを復元する</td>
+</tr>
+<tr class="odd">
+<td style="text-align: left;"><code>jj commit --interactive</code></td>
+<td>対話的にコミットする</td>
+</tr>
+</tbody>
+</table>
+
+
+</section>
+</section>
+
+</main> <!-- /main -->
+</div> <!-- /content -->
+<footer class="footer">
+  <div class="nav-footer">
+    <div class="nav-footer-left">
+<p style="text-align: left; padding-left: 5%;">
+Copyright 2024, Hiroaki Fujita.<br> Graduate School of Biostudies,<br> Center for Living Systems Information Science (CeLiSIS),<br> Kyoto University.
+</p>
+</div>   
+    <div class="nav-footer-center">
+      &nbsp;
+    </div>
+    <div class="nav-footer-right">
+      <ul class="footer-items list-unstyled">
+    <li class="nav-item compact">
+    <a class="nav-link" href="https://github.com/hiroakif93">
+      <i class="bi bi-github" role="img">
+</i> 
+    </a>
+  </li>  
+    <li class="nav-item">
+    <a class="nav-link" href="https://scholar.google.com/citations?hl=ja&amp;user=YaIBsrwAAAAJ">
+<p>Google scholar</p>
+</a>
+  </li>  
+</ul>
+    </div>
+  </div>
+</footer>
+
+
+
+
+</body></html>

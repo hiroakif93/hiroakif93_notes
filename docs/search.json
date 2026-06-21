@@ -65,7 +65,7 @@
     "href": "index.html",
     "title": "Documents",
     "section": "",
-    "text": "ここでは、個人のメモを兼ねて、勉強したことをまとめています。\necho a"
+    "text": "ここでは、個人のメモを兼ねて、勉強したことをまとめています。"
   },
   {
     "objectID": "bioinfo/index.html",
@@ -102,27 +102,43 @@
     ]
   },
   {
-    "objectID": "r/grammer.html",
-    "href": "r/grammer.html",
-    "title": "Rの文法",
+    "objectID": "bioinfo/amplymate/docker.html",
+    "href": "bioinfo/amplymate/docker.html",
+    "title": "Docker",
     "section": "",
-    "text": "オブジェクトに値を代入するには、&lt;-または= を使う.\n# xに10を代入\nx &lt;- 10 \n\n# yに20を代入\ny = 20 \n\n# xとyを足した値をzに代入\nz &lt;- x+y \n\n\n\n\nオブジェクトからの値の取り出しかたには、オブジェクトのクラスによって異なる.\n\nスカラー（ベクトルの長さが1のもの）のオブジェクトの場合、x自体が値を持つ.\n\n\nx &lt;- 10\nx\n\nベクトルのオブジェクトの場合、x[1]のように、カギ括弧内で取り出したい位置（インデックス）を指定して取り出す.\n\n\nx &lt;- c(1, 2, 3, 4, 5) #ベクトルを作成\nx[1] # 1番目の要素を取り出す\nx[2] # 2番目の要素を取り出す\nx[3] # 3番目の要素を取り出す\n\nベクトルに名前がついている時は、x[名前]と指定して値を取り出すことも可能.\n\n\nnames(x) &lt;- c(\"a\", \"b\", \"c\", \"d\", \"e\") # ベクトルに名前をつける\nx[\"a\"] # 名前がaの要素を取り出す\n\n行列・データフレームのオブジェクトの場合、x[1, 1]のように、カギ括弧内で取り出したい位置（インデックス）を指定して取り出す.\nカギ括弧内の前の数字は行のインデックス、後ろの数字は列のインデックスを表す.\n\n\nx &lt;- matrix(1:9, nrow=3, ncol=3) # 3x3の行列を作成\nx[1, 1] # 1行1列目の要素を取り出す\nx[1, 2] # 1行2列目の要素を取り出す\nx[2, 3] # 2行3列目の要素を取り出す\nx[1, ] # 1行目の全ての要素を取り出す\nx[ , 2] # 2列目の全ての要素を取り出す\ny &lt;- data.frame(x=1:3, y=4:6) # データフレームを作成\ny[1, 1] # 1行1列目の要素を取り出す\ny[1, 2] # 1行2列目の要素を取り出す\ny[1, ] # 1行目の全ての要素を取り出す\ny[ , 2] # 2列目の全ての要素を取り出す\n\n行名、列名がついている場合は、x[“行名”, “列名”]と指定して値を取り出すことも可能.\n\n\nrownames(x) &lt;- c('A', 'B', 'C')\ncolnames(x) &lt;- c('D', 'E', 'F')\nx['A', 'D']  # 1行1列目の要素を取り出す",
-    "crumbs": [
-      "R wiki",
-      "基礎",
-      "Rの文法"
-    ]
+    "text": "Dockerは、コンテナと呼ばれる仮想的な実行環境を構築するためのツールです。\n一般的な解析パイプラインでは、解析全体を実行するスクリプトまでDockerイメージ内に組み込み、コンテナを起動すれば一連の解析が自動で実行されるように設計することがあります。\n一方、amplymateでは、Dockerを「解析を自動実行する仕組み」としてではなく、自作スクリプトを実行するための作業環境として利用します。\nつまり、amplymateにおけるDockerの役割は、解析プログラムやライブラリが整った共通の実行環境を用意することです。実際の解析手順やスクリプトの実行は、ユーザー自身がコンテナ内で行います。"
   },
   {
-    "objectID": "r/grammer.html#rの記法について紹介",
-    "href": "r/grammer.html#rの記法について紹介",
-    "title": "Rの文法",
+    "objectID": "bioinfo/amplymate/docker.html#研究活動におけるdockerの利点",
+    "href": "bioinfo/amplymate/docker.html#研究活動におけるdockerの利点",
+    "title": "Docker",
+    "section": "研究活動におけるDockerの利点",
+    "text": "研究活動におけるDockerの利点\n研究活動でDockerを利用する主な利点は、以下の2つです。\n\n解析プログラムのバージョン管理がしやすい\n他のパソコン上でも同じ解析環境を再現しやすい\n\nアンプリコンシーケンス解析では、cutadapt、dada2、vsearchなど、複数の解析ツールを組み合わせて使用します。これらのツールは、バージョンの違いによって解析結果や実行方法が変わることがあります。\nDockerを使うことで、必要なプログラムやそのバージョンをあらかじめ定義した環境を作成できます。そのため、自分のパソコンだけでなく、別のパソコンでも同じ環境を再構築しやすくなります。"
+  },
+  {
+    "objectID": "bioinfo/amplymate/docker.html#用語解説",
+    "href": "bioinfo/amplymate/docker.html#用語解説",
+    "title": "Docker",
+    "section": "用語解説",
+    "text": "用語解説\n\nホスト / ローカル\n自分のパソコンのことです。\nDockerコンテナを起動する元の環境であり、解析データやスクリプトを保存している場所になります。\n\n\nコンテナ\n実際に作業を行う仮想的な実行環境です。\namplymateでは、このコンテナ内でcutadapt、dada2、vsearchなどの解析プログラムを実行します。\n\n\nイメージ\nコンテナの土台となるものです。\nコンテナは、イメージをもとに作成されます。そのため、まずdocker buildによってイメージを作成しないと、コンテナを起動することはできません。\n\n\nマウント\nローカルのフォルダとコンテナ内のフォルダを結びつけることです。\nコンテナは、通常そのままではローカルのフォルダを自由に参照できません。コンテナ内で解析データやスクリプトを使うためには、必要なローカルフォルダをコンテナにマウントする必要があります。\namplymateでは、マウントしたフォルダを介して、ローカルのデータやスクリプトをコンテナ内から参照します。\n\n\nDockerfile\nDockerイメージの設計図にあたるファイルです。\nDockerfileには、以下のような内容を記述します。\n\nインストールするプログラム\nあらかじめ作成しておくフォルダ\n環境変数\nその他、解析環境の構築に必要な設定\n\nこのDockerfileをもとにdocker buildを実行することで、amplymate用のDockerイメージを作成します。\n\n\ncompose.yaml\nコンテナ作成時や実行時のパラメータをあらかじめ指定しておくためのファイルです。\nたとえば、以下のような設定をcompose.yamlに書いておくことができます。\n\n使用するDockerイメージ\nマウントするフォルダ\n作業ディレクトリ\nコンテナ起動時のオプション\n\ncompose.yamlは必須ではありませんが、毎回長いオプションを指定せずにコンテナを起動できるため、作業を簡略化できます。"
+  },
+  {
+    "objectID": "bioinfo/amplymate/docker.html#実行方法",
+    "href": "bioinfo/amplymate/docker.html#実行方法",
+    "title": "Docker",
+    "section": "実行方法",
+    "text": "実行方法\nDockerコンテナを実行する方法には、主に以下の2つがあります。\n\ndocker run\ndocker runは、構築済みのDockerイメージからコンテナを作成し、実行するコマンドです。\nただし、マウント先や作業ディレクトリなどをコマンド実行時に毎回指定する必要があります。\ndocker run [オプション] イメージ名\n\n\ndocker compose run\ndocker compose runは、compose.yamlを読み込んだうえでコンテナを実行するコマンドです。\nマウント先や作業ディレクトリなどの設定をcompose.yamlに書いておけるため、毎回コマンドラインで細かく指定する必要がありません。\ndocker compose run [サービス名]\namplymateでは、compose.yamlを利用することで、解析に必要なフォルダのマウントや作業環境の指定を簡単に行えるようにしています。"
+  },
+  {
+    "objectID": "r/object.html",
+    "href": "r/object.html",
+    "title": "データ構造",
     "section": "",
-    "text": "オブジェクトに値を代入するには、&lt;-または= を使う.\n# xに10を代入\nx &lt;- 10 \n\n# yに20を代入\ny = 20 \n\n# xとyを足した値をzに代入\nz &lt;- x+y \n\n\n\n\nオブジェクトからの値の取り出しかたには、オブジェクトのクラスによって異なる.\n\nスカラー（ベクトルの長さが1のもの）のオブジェクトの場合、x自体が値を持つ.\n\n\nx &lt;- 10\nx\n\nベクトルのオブジェクトの場合、x[1]のように、カギ括弧内で取り出したい位置（インデックス）を指定して取り出す.\n\n\nx &lt;- c(1, 2, 3, 4, 5) #ベクトルを作成\nx[1] # 1番目の要素を取り出す\nx[2] # 2番目の要素を取り出す\nx[3] # 3番目の要素を取り出す\n\nベクトルに名前がついている時は、x[名前]と指定して値を取り出すことも可能.\n\n\nnames(x) &lt;- c(\"a\", \"b\", \"c\", \"d\", \"e\") # ベクトルに名前をつける\nx[\"a\"] # 名前がaの要素を取り出す\n\n行列・データフレームのオブジェクトの場合、x[1, 1]のように、カギ括弧内で取り出したい位置（インデックス）を指定して取り出す.\nカギ括弧内の前の数字は行のインデックス、後ろの数字は列のインデックスを表す.\n\n\nx &lt;- matrix(1:9, nrow=3, ncol=3) # 3x3の行列を作成\nx[1, 1] # 1行1列目の要素を取り出す\nx[1, 2] # 1行2列目の要素を取り出す\nx[2, 3] # 2行3列目の要素を取り出す\nx[1, ] # 1行目の全ての要素を取り出す\nx[ , 2] # 2列目の全ての要素を取り出す\ny &lt;- data.frame(x=1:3, y=4:6) # データフレームを作成\ny[1, 1] # 1行1列目の要素を取り出す\ny[1, 2] # 1行2列目の要素を取り出す\ny[1, ] # 1行目の全ての要素を取り出す\ny[ , 2] # 2列目の全ての要素を取り出す\n\n行名、列名がついている場合は、x[“行名”, “列名”]と指定して値を取り出すことも可能.\n\n\nrownames(x) &lt;- c('A', 'B', 'C')\ncolnames(x) &lt;- c('D', 'E', 'F')\nx['A', 'D']  # 1行1列目の要素を取り出す",
+    "text": "直感的な理解は、データ構造や処理結果を保存したもの. 以下では、Rが扱うデータ構造 = 型とクラスについて説明する.\n\n\nRで扱える型\n\n\n\n\n\n\n\n\n型名\n書き方\n例\n\n\n\n\n文字型/character型\n文字をシングルクォート（’）またはダブルクォート（“）で囲むことで表現.\n‘a’, “a”\n\n\n数値型/numeric型\n小数点を含む数字はnumeric型になる.\n1.0, 2.0, 3.1415. * “1”だと文字列型.\n\n\n整数型/integer型\n整数のみを扱う数値型. 特に操作しなければ数字だけ打つとnumeric型になる.\n1L, 2L, 3L\n\n\n論理型/logical型\n論理式(==, &gt;など)を扱う時に用いる型. 論理型は整数値でも表すことができ、TRUEは1、FALSEは0として扱われる。\nTRUE, FALSE, NA\n\n\nfactor\nNA\n\n\n\nNULL\nNULL\n\n\n\nNaN\nNaN\n\n\n\nInf\nInf\n\n\n\n-Inf\n-Inf\n\n\n\n\n\n\n\n\nRのクラス\n\nベクトル/vector\n行列/matrix, array\nデータフレーム/data.frame\nlist",
     "crumbs": [
       "R wiki",
       "基礎",
-      "Rの文法"
+      "データ構造"
     ]
   },
   {
@@ -162,6 +178,143 @@
     ]
   },
   {
+    "objectID": "Misc/git.html",
+    "href": "Misc/git.html",
+    "title": "git",
+    "section": "",
+    "text": "git init\ngit add .\ngit commit -m \"first commit\"\ngit remote add server &lt;URL&gt;\ngit pull --rebase server main\ngit push -u server main\ngit push -u server mainはgit branch --set-upstream-to=origin/main mainを省略した上でpush."
+  },
+  {
+    "objectID": "Misc/git.html#立ち上げ方",
+    "href": "Misc/git.html#立ち上げ方",
+    "title": "git",
+    "section": "",
+    "text": "git init\ngit add .\ngit commit -m \"first commit\"\ngit remote add server &lt;URL&gt;\ngit pull --rebase server main\ngit push -u server main\ngit push -u server mainはgit branch --set-upstream-to=origin/main mainを省略した上でpush."
+  },
+  {
+    "objectID": "Misc/git.html#ワークフロー",
+    "href": "Misc/git.html#ワークフロー",
+    "title": "git",
+    "section": "ワークフロー",
+    "text": "ワークフロー\n\nServerに反映する時\ngit add &lt;更新したファイル&gt;\ngit commit -m \"更新内容\"\n\ngit push\n\n\nServerから反映する時\ngit fetch server\ngit log --oneline --all --graph\n#問題なければ\ngit merge server/main\nもしくは\ngit pull server main\n\n\nCommitをリセット"
+  },
+  {
+    "objectID": "Misc/python.html",
+    "href": "Misc/python.html",
+    "title": "Python環境構築",
+    "section": "",
+    "text": "環境構築\nuv venv name 作業フォルダ内に環境用のフォルダが作られる.\n\n環境立ち上げ\nsource name/bin/activate 作業フォルダ内に環境用のフォルダから環境立ち上げ"
+  },
+  {
+    "objectID": "Misc/markdown.html",
+    "href": "Misc/markdown.html",
+    "title": "Quarto Markdown syntax",
+    "section": "",
+    "text": "[Quartoで使えるMarkdownの書式](https://quarto.org/docs/authoring/markdown-basics.html)",
+    "crumbs": [
+      "Misc",
+      "Quarto Markdown syntax"
+    ]
+  },
+  {
+    "objectID": "Misc/markdown.html#基本書式",
+    "href": "Misc/markdown.html#基本書式",
+    "title": "Quarto Markdown syntax",
+    "section": "基本書式",
+    "text": "基本書式\n\n\n\n文字\n結果\n\n\n\n\n-\n箇条書き\n\n\n1.\n箇条書き\n\n\n#\n構造のレベル\n\n\nリンクテキスト\nリンク付き書式\n\n\n:::{.callout-note}  :::\n補足説明\n\n\n[^1] [^1:]\n脚注\n\n\n\n\n\n\n\n\n\nNote\n\n\n\nNote that there are five types of callouts, including: note, tip, warning, caution, and important.",
+    "crumbs": [
+      "Misc",
+      "Quarto Markdown syntax"
+    ]
+  },
+  {
+    "objectID": "Misc/markdown.html#mermaid",
+    "href": "Misc/markdown.html#mermaid",
+    "title": "Quarto Markdown syntax",
+    "section": "Mermaid",
+    "text": "Mermaid\nMarkdownでフローチャートを書くための書式\nQuarto markdown では、{mermaid}でMermaidを使用可能\n\n\n\n\n\nflowchart LR\n  A[A] --&gt; B(B)\n  A[A] --&gt; C(C)\n  B --&gt; D[D]\n  C --&gt; D[D]",
+    "crumbs": [
+      "Misc",
+      "Quarto Markdown syntax"
+    ]
+  },
+  {
+    "objectID": "Misc/research_proposal.html",
+    "href": "Misc/research_proposal.html",
+    "title": "研究助成の申請書",
+    "section": "",
+    "text": "見たい問い・課題を中心に、直接的な背景・解決策・目的・手法を述べる.\n\nそのために１段落１トピックを心掛ける.　　 　　 悪い例1.　　 2つの課題に対し、一つの課題しか解決しようとしない.　　\n\nflowchart LR\n  A[背景・生態系の遷移様式] --&gt; B(課題・種の分散はわからない)\n  A[背景・生態系の遷移様式] --&gt; C(課題・競争の強さはわからない)\n  B --&gt; D[解決策/目的・種間関係をまず明らかにする]\n  C --&gt; D[解決策/目的・種間関係をまず明らかにする]\n良い例1.\nflowchart LR\n  A[背景・競争が遷移に関わる事例] --&gt; B(課題・種間関係は明示的ではない)\n  B --&gt; C[解決策/目的・この手法・データを使って、種間関係を明らかにし、遷移における規定の強さを測る]\n種間関係は、生態系の遷移様式を規定要因の一つではあるが、そこまで大きい話を１段落を使ってしないほうがいい.\n大きい背景は１文で説明.\n\n\n\n\n抽象的な言葉は使わないで、先行研究の中でも誰もがイメージしやすい例をあげる.\n例：「水質浄化能力」→　「毒性のアンモニアを無害化する能力」\n\n自分の研究を述べる時は、何がすごいかを書く.\n例：「この指標で予測できることを初めて実証した」で終わらず、「この指標を使えば、７日先までを予測できることを初めて実証した」\n\n\n\n\n\n研究内容を伝えるのではなく、自分が何者か・何ができるのかを伝える気持ちで書く.\n\n\n\n\n\n\n\n## 研究費ごとのポイント ### 科研費（日本学術振興会:JSPS)\n\n\n1-2ページで以下をまとめる #### 概要 - 背景・問い・目的と内容・研究達成により得られる成果を最大10行\n\n\n#### 背景 - 前半に分野の背景、後半に自分の研究の構成 - 図入りで１ページが目安 - 審査員は勉強してその分野に詳しくなりたいわけではない\n\n\n#### 着想に至った経緯 - 研究課題に取り組もうと思った理由・課題にたどりついた経緯 - 個人的な研究活動の経験を踏まえて述べる\n\n\n#### 研究課題の核心をなす学術的「問い」 - 研究分野において解決しなければならない課題 - 問題と解決の必要性の理由を書く - 「しかしながら〜」で書く\n\n\n#### 目的　　 - 学術的「問い」を解決することなので、前節に重複してもOK\n\n\n#### 学術的独自性と創造性　　 - 学術的独自性\n以下が伝わるように書く - 申請課題の重要性 - オリジナリティ - 申請者でないとできない理由・優位性 - 他の研究と比較して書く - ただし、自分の上位互換は気にしなくていい\n- 創造性 - 研究分野に与えるインパクト - 研究の展開 - 他の研究分野、学術全般、あるいは社会に対してどのような影響（波及効果） - 独自性と分量が同程度になるように注意\n\n\n#### 関連する国内外の研究動向と本研究の位置づけ　　 - 学術的「問い」の解決に取り組んでいる国内外の最近 の研究について述べる - ワークショップやシンポジウムを取り上げてもよい？ - 後半で、申請課題の研究と他の人の先行研究を比較したときの相違点と優位性を述べる\n\n\n#### 本研究で何をどのように、どこまで明らかにしようとするのか\n\n\n- 申請書の中で一番重要。図を含めて 1 ページ以上 - 冒頭に全研究計画の概要と使用する方法を簡潔にまとめる - 独立に実施できるサブテーマを立てる. 1つのテーマが破綻しても問題がないことをアピール\n\n\n\n\n\n\n\n言葉を強めに書くと良い印象 例：「組成が変化する」→　「組成が崩壊する」",
+    "crumbs": [
+      "Misc",
+      "研究助成の申請書"
+    ]
+  },
+  {
+    "objectID": "Misc/research_proposal.html#原則",
+    "href": "Misc/research_proposal.html#原則",
+    "title": "研究助成の申請書",
+    "section": "",
+    "text": "見たい問い・課題を中心に、直接的な背景・解決策・目的・手法を述べる.\n\nそのために１段落１トピックを心掛ける.　　 　　 悪い例1.　　 2つの課題に対し、一つの課題しか解決しようとしない.　　\n\nflowchart LR\n  A[背景・生態系の遷移様式] --&gt; B(課題・種の分散はわからない)\n  A[背景・生態系の遷移様式] --&gt; C(課題・競争の強さはわからない)\n  B --&gt; D[解決策/目的・種間関係をまず明らかにする]\n  C --&gt; D[解決策/目的・種間関係をまず明らかにする]\n良い例1.\nflowchart LR\n  A[背景・競争が遷移に関わる事例] --&gt; B(課題・種間関係は明示的ではない)\n  B --&gt; C[解決策/目的・この手法・データを使って、種間関係を明らかにし、遷移における規定の強さを測る]\n種間関係は、生態系の遷移様式を規定要因の一つではあるが、そこまで大きい話を１段落を使ってしないほうがいい.\n大きい背景は１文で説明.\n\n\n\n\n抽象的な言葉は使わないで、先行研究の中でも誰もがイメージしやすい例をあげる.\n例：「水質浄化能力」→　「毒性のアンモニアを無害化する能力」\n\n自分の研究を述べる時は、何がすごいかを書く.\n例：「この指標で予測できることを初めて実証した」で終わらず、「この指標を使えば、７日先までを予測できることを初めて実証した」\n\n\n\n\n\n研究内容を伝えるのではなく、自分が何者か・何ができるのかを伝える気持ちで書く.\n\n\n\n\n\n\n\n## 研究費ごとのポイント ### 科研費（日本学術振興会:JSPS)\n\n\n1-2ページで以下をまとめる #### 概要 - 背景・問い・目的と内容・研究達成により得られる成果を最大10行\n\n\n#### 背景 - 前半に分野の背景、後半に自分の研究の構成 - 図入りで１ページが目安 - 審査員は勉強してその分野に詳しくなりたいわけではない\n\n\n#### 着想に至った経緯 - 研究課題に取り組もうと思った理由・課題にたどりついた経緯 - 個人的な研究活動の経験を踏まえて述べる\n\n\n#### 研究課題の核心をなす学術的「問い」 - 研究分野において解決しなければならない課題 - 問題と解決の必要性の理由を書く - 「しかしながら〜」で書く\n\n\n#### 目的　　 - 学術的「問い」を解決することなので、前節に重複してもOK\n\n\n#### 学術的独自性と創造性　　 - 学術的独自性\n以下が伝わるように書く - 申請課題の重要性 - オリジナリティ - 申請者でないとできない理由・優位性 - 他の研究と比較して書く - ただし、自分の上位互換は気にしなくていい\n- 創造性 - 研究分野に与えるインパクト - 研究の展開 - 他の研究分野、学術全般、あるいは社会に対してどのような影響（波及効果） - 独自性と分量が同程度になるように注意\n\n\n#### 関連する国内外の研究動向と本研究の位置づけ　　 - 学術的「問い」の解決に取り組んでいる国内外の最近 の研究について述べる - ワークショップやシンポジウムを取り上げてもよい？ - 後半で、申請課題の研究と他の人の先行研究を比較したときの相違点と優位性を述べる\n\n\n#### 本研究で何をどのように、どこまで明らかにしようとするのか\n\n\n- 申請書の中で一番重要。図を含めて 1 ページ以上 - 冒頭に全研究計画の概要と使用する方法を簡潔にまとめる - 独立に実施できるサブテーマを立てる. 1つのテーマが破綻しても問題がないことをアピール\n\n\n\n\n\n\n\n言葉を強めに書くと良い印象 例：「組成が変化する」→　「組成が崩壊する」",
+    "crumbs": [
+      "Misc",
+      "研究助成の申請書"
+    ]
+  },
+  {
+    "objectID": "Misc/jujutsu.html",
+    "href": "Misc/jujutsu.html",
+    "title": "jujutsu",
+    "section": "",
+    "text": "GitのWrapperプログラムという認識.\n\n自動で、ファイルの変更を記録してくれる (自動更新を切ることも可能).\n\n\n\n\nChange ID\ngitと違って、jujutsuは自動で変更履歴を記録する.　　 変更履歴記録時に付与されるID\n\nCommit ID\n明示的に変更を記録するときに付与されるID.\ngitのadd+commitに対応する.\n\nDescription Commitした時の内容.\nbookmark\nremote repositroyにアップロード(push)する時に必要なラベル.\n文字通り、栞を挟む作業.(jujutsuはbranchと用語を使い分けてる)",
+    "crumbs": [
+      "Misc",
+      "jujutsu"
+    ]
+  },
+  {
+    "objectID": "Misc/jujutsu.html#gitとの違い",
+    "href": "Misc/jujutsu.html#gitとの違い",
+    "title": "jujutsu",
+    "section": "",
+    "text": "GitのWrapperプログラムという認識.\n\n自動で、ファイルの変更を記録してくれる (自動更新を切ることも可能).\n\n\n\n\nChange ID\ngitと違って、jujutsuは自動で変更履歴を記録する.　　 変更履歴記録時に付与されるID\n\nCommit ID\n明示的に変更を記録するときに付与されるID.\ngitのadd+commitに対応する.\n\nDescription Commitした時の内容.\nbookmark\nremote repositroyにアップロード(push)する時に必要なラベル.\n文字通り、栞を挟む作業.(jujutsuはbranchと用語を使い分けてる)",
+    "crumbs": [
+      "Misc",
+      "jujutsu"
+    ]
+  },
+  {
+    "objectID": "Misc/jujutsu.html#install-and-setup",
+    "href": "Misc/jujutsu.html#install-and-setup",
+    "title": "jujutsu",
+    "section": "Install and setup",
+    "text": "Install and setup\nSoftwareのインストール\nbrew install jj\n\n#or\ncargo install --git https://github.com/jj-vcs/jj.git --locked --bin jj jj-cli\n使用前の設定\njj config set --user user.name \"....\"\njj config set --user user.email \"....@....\"\nsource &lt;(jj util completion bash)",
+    "crumbs": [
+      "Misc",
+      "jujutsu"
+    ]
+  },
+  {
+    "objectID": "Misc/jujutsu.html#workflow",
+    "href": "Misc/jujutsu.html#workflow",
+    "title": "jujutsu",
+    "section": "WorkFlow",
+    "text": "WorkFlow\n\nInitialization\n\nローカル環境でのリポジトリの立ち上げ\n\njj git init &lt;path （省略可）&gt;\njj git remote add &lt;repo name&gt; &lt;remote repo url&gt;\n\n# ブランチの設定\njj bookmark create main \njj bookmark track main --remote=origin #自動でファイル追尾\n\njj git clone: リモート先のリポジトリからの立ち上げ\n\n\n詳細\n\njjの見方\n\njj git init ./\njj log\n@  lwkzoptu your_email 2026-04-13 11:21:48 b32fea36\n│  (no description set)\n◆  zzzzzzzz root() 00000000\n\nlwkzoptu = Change ID\nb32fea36 = commit hash\n(no description set) = Commitした内容. Descriptionという. ファイルを変更すると、自動でcommit hashが変更される.\n\n\nnew commit\n\njj commit -m \"change log\"\njj log\n@  vxmwqxup hiroakif93ecology@gmail.com 2026-04-13 11:33:04 96c2d9b2\n│  (empty) (no description set)\n○  lwkzoptu hiroakif93ecology@gmail.com 2026-04-13 11:33:04 055ea77a\n│  change log\n◆  zzzzzzzz root() 00000000\nCommitすることで、Change IDが変更される.\n\nremoteへの紐付け\n\njj git remote add origin &lt;url&gt;\njj git remote list\nbookmarkの作成 どのChangeIDをbookmarkするか指定可能. --revisionを省略したら、最新のChangeIDにbookmarkが挟まる.\njj bookmark create main --revision lwkzoptu\n\nremoteへアップロード 明示的にbookmarkを指定してアップロード(Descriptionがないとエラー)\n\njj git push --bookmark main\nbookmarkの指定なしでremoteに上げるには、bookmarkを先頭に紐づける\njj bookmark move main --to @-\njj git push \n\npull リモートの変更を呼び出すには以下のコマンドを用いる\n\njj git fetch\njj log\nそうすると、誰かの変更はブランチとして分かれる\n@  mmytmqvl ... 2026-04-13 11:49:43 b7f55d0d\n│  (empty) (no description set)\n│ ○  tzsupxzz 73891758+...@users.noreply.github.com 2026-04-13 11:58:59 main2 0a30db9a\n├─╯  Create README.md\n◆  vxmwqxup ... 2026-04-13 11:49:43 main 2ec50b9c\n│  (empty) add main2\n~\nマージするには以下のようにする.\njj new main2@origin @-\njj log\n@    xtouusst ... 2026-04-13 12:04:13 33092ce3\n├─╮  (empty) (no description set)\n○ │  tzsupxzz 73891758+...@users.noreply.github.com 2026-04-13 11:58:59 main2 0a30db9a\n├─╯  Create README.md\n◆  vxmwqxup ... 2026-04-13 11:49:43 main 2ec50b9c\n│  (empty) add main2\n~\n\nどれかのBookmarkを起点にして、マージするとき\n\n@    xtouusst hiroakif93ecology@gmail.com 2026-04-13 12:09:02 2d5ceb8c\n├─╮  (no description set)\n│ │ ○  vppvtvvu 73891758+hiroakif93@users.noreply.github.com 2026-04-13 12:08:04 **main2** 95127135\n│ │ │  Create test.md\n│ │ ○  nvnrkzmq 73891758+hiroakif93@users.noreply.github.com 2026-04-13 12:07:48 3bc870fd\n├───╯  Update README.md\n○ │  tzsupxzz 73891758+hiroakif93@users.noreply.github.com 2026-04-13 11:58:59 0a30db9a\n├─╯  Create README.md\n◆  vxmwqxup hiroakif93ecology@gmail.com 2026-04-13 11:49:43 main 2ec50b9c\n│  (empty) add main2\nリモートの変更はmain2@originにあるとき、以下のようにする\njj rebase --onto main2@origin\n\n\nマージとrebaseの違い\n\n\n\n\n\n\n\n\n方法\n利点\n欠点\n\n\n\n\nmerge\n実際に起こった履歴をそのまま保持できる。\n履歴が入り組んで読みにくくなることがある。\n\n\nrebase\n履歴が直線的になり、読みやすい。\n実際に起こった順序とは違う履歴になる。\n\n\n\n\n新しいブランチを作るとき\n\njj new &lt;すでにあるBookmark&gt;\n\n\n\n\nCommit to push\njj commit -m \"\" &lt;filename&gt;\n# 間違えた時\n# jj undo\n# undoの取り消しは\n# jj redo\njj bookmark move main --to @-\njj git push\nbookmarkがなんでもいいときに、アップロードするには以下のようにする\njj commit -m \"\" &lt;filename&gt;\njj git push --change @-\n\n\nfetch to push\njj fetch\njj rebase --onto main@origin\njj git push\n\n\nCommands\n\n\n\n\n\n\n\nコマンド\n説明\n\n\n\n\njj log\n変更履歴全体の確認\n\n\njj commit\n変更内容を反映\n\n\njj bookmark move &lt;bookmark&gt; --to @-\n最新の変更内容をbookmarkに反映\n\n\njj git push\nリモートに変更履歴をあげる\n\n\njj git fetch\nリモートの変更履歴を呼び込む\n\n\njj new main @-\nBookmarkにブランチを作成\n\n\njj git push --change @-\n最新の変更をリモートにあげる\n\n\njj st\nStatus check. Parent commit: 直前のコミット履歴、Working Copy: 次のコミットの情報\n\n\njj describe\nコミットの内容を記述\n\n\njj diff\n何を変更したかの確認\n\n\njj new\nブランチへ変更の反映\n\n\njj bookmark create\nbookmarkの作成\n\n\njj file untrack\n変更履歴の追跡をやめる\n\n\njj undo\n直前の操作を取り消す\n\n\njj redo\n取り消した操作をやり直す\n\n\njj bookmark track &lt;NAME&gt;\nbookmarkを追跡する\n\n\njj abandon &lt;CHANGE_ID&gt;\nコミットを削除する（それを指しているbookmarkも含む）\n\n\njj restore [--from &lt;CHANGE_ID&gt;] [FILE_TO_RESTORE]\nファイルを復元する\n\n\njj commit --interactive\n対話的にコミットする",
+    "crumbs": [
+      "Misc",
+      "jujutsu"
+    ]
+  },
+  {
+    "objectID": "Misc/index.html",
+    "href": "Misc/index.html",
+    "title": "Misc",
+    "section": "",
+    "text": "雑多なメモ",
+    "crumbs": [
+      "Misc"
+    ]
+  },
+  {
     "objectID": "Misc/unix.html",
     "href": "Misc/unix.html",
     "title": "Unixコマンド",
@@ -169,50 +322,65 @@
     "text": "コマンド\n説明\n例\n\n\n\n\nscp\nサーバーからのファイルをダウンロード\nscp ユーザ名@サーバのホスト名:ファイル名 ローカルのフォルダ"
   },
   {
-    "objectID": "Misc/research_proposal.html",
-    "href": "Misc/research_proposal.html",
-    "title": "研究助成の申請書",
+    "objectID": "r/rix.html",
+    "href": "r/rix.html",
+    "title": "再現可能な環境構築",
     "section": "",
-    "text": "科研費（日本学術振興会:JSPS)\n\n1-2ページで以下をまとめる\n\n\n概要\n\n背景・問い・目的と内容・研究達成により得られる成果を最大10行\n\n\n\n背景\n\n前半に分野の背景、後半に自分の研究の構成\n図入りで１ページが目安\n審査員は勉強してその分野に詳しくなりたいわけではない\n\n\n\n着想に至った経緯\n\n研究課題に取り組もうと思った理由・課題にたどりついた経緯\n個人的な研究活動の経験を踏まえて述べる\n\n\n\n研究課題の核心をなす学術的「問い」\n\n研究分野において解決しなければならない課題\n問題と解決の必要性の理由を書く\n「しかしながら〜」で書く\n\n\n\n目的\n\n学術的「問い」を解決することなので、前節に重複してもOK\n\n\n\n学術的独自性と創造性\n\n学術的独自性\n以下が伝わるように書く\n\n申請課題の重要性\nオリジナリティ\n申請者でないとできない理由・優位性\n他の研究と比較して書く\nただし、自分の上位互換は気にしなくていい\n\n\n創造性\n\n研究分野に与えるインパクト\n研究の展開\n他の研究分野、学術全般、あるいは社会に対してどのような影響（波及効果）\n独自性と分量が同程度になるように注意\n\n\n\n\n関連する国内外の研究動向と本研究の位置づけ\n\n学術的「問い」の解決に取り組んでいる国内外の最近 の研究について述べる\nワークショップやシンポジウムを取り上げてもよい？\n後半で、申請課題の研究と他の人の先行研究を比較したときの相違点と優位性を述べる\n\n\n\n3ページ目以降\n\n\n\n本研究で何をどのように、どこまで明らかにしようとするのか\n\n申請書の中で一番重要。図を含めて 1 ページ以上\n冒頭に全研究計画の概要と使用する方法を簡潔にまとめる\n独立に実施できるサブテーマを立てる. 1つのテーマが破綻しても問題がないことをアピール"
+    "text": "名前\n主な役割\n弱点\n\n\n\n\nrenv\n- パッケージのバージョン管理\nR本体のバージョン管理\n\n\ndocker\nR本体のバージョン管理\nマシンのフルスペックを活用できない\n\n\nrix\nR本体とパッケージのバージョン管理\n学習コストが高い\n\n\n\n\n\nRの環境管理に使われる定番のRパッケージ.\n- そのプロジェクトで使われたRパッケージとそのバージョンをlockファイルに記録 別環境下で、lockファイル内のバージョンをインストール可能. - R本体とパッケージが依存するプログラムは管理できない.\n\n\n\n\nコンテナと呼ばれる仮想環境(仮想のPC)を、一から構築. そのため、柔軟にR本体とそれが動く背後の環境も管理可能. renvと併用することで、バージョン管理も可能.\nファイルサイズを圧迫しがちなのと学習コストが少し高いが、柔軟性は一番高い\n\n\n\n\n\nNixと呼ばれる環境管理プログラムを使ったRパッケージ.\nRのパッケージが依存する環境を、各バージョンごとに用意してやる完全に依存関係が独立した環境をつくる.\nその分、インストールできる環境がrixの管理者依存になるが、不都合がないくらい充実したパッケージが用意されている."
   },
   {
-    "objectID": "Misc/markdown.html",
-    "href": "Misc/markdown.html",
-    "title": "Quarto Markdown syntax",
+    "objectID": "r/rix.html#rの環境を管理できるツール",
+    "href": "r/rix.html#rの環境を管理できるツール",
+    "title": "再現可能な環境構築",
     "section": "",
-    "text": "[Quartoで使えるMarkdownの書式](https://quarto.org/docs/authoring/markdown-basics.html)"
+    "text": "名前\n主な役割\n弱点\n\n\n\n\nrenv\n- パッケージのバージョン管理\nR本体のバージョン管理\n\n\ndocker\nR本体のバージョン管理\nマシンのフルスペックを活用できない\n\n\nrix\nR本体とパッケージのバージョン管理\n学習コストが高い\n\n\n\n\n\nRの環境管理に使われる定番のRパッケージ.\n- そのプロジェクトで使われたRパッケージとそのバージョンをlockファイルに記録 別環境下で、lockファイル内のバージョンをインストール可能. - R本体とパッケージが依存するプログラムは管理できない.\n\n\n\n\nコンテナと呼ばれる仮想環境(仮想のPC)を、一から構築. そのため、柔軟にR本体とそれが動く背後の環境も管理可能. renvと併用することで、バージョン管理も可能.\nファイルサイズを圧迫しがちなのと学習コストが少し高いが、柔軟性は一番高い\n\n\n\n\n\nNixと呼ばれる環境管理プログラムを使ったRパッケージ.\nRのパッケージが依存する環境を、各バージョンごとに用意してやる完全に依存関係が独立した環境をつくる.\nその分、インストールできる環境がrixの管理者依存になるが、不都合がないくらい充実したパッケージが用意されている."
   },
   {
-    "objectID": "Misc/markdown.html#基本書式",
-    "href": "Misc/markdown.html#基本書式",
-    "title": "Quarto Markdown syntax",
-    "section": "基本書式",
-    "text": "基本書式\n\n\n\n文字\n結果\n\n\n\n\n-\n箇条書き\n\n\n1.\n箇条書き\n\n\n#\n構造のレベル\n\n\nリンクテキスト\nリンク付き書式\n\n\n:::{.callout-note}  :::\n補足説明\n\n\n[^1] [^1:]\n脚注\n\n\n\n\n\n\n\n\n\nNote\n\n\n\nNote that there are five types of callouts, including: note, tip, warning, caution, and important."
-  },
-  {
-    "objectID": "Misc/markdown.html#mermaid",
-    "href": "Misc/markdown.html#mermaid",
-    "title": "Quarto Markdown syntax",
-    "section": "Mermaid",
-    "text": "Mermaid\nMarkdownでフローチャートを書くための書式\nQuarto markdown では、{mermaid}でMermaidを使用可能\n\n\n\n\n\nflowchart LR\n  A[A] --&gt; B(B)\n  A[A] --&gt; C(C)\n  B --&gt; D[D]\n  C --&gt; D[D]"
-  },
-  {
-    "objectID": "Misc/unix copy.html",
-    "href": "Misc/unix copy.html",
-    "title": "Unixコマンド",
+    "objectID": "r/grammer.html",
+    "href": "r/grammer.html",
+    "title": "Rの文法",
     "section": "",
-    "text": "コマンド\n説明\n例\n\n\n\n\nscp\nサーバーからのファイルをダウンロード\nscp ユーザ名@サーバのホスト名:ファイル名 ローカルのフォルダ"
-  },
-  {
-    "objectID": "r/object.html",
-    "href": "r/object.html",
-    "title": "データ構造",
-    "section": "",
-    "text": "直感的な理解は、データ構造や処理結果を保存したもの. 以下では、Rが扱うデータ構造 = 型とクラスについて説明する.\n\n\nRで扱える型\n\n\n\n\n\n\n\n\n型名\n書き方\n例\n\n\n\n\n文字型/character型\n文字をシングルクォート（’）またはダブルクォート（“）で囲むことで表現.\n‘a’, “a”\n\n\n数値型/numeric型\n小数点を含む数字はnumeric型になる.\n1.0, 2.0, 3.1415. * “1”だと文字列型.\n\n\n整数型/integer型\n整数のみを扱う数値型. 特に操作しなければ数字だけ打つとnumeric型になる.\n1L, 2L, 3L\n\n\n論理型/logical型\n論理式(==, &gt;など)を扱う時に用いる型. 論理型は整数値でも表すことができ、TRUEは1、FALSEは0として扱われる。\nTRUE, FALSE, NA\n\n\nfactor\nNA\n\n\n\nNULL\nNULL\n\n\n\nNaN\nNaN\n\n\n\nInf\nInf\n\n\n\n-Inf\n-Inf\n\n\n\n\n\n\n\n\nRのクラス\n\nベクトル/vector\n行列/matrix, array\nデータフレーム/data.frame\nlist",
+    "text": "オブジェクトに値を代入するには、&lt;-または= を使う.\n# xに10を代入\nx &lt;- 10 \n\n# yに20を代入\ny = 20 \n\n# xとyを足した値をzに代入\nz &lt;- x+y \n\n\n\n\nオブジェクトからの値の取り出しかたには、オブジェクトのクラスによって異なる.\n\nスカラー（ベクトルの長さが1のもの）のオブジェクトの場合、x自体が値を持つ.\n\n\nx &lt;- 10\nx\n\nベクトルのオブジェクトの場合、x[1]のように、カギ括弧内で取り出したい位置（インデックス）を指定して取り出す.\n\n\nx &lt;- c(1, 2, 3, 4, 5) #ベクトルを作成\nx[1] # 1番目の要素を取り出す\nx[2] # 2番目の要素を取り出す\nx[3] # 3番目の要素を取り出す\n\nベクトルに名前がついている時は、x[名前]と指定して値を取り出すことも可能.\n\n\nnames(x) &lt;- c(\"a\", \"b\", \"c\", \"d\", \"e\") # ベクトルに名前をつける\nx[\"a\"] # 名前がaの要素を取り出す\n\n行列・データフレームのオブジェクトの場合、x[1, 1]のように、カギ括弧内で取り出したい位置（インデックス）を指定して取り出す.\nカギ括弧内の前の数字は行のインデックス、後ろの数字は列のインデックスを表す.\n\n\nx &lt;- matrix(1:9, nrow=3, ncol=3) # 3x3の行列を作成\nx[1, 1] # 1行1列目の要素を取り出す\nx[1, 2] # 1行2列目の要素を取り出す\nx[2, 3] # 2行3列目の要素を取り出す\nx[1, ] # 1行目の全ての要素を取り出す\nx[ , 2] # 2列目の全ての要素を取り出す\ny &lt;- data.frame(x=1:3, y=4:6) # データフレームを作成\ny[1, 1] # 1行1列目の要素を取り出す\ny[1, 2] # 1行2列目の要素を取り出す\ny[1, ] # 1行目の全ての要素を取り出す\ny[ , 2] # 2列目の全ての要素を取り出す\n\n行名、列名がついている場合は、x[“行名”, “列名”]と指定して値を取り出すことも可能.\n\n\nrownames(x) &lt;- c('A', 'B', 'C')\ncolnames(x) &lt;- c('D', 'E', 'F')\nx['A', 'D']  # 1行1列目の要素を取り出す",
     "crumbs": [
       "R wiki",
       "基礎",
-      "データ構造"
+      "Rの文法"
+    ]
+  },
+  {
+    "objectID": "r/grammer.html#rの記法について紹介",
+    "href": "r/grammer.html#rの記法について紹介",
+    "title": "Rの文法",
+    "section": "",
+    "text": "オブジェクトに値を代入するには、&lt;-または= を使う.\n# xに10を代入\nx &lt;- 10 \n\n# yに20を代入\ny = 20 \n\n# xとyを足した値をzに代入\nz &lt;- x+y \n\n\n\n\nオブジェクトからの値の取り出しかたには、オブジェクトのクラスによって異なる.\n\nスカラー（ベクトルの長さが1のもの）のオブジェクトの場合、x自体が値を持つ.\n\n\nx &lt;- 10\nx\n\nベクトルのオブジェクトの場合、x[1]のように、カギ括弧内で取り出したい位置（インデックス）を指定して取り出す.\n\n\nx &lt;- c(1, 2, 3, 4, 5) #ベクトルを作成\nx[1] # 1番目の要素を取り出す\nx[2] # 2番目の要素を取り出す\nx[3] # 3番目の要素を取り出す\n\nベクトルに名前がついている時は、x[名前]と指定して値を取り出すことも可能.\n\n\nnames(x) &lt;- c(\"a\", \"b\", \"c\", \"d\", \"e\") # ベクトルに名前をつける\nx[\"a\"] # 名前がaの要素を取り出す\n\n行列・データフレームのオブジェクトの場合、x[1, 1]のように、カギ括弧内で取り出したい位置（インデックス）を指定して取り出す.\nカギ括弧内の前の数字は行のインデックス、後ろの数字は列のインデックスを表す.\n\n\nx &lt;- matrix(1:9, nrow=3, ncol=3) # 3x3の行列を作成\nx[1, 1] # 1行1列目の要素を取り出す\nx[1, 2] # 1行2列目の要素を取り出す\nx[2, 3] # 2行3列目の要素を取り出す\nx[1, ] # 1行目の全ての要素を取り出す\nx[ , 2] # 2列目の全ての要素を取り出す\ny &lt;- data.frame(x=1:3, y=4:6) # データフレームを作成\ny[1, 1] # 1行1列目の要素を取り出す\ny[1, 2] # 1行2列目の要素を取り出す\ny[1, ] # 1行目の全ての要素を取り出す\ny[ , 2] # 2列目の全ての要素を取り出す\n\n行名、列名がついている場合は、x[“行名”, “列名”]と指定して値を取り出すことも可能.\n\n\nrownames(x) &lt;- c('A', 'B', 'C')\ncolnames(x) &lt;- c('D', 'E', 'F')\nx['A', 'D']  # 1行1列目の要素を取り出す",
+    "crumbs": [
+      "R wiki",
+      "基礎",
+      "Rの文法"
+    ]
+  },
+  {
+    "objectID": "bioinfo/amplymate/index.html",
+    "href": "bioinfo/amplymate/index.html",
+    "title": "Amplymate",
+    "section": "",
+    "text": "ここでは、Dockerを使ったアンプリコンシーケンス解析パイプライン（Amplymate）を紹介します。",
+    "crumbs": [
+      "Bioinfomatics",
+      "Amplyamte",
+      "Amplymate"
+    ]
+  },
+  {
+    "objectID": "bioinfo/amplymate/index.html#主な解析内容",
+    "href": "bioinfo/amplymate/index.html#主な解析内容",
+    "title": "Amplymate",
+    "section": "主な解析内容",
+    "text": "主な解析内容\nAmplymateでは、illumina sequencerで得られたデータを対象に、以下の解析ステップを扱います。\n\nプライマー配列に基づくdemultiplex cutadaptを用いて、プライマー配列ごとにリードを分離します。非特異的に増えた配列の除去も目的としています。\nアダプタ配列の除去 cutadaptを用いて、解析に不要なアダプタ配列を除去します。\nクオリティコントロールとASV配列の作成 Rのdada2パッケージを用いて、リードの品質管理、ノイズ除去、ASV（Amplicon Sequence Variant）配列の推定を行います。\n分類群のアノテーション 得られたASV配列に対して、分類群情報を付与します。\nOTU化 vsearchを用いて、ASV配列をOTU（Operational Taxonomic Unit）としてクラスタリングします。",
+    "crumbs": [
+      "Bioinfomatics",
+      "Amplyamte",
+      "Amplymate"
     ]
   },
   {
