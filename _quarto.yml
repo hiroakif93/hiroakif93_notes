@@ -84,7 +84,9 @@ website:
             - bioinfo/NCBI/blast.qmd
             - bioinfo/NCBI/ncbi_genome_download.qmd
         - section: Amplyamte
-          contents: bioinfo/amplymate/index.qmd
+          contents:
+            - bioinfo/amplymate/index.qmd
+            - bioinfo/amplymate/docker,qmd
 
     - title: "Misc"
       style: "docked"
