@@ -46,10 +46,29 @@ website:
         href: bioinfo/index.qmd
       - text: "Dynamical systems"
         href: systems/index.qmd
+      - text: "Statistics"
+        href: stat/index.qmd
       - text: "Misc"
         href: Misc/index.qmd
 
   sidebar:
+    - title: "Statistics"
+      style: "docked"
+      contents:
+        - stat/index.qmd
+        - section: 群集構造解析
+          contents:
+            - stat/permanova.qmd
+            - stat/rda.qmd
+            - stat/permanova-rda.qmd
+        - section: 群集の時間変動
+          contents:
+            - stat/cv-decomposition.qmd
+        - section: その他のメモ
+          contents:
+            - stat/glmm.qmd
+            - stat/lifemap.qmd
+
     - title: "Dynamical system"
       style: "docked"
       contents:

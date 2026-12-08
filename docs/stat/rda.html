@@ -1,0 +1,606 @@
+<!DOCTYPE html>
+<html xmlns="http://www.w3.org/1999/xhtml" lang="ja" xml:lang="ja"><head>
+
+<meta charset="utf-8">
+<meta name="generator" content="quarto-1.5.57">
+
+<meta name="viewport" content="width=device-width, initial-scale=1.0, user-scalable=yes">
+
+<meta name="author" content="ChatGPT">
+
+<title>RDA：多変量回帰から群集の序列化へ – hiroakif93’s Notes</title>
+<style>
+code{white-space: pre-wrap;}
+span.smallcaps{font-variant: small-caps;}
+div.columns{display: flex; gap: min(4vw, 1.5em);}
+div.column{flex: auto; overflow-x: auto;}
+div.hanging-indent{margin-left: 1.5em; text-indent: -1.5em;}
+ul.task-list{list-style: none;}
+ul.task-list li input[type="checkbox"] {
+  width: 0.8em;
+  margin: 0 0.8em 0.2em -1em; /* quarto-specific, see https://github.com/quarto-dev/quarto-cli/issues/4556 */ 
+  vertical-align: middle;
+}
+</style>
+
+
+<script src="../site_libs/quarto-nav/quarto-nav.js"></script>
+<script src="../site_libs/quarto-nav/headroom.min.js"></script>
+<script src="../site_libs/clipboard/clipboard.min.js"></script>
+<script src="../site_libs/quarto-search/autocomplete.umd.js"></script>
+<script src="../site_libs/quarto-search/fuse.min.js"></script>
+<script src="../site_libs/quarto-search/quarto-search.js"></script>
+<meta name="quarto:offset" content="../">
+<script src="../site_libs/quarto-html/quarto.js"></script>
+<script src="../site_libs/quarto-html/popper.min.js"></script>
+<script src="../site_libs/bootstrap/bootstrap.min.js"></script>
+<link href="../site_libs/bootstrap/bootstrap-icons.css" rel="stylesheet">
+<link href="../site_libs/bootstrap/bootstrap.min.css" rel="stylesheet" id="quarto-bootstrap" data-mode="light">
+<script id="quarto-search-options" type="application/json">{
+  "location": "navbar",
+  "copy-button": false,
+  "collapse-after": 3,
+  "panel-placement": "end",
+  "type": "overlay",
+  "limit": 50,
+  "keyboard-shortcut": [
+    "f",
+    "/",
+    "s"
+  ],
+  "show-item-context": false,
+  "language": {
+    "search-no-results-text": "一致なし",
+    "search-matching-documents-text": "一致した文書",
+    "search-copy-link-title": "検索へのリンクをコピー",
+    "search-hide-matches-text": "追加の検索結果を非表示",
+    "search-more-match-text": "追加の検索結果",
+    "search-more-matches-text": "追加の検索結果",
+    "search-clear-button-title": "消去",
+    "search-text-placeholder": "",
+    "search-detached-cancel-button-title": "取消",
+    "search-submit-button-title": "検索",
+    "search-label": "サーチ"
+  }
+}</script>
+
+  <script src="https://cdnjs.cloudflare.com/polyfill/v3/polyfill.min.js?features=es6"></script>
+  <script src="https://cdn.jsdelivr.net/npm/mathjax@3/es5/tex-chtml-full.js" type="text/javascript"></script>
+
+<script type="text/javascript">
+const typesetMath = (el) => {
+  if (window.MathJax) {
+    // MathJax Typeset
+    window.MathJax.typeset([el]);
+  } else if (window.katex) {
+    // KaTeX Render
+    var mathElements = el.getElementsByClassName("math");
+    var macros = [];
+    for (var i = 0; i < mathElements.length; i++) {
+      var texText = mathElements[i].firstChild;
+      if (mathElements[i].tagName == "SPAN") {
+        window.katex.render(texText.data, mathElements[i], {
+          displayMode: mathElements[i].classList.contains('display'),
+          throwOnError: false,
+          macros: macros,
+          fleqn: false
+        });
+      }
+    }
+  }
+}
+window.Quarto = {
+  typesetMath
+};
+</script>
+
+<link rel="stylesheet" href="../styles.css">
+</head>
+
+<body class="nav-sidebar docked nav-fixed">
+
+<div id="quarto-search-results"></div>
+  <header id="quarto-header" class="headroom fixed-top">
+    <nav class="navbar navbar-expand-lg " data-bs-theme="dark">
+      <div class="navbar-container container-fluid">
+      <div class="navbar-brand-container mx-auto">
+    <a class="navbar-brand" href="../index.html">
+    <span class="navbar-title">hiroakif93’s Notes</span>
+    </a>
+  </div>
+            <div id="quarto-search" class="" title="サーチ"></div>
+          <button class="navbar-toggler" type="button" data-bs-toggle="collapse" data-bs-target="#navbarCollapse" aria-controls="navbarCollapse" role="menu" aria-expanded="false" aria-label="ナビゲーションを切り替える" onclick="if (window.quartoToggleHeadroom) { window.quartoToggleHeadroom(); }">
+  <span class="navbar-toggler-icon"></span>
+</button>
+          <div class="collapse navbar-collapse" id="navbarCollapse">
+            <ul class="navbar-nav navbar-nav-scroll me-auto">
+  <li class="nav-item">
+    <a class="nav-link" href="../index.html"> 
+<span class="menu-text">HOME</span></a>
+  </li>  
+  <li class="nav-item">
+    <a class="nav-link" href="../r/index.html"> 
+<span class="menu-text">R wiki</span></a>
+  </li>  
+  <li class="nav-item">
+    <a class="nav-link" href="../bioinfo/index.html"> 
+<span class="menu-text">Bioinfomatics</span></a>
+  </li>  
+  <li class="nav-item">
+    <a class="nav-link" href="../systems/index.html"> 
+<span class="menu-text">Dynamical systems</span></a>
+  </li>  
+  <li class="nav-item">
+    <a class="nav-link active" href="../stat/index.html" aria-current="page"> 
+<span class="menu-text">Statistics</span></a>
+  </li>  
+  <li class="nav-item">
+    <a class="nav-link" href="../Misc/index.html"> 
+<span class="menu-text">Misc</span></a>
+  </li>  
+</ul>
+          </div> <!-- /navcollapse -->
+            <div class="quarto-navbar-tools">
+</div>
+      </div> <!-- /container-fluid -->
+    </nav>
+  <nav class="quarto-secondary-nav">
+    <div class="container-fluid d-flex">
+      <button type="button" class="quarto-btn-toggle btn" data-bs-toggle="collapse" role="button" data-bs-target=".quarto-sidebar-collapse-item" aria-controls="quarto-sidebar" aria-expanded="false" aria-label="サイドバーを切り替える" onclick="if (window.quartoToggleHeadroom) { window.quartoToggleHeadroom(); }">
+        <i class="bi bi-layout-text-sidebar-reverse"></i>
+      </button>
+        <nav class="quarto-page-breadcrumbs" aria-label="breadcrumb"><ol class="breadcrumb"><li class="breadcrumb-item"><a href="../stat/permanova.html">群集構造解析</a></li><li class="breadcrumb-item"><a href="../stat/rda.html">RDA：多変量回帰から群集の序列化へ</a></li></ol></nav>
+        <a class="flex-grow-1" role="navigation" data-bs-toggle="collapse" data-bs-target=".quarto-sidebar-collapse-item" aria-controls="quarto-sidebar" aria-expanded="false" aria-label="サイドバーを切り替える" onclick="if (window.quartoToggleHeadroom) { window.quartoToggleHeadroom(); }">      
+        </a>
+    </div>
+  </nav>
+</header>
+<!-- content -->
+<div id="quarto-content" class="quarto-container page-columns page-rows-contents page-layout-article page-navbar">
+<!-- sidebar -->
+  <nav id="quarto-sidebar" class="sidebar collapse collapse-horizontal quarto-sidebar-collapse-item sidebar-navigation docked overflow-auto">
+    <div class="sidebar-menu-container"> 
+    <ul class="list-unstyled mt-1">
+        <li class="sidebar-item">
+  <div class="sidebar-item-container"> 
+  <a href="../stat/index.html" class="sidebar-item-text sidebar-link">
+ <span class="menu-text">統計・群集構造解析</span></a>
+  </div>
+</li>
+        <li class="sidebar-item sidebar-item-section">
+      <div class="sidebar-item-container"> 
+            <a class="sidebar-item-text sidebar-link text-start" data-bs-toggle="collapse" data-bs-target="#quarto-sidebar-section-1" role="navigation" aria-expanded="true">
+ <span class="menu-text">群集構造解析</span></a>
+          <a class="sidebar-item-toggle text-start" data-bs-toggle="collapse" data-bs-target="#quarto-sidebar-section-1" role="navigation" aria-expanded="true" aria-label="セクションを切り替え">
+            <i class="bi bi-chevron-right ms-2"></i>
+          </a> 
+      </div>
+      <ul id="quarto-sidebar-section-1" class="collapse list-unstyled sidebar-section depth1 show">  
+          <li class="sidebar-item">
+  <div class="sidebar-item-container"> 
+  <a href="../stat/permanova.html" class="sidebar-item-text sidebar-link">
+ <span class="menu-text">PERMANOVA：距離に基づく群集構造の検定</span></a>
+  </div>
+</li>
+          <li class="sidebar-item">
+  <div class="sidebar-item-container"> 
+  <a href="../stat/rda.html" class="sidebar-item-text sidebar-link active">
+ <span class="menu-text">RDA：多変量回帰から群集の序列化へ</span></a>
+  </div>
+</li>
+          <li class="sidebar-item">
+  <div class="sidebar-item-container"> 
+  <a href="../stat/permanova-rda.html" class="sidebar-item-text sidebar-link">
+ <span class="menu-text">PERMANOVAとRDA：比較と数学的同等性</span></a>
+  </div>
+</li>
+      </ul>
+  </li>
+        <li class="sidebar-item sidebar-item-section">
+      <div class="sidebar-item-container"> 
+            <a class="sidebar-item-text sidebar-link text-start" data-bs-toggle="collapse" data-bs-target="#quarto-sidebar-section-2" role="navigation" aria-expanded="true">
+ <span class="menu-text">群集の時間変動</span></a>
+          <a class="sidebar-item-toggle text-start" data-bs-toggle="collapse" data-bs-target="#quarto-sidebar-section-2" role="navigation" aria-expanded="true" aria-label="セクションを切り替え">
+            <i class="bi bi-chevron-right ms-2"></i>
+          </a> 
+      </div>
+      <ul id="quarto-sidebar-section-2" class="collapse list-unstyled sidebar-section depth1 show">  
+          <li class="sidebar-item">
+  <div class="sidebar-item-container"> 
+  <a href="../stat/cv-decomposition.html" class="sidebar-item-text sidebar-link">
+ <span class="menu-text">CVの分解と群間の増幅・相殺</span></a>
+  </div>
+</li>
+      </ul>
+  </li>
+        <li class="sidebar-item sidebar-item-section">
+      <div class="sidebar-item-container"> 
+            <a class="sidebar-item-text sidebar-link text-start" data-bs-toggle="collapse" data-bs-target="#quarto-sidebar-section-3" role="navigation" aria-expanded="true">
+ <span class="menu-text">その他のメモ</span></a>
+          <a class="sidebar-item-toggle text-start" data-bs-toggle="collapse" data-bs-target="#quarto-sidebar-section-3" role="navigation" aria-expanded="true" aria-label="セクションを切り替え">
+            <i class="bi bi-chevron-right ms-2"></i>
+          </a> 
+      </div>
+      <ul id="quarto-sidebar-section-3" class="collapse list-unstyled sidebar-section depth1 show">  
+          <li class="sidebar-item">
+  <div class="sidebar-item-container"> 
+  <a href="../stat/glmm.html" class="sidebar-item-text sidebar-link">
+ <span class="menu-text">一般化線形モデル</span></a>
+  </div>
+</li>
+          <li class="sidebar-item">
+  <div class="sidebar-item-container"> 
+  <a href="../stat/lifemap.html" class="sidebar-item-text sidebar-link">
+ <span class="menu-text">Lifemap</span></a>
+  </div>
+</li>
+      </ul>
+  </li>
+    </ul>
+    </div>
+</nav>
+<div id="quarto-sidebar-glass" class="quarto-sidebar-collapse-item" data-bs-toggle="collapse" data-bs-target=".quarto-sidebar-collapse-item"></div>
+<!-- margin-sidebar -->
+    <div id="quarto-margin-sidebar" class="sidebar margin-sidebar">
+        <nav id="TOC" role="doc-toc" class="toc-active">
+    <h2 id="toc-title">目次</h2>
+   
+  <ul>
+  <li><a href="#rdaは何を可視化するのか" id="toc-rdaは何を可視化するのか" class="nav-link active" data-scroll-target="#rdaは何を可視化するのか">RDAは何を可視化するのか</a></li>
+  <li><a href="#データと中心化" id="toc-データと中心化" class="nav-link" data-scroll-target="#データと中心化">データと中心化</a></li>
+  <li><a href="#第1段階多変量回帰で説明される部分を求める" id="toc-第1段階多変量回帰で説明される部分を求める" class="nav-link" data-scroll-target="#第1段階多変量回帰で説明される部分を求める">第1段階：多変量回帰で説明される部分を求める</a>
+  <ul class="collapse">
+  <li><a href="#最小二乗回帰" id="toc-最小二乗回帰" class="nav-link" data-scroll-target="#最小二乗回帰">最小二乗回帰</a></li>
+  <li><a href="#平方和の直交分解" id="toc-平方和の直交分解" class="nav-link" data-scroll-target="#平方和の直交分解">平方和の直交分解</a></li>
+  </ul></li>
+  <li><a href="#sec-svd" id="toc-sec-svd" class="nav-link" data-scroll-target="#sec-svd">第2段階：SVDでRDA軸を求める</a>
+  <ul class="collapse">
+  <li><a href="#軸の寄与率には分母が2種類ある" id="toc-軸の寄与率には分母が2種類ある" class="nav-link" data-scroll-target="#軸の寄与率には分母が2種類ある">軸の寄与率には分母が2種類ある</a></li>
+  </ul></li>
+  <li><a href="#手計算できる例" id="toc-手計算できる例" class="nav-link" data-scroll-target="#手計算できる例">手計算できる例</a></li>
+  <li><a href="#sec-hellinger" id="toc-sec-hellinger" class="nav-link" data-scroll-target="#sec-hellinger">群集データの前処理：Hellinger変換</a></li>
+  <li><a href="#sec-ordination" id="toc-sec-ordination" class="nav-link" data-scroll-target="#sec-ordination">序列化図の例</a>
+  <ul class="collapse">
+  <li><a href="#予測サンプルの配置を描く" id="toc-予測サンプルの配置を描く" class="nav-link" data-scroll-target="#予測サンプルの配置を描く">予測サンプルの配置を描く</a></li>
+  <li><a href="#図を読むときの区別" id="toc-図を読むときの区別" class="nav-link" data-scroll-target="#図を読むときの区別">図を読むときの区別</a></li>
+  </ul></li>
+  <li><a href="#r2調整済みr2partial-rda" id="toc-r2調整済みr2partial-rda" class="nav-link" data-scroll-target="#r2調整済みr2partial-rda"><span class="math inline">\(R^2\)</span>、調整済み<span class="math inline">\(R^2\)</span>、partial RDA</a>
+  <ul class="collapse">
+  <li><a href="#説明率と過剰適合" id="toc-説明率と過剰適合" class="nav-link" data-scroll-target="#説明率と過剰適合">説明率と過剰適合</a></li>
+  <li><a href="#共変量を取り除くpartial-rda" id="toc-共変量を取り除くpartial-rda" class="nav-link" data-scroll-target="#共変量を取り除くpartial-rda">共変量を取り除くpartial RDA</a></li>
+  </ul></li>
+  <li><a href="#braycurtisを使うならdb-rda" id="toc-braycurtisを使うならdb-rda" class="nav-link" data-scroll-target="#braycurtisを使うならdb-rda">Bray–Curtisを使うならdb-RDA</a></li>
+  <li><a href="#解釈と報告" id="toc-解釈と報告" class="nav-link" data-scroll-target="#解釈と報告">解釈と報告</a></li>
+  <li><a href="#次に読む参考文献" id="toc-次に読む参考文献" class="nav-link" data-scroll-target="#次に読む参考文献">次に読む・参考文献</a></li>
+  </ul>
+<div class="quarto-other-links"><h2>その他のリンク</h2><ul><li><a href="https://hiroakif93.github.io/"><i class="bi bi-link-45deg"></i>Hiroaki Fujita's Website</a></li></ul></div></nav>
+    </div>
+<!-- main -->
+<main class="content" id="quarto-document-content">
+
+<header id="title-block-header" class="quarto-title-block default"><nav class="quarto-page-breadcrumbs quarto-title-breadcrumbs d-none d-lg-block" aria-label="breadcrumb"><ol class="breadcrumb"><li class="breadcrumb-item"><a href="../stat/permanova.html">群集構造解析</a></li><li class="breadcrumb-item"><a href="../stat/rda.html">RDA：多変量回帰から群集の序列化へ</a></li></ol></nav>
+<div class="quarto-title">
+<h1 class="title">RDA：多変量回帰から群集の序列化へ</h1>
+<p class="subtitle lead">環境で説明された変動を、射影とSVDで読み解く</p>
+</div>
+
+
+
+<div class="quarto-title-meta">
+
+    <div>
+    <div class="quarto-title-meta-heading">作者</div>
+    <div class="quarto-title-meta-contents">
+             <p>ChatGPT </p>
+          </div>
+  </div>
+    
+    <div>
+    <div class="quarto-title-meta-heading">公開</div>
+    <div class="quarto-title-meta-contents">
+      <p class="date">2026年11月20日</p>
+    </div>
+  </div>
+  
+    
+  </div>
+  
+
+
+</header>
+
+
+<p><strong>作成者：ChatGPT</strong> · <a href="../stat/index.html">統計の入口</a> · <a href="../stat/permanova.html">PERMANOVA</a> · <a href="../stat/permanova-rda.html">比較・数学的同等性</a></p>
+<section id="rdaは何を可視化するのか" class="level2">
+<h2 data-anchor-id="rdaは何を可視化するのか">RDAは何を可視化するのか</h2>
+<p>RDA（redundancy analysis、冗長性分析）は、<strong>群集データのうち、指定した環境変数で線形に説明できる変動を取り出し、その大きな方向から順に図にする方法</strong>です。</p>
+<p>発想は「各種を環境変数に重回帰する」「その予測値の行列をPCAする」という2段階です。多変量回帰は環境との関係を取り出し、PCAに相当する特異値分解（SVD）はそれを少数の軸に整理します。veganでの仕様は<a href="https://vegandevs.github.io/vegan/reference/cca.html">rda公式ヘルプ</a>で確認できます。</p>
+<table class="caption-top table">
+<colgroup>
+<col style="width: 33%">
+<col style="width: 33%">
+<col style="width: 33%">
+</colgroup>
+<thead>
+<tr class="header">
+<th style="text-align: left;">方法</th>
+<th style="text-align: left;">取り出す変動</th>
+<th style="text-align: left;">典型的な目的</th>
+</tr>
+</thead>
+<tbody>
+<tr class="odd">
+<td style="text-align: left;">PCA</td>
+<td style="text-align: left;">応答データ全体の大きな変動</td>
+<td style="text-align: left;">環境を指定せず群集パターンを見る</td>
+</tr>
+<tr class="even">
+<td style="text-align: left;">RDA</td>
+<td style="text-align: left;">指定した環境で説明される変動</td>
+<td style="text-align: left;">環境に対応する群集の変化方向を見る</td>
+</tr>
+<tr class="odd">
+<td style="text-align: left;">PERMANOVA</td>
+<td style="text-align: left;">距離で定義した変動をモデルで分解</td>
+<td style="text-align: left;">関連の効果量と置換検定を示す</td>
+</tr>
+</tbody>
+</table>
+<div class="callout callout-style-default callout-note callout-titled" title="RDAの図と検定は異なる役割">
+<div class="callout-header d-flex align-content-center">
+<div class="callout-icon-container">
+<i class="callout-icon"></i>
+</div>
+<div class="callout-title-container flex-fill">
+RDAの図と検定は異なる役割
+</div>
+</div>
+<div class="callout-body-container callout-body">
+<p>図は、モデルが説明する変動の方向を示します。環境との関連が置換の下で有意かどうかは、別に置換検定で調べます。同じデータ・Euclidean距離・モデル・置換方式なら、その全体検定はPERMANOVAと一致します。<a href="../stat/permanova-rda.html">証明と数値例</a>を参照してください。</p>
+</div>
+</div>
+</section>
+<section id="データと中心化" class="level2">
+<h2 data-anchor-id="データと中心化">データと中心化</h2>
+<p>群集行列を<span class="math inline">\(\mathbf Y\in\mathbb R^{n\times s}\)</span>、切片以外のモデル行列を<span class="math inline">\(\mathbf X\in\mathbb R^{n\times k}\)</span>とします。行は同じ<span class="math inline">\(n\)</span>サンプル、応答の列は<span class="math inline">\(s\)</span>種、モデル行列の列は連続変数や因子のコントラストです。</p>
+<p><span class="math display">\[
+\mathbf J=\mathbf I_n-\frac1n\mathbf1\mathbf1^\mathsf T,
+\qquad \mathbf Y_c=\mathbf J\mathbf Y,
+\qquad \mathbf X_c=\mathbf J\mathbf X.
+\]</span></p>
+<p>中心化は列平均を引く操作です。切片は平均群集を表し、RDAでは平均からの変動を分解します。ここからの基本式は、切片あり、条件付けする共変量なし、観測への等しい重み、応答列の標準化なしを仮定します。</p>
+<p>水温が1変数なら<span class="math inline">\(\mathbf X_c\)</span>は中心化した水温の1列です。処理区などの因子は複数の列に展開されます。水温を℃から別の単位に線形変換してもモデルの部分空間は同じなので、理論上、予測値と全体の<span class="math inline">\(R^2\)</span>は変わりません。一方、応答の種ごとの標準化は群集変動への重みを変えます。</p>
+</section>
+<section id="第1段階多変量回帰で説明される部分を求める" class="level2">
+<h2 data-anchor-id="第1段階多変量回帰で説明される部分を求める">第1段階：多変量回帰で説明される部分を求める</h2>
+<section id="最小二乗回帰" class="level3">
+<h3 data-anchor-id="最小二乗回帰">最小二乗回帰</h3>
+<p><span class="math display">\[
+\mathbf Y_c=\mathbf X_c\mathbf B+\mathbf E.
+\]</span></p>
+<p>係数行列<span class="math inline">\(\mathbf B\)</span>は<span class="math inline">\(k\times s\)</span>です。各種の回帰を横に並べたものと考えられます。<span class="math inline">\(\mathbf X_c\)</span>の列が一次独立なら、最小二乗解は、</p>
+<p><span class="math display">\[
+\widehat{\mathbf B}=
+(\mathbf X_c^\mathsf T\mathbf X_c)^{-1}
+\mathbf X_c^\mathsf T\mathbf Y_c.
+\]</span></p>
+<p>ここで<span class="math inline">\(\mathbf X_c\)</span>の列空間への直交射影を</p>
+<p><span class="math display">\[
+\boxed{\mathbf H=
+\mathbf X_c(\mathbf X_c^\mathsf T\mathbf X_c)^{-1}
+\mathbf X_c^\mathsf T}
+\]</span></p>
+<p>とおくと、</p>
+<p><span class="math display">\[
+\widehat{\mathbf Y}_c=\mathbf H\mathbf Y_c,\qquad
+\mathbf E=(\mathbf I_n-\mathbf H)\mathbf Y_c.
+\]</span></p>
+<p><span class="math inline">\(\mathbf H\)</span>は<span class="math inline">\(s\times s\)</span>の種の関係行列ではなく、<strong><span class="math inline">\(n\times n\)</span>のサンプルに作用する行列</strong>です。各種の<span class="math inline">\(n\)</span>観測を、環境モデルで表せるベクトルへ射影します。実装では不安定な逆行列の直接計算を避け、QR分解などを使います。共線性がある場合にも予測部分空間は定まりますが、個々の係数は一意とは限りません。</p>
+</section>
+<section id="平方和の直交分解" class="level3">
+<h3 data-anchor-id="平方和の直交分解">平方和の直交分解</h3>
+<p><span class="math inline">\(\mathbf H^\mathsf T=\mathbf H\)</span>、<span class="math inline">\(\mathbf H^2=\mathbf H\)</span>なので、予測部分と残差は直交します。Frobeniusノルム<span class="math inline">\(\|\cdot\|_F\)</span>は全要素の二乗和の平方根です。</p>
+<p><span class="math display">\[
+\underbrace{\|\mathbf Y_c\|_F^2}_{SS_T}
+=\underbrace{\|\widehat{\mathbf Y}_c\|_F^2}_{SS_M}
++\underbrace{\|\mathbf E\|_F^2}_{SS_E},
+\]</span></p>
+<p><span class="math display">\[
+\boxed{SS_M=
+\operatorname{tr}(\mathbf Y_c^\mathsf T\mathbf H\mathbf Y_c)}.
+\]</span></p>
+<p>この最後の式が<a href="../stat/permanova.html#sec-gower">PERMANOVAの<span class="math inline">\(\operatorname{tr}(\mathbf H\mathbf G)\)</span></a>とつながります。</p>
+</section>
+</section>
+<section id="sec-svd" class="level2">
+<h2 data-anchor-id="sec-svd">第2段階：SVDでRDA軸を求める</h2>
+<p>予測行列を特異値分解します。</p>
+<p><span class="math display">\[
+\widehat{\mathbf Y}_c=\mathbf U\boldsymbol\Sigma\mathbf V^\mathsf T,
+\qquad \mathbf U^\mathsf T\mathbf U=\mathbf I,
+\qquad \mathbf V^\mathsf T\mathbf V=\mathbf I.
+\]</span></p>
+<p><span class="math inline">\(\boldsymbol\Sigma=\operatorname{diag}(\sigma_1,\ldots,\sigma_q)\)</span>、<span class="math inline">\(\sigma_1\ge\cdots\ge\sigma_q&gt;0\)</span>とします。<span class="math inline">\(q\)</span>は予測行列のランクで、</p>
+<p><span class="math display">\[q\le\min\{\operatorname{rank}(\mathbf X_c),s,n-1\}\]</span></p>
+<p>です。第<span class="math inline">\(a\)</span>軸の種方向は<span class="math inline">\(\mathbf v_a\)</span>、その方向への予測サンプル座標は<span class="math inline">\(\sigma_a\mathbf u_a\)</span>です。第1軸は予測行列の変動を最大に捉える方向、第2軸は第1軸と直交する中で次に大きい方向です。</p>
+<p><span class="math display">\[
+SS_M=\sum_{a=1}^q\sigma_a^2,
+\qquad \lambda_a=\frac{\sigma_a^2}{n-1}.
+\]</span></p>
+<p>通常の共分散型RDAでは<span class="math inline">\(\lambda_a\)</span>が固有値です。veganのRDAのinertia（慣性）は、このように平方和を<span class="math inline">\(n-1\)</span>で割った尺度です。PERMANOVAの平方和と直接比較するときは、同じ尺度にそろえます。</p>
+<section id="軸の寄与率には分母が2種類ある" class="level3">
+<h3 data-anchor-id="軸の寄与率には分母が2種類ある">軸の寄与率には分母が2種類ある</h3>
+<p><span class="math display">\[
+\text{説明部分内の寄与率}=\frac{\sigma_a^2}{SS_M},\qquad
+\text{全変動に対する寄与率}=\frac{\sigma_a^2}{SS_T}.
+\]</span></p>
+<p>例えばモデルが全変動の40%を説明し、RDA1が説明部分の75%を表すなら、RDA1は全変動の30%を表します。図に「75%」と書くなら、分母が説明部分であることを明記します。環境1変数の線形モデルでは制約軸は最大1本です。残差のPC軸をRDA2と読み替えてはいけません。</p>
+</section>
+</section>
+<section id="手計算できる例" class="level2">
+<h2 data-anchor-id="手計算できる例">手計算できる例</h2>
+<p>比較ページと共通の人工例を使います。</p>
+<p><span class="math display">\[
+\mathbf Y=\begin{pmatrix}1&amp;4\\2&amp;3\\2&amp;2\\4&amp;2\end{pmatrix},
+\qquad\mathbf x=\begin{pmatrix}1\\2\\3\\4\end{pmatrix}.
+\]</span></p>
+<p>種平均は<span class="math inline">\((2.25,2.75)\)</span>、<span class="math inline">\(\mathbf x_c=(-1.5,-0.5,0.5,1.5)^\mathsf T\)</span>です。</p>
+<p><span class="math display">\[
+\mathbf x_c^\mathsf T\mathbf x_c=5,\quad
+\mathbf x_c^\mathsf T\mathbf Y_c=(4.5,-3.5),\quad
+\widehat{\mathbf B}=(0.9,-0.7).
+\]</span></p>
+<p>元の尺度の回帰式は<span class="math inline">\(\widehat Y_{i1}=0.9x_i\)</span>、<span class="math inline">\(\widehat Y_{i2}=4.5-0.7x_i\)</span>です。水温の増加に沿って種1は増え、種2は減ります。</p>
+<p><span class="math display">\[
+\widehat{\mathbf Y}_c=
+\begin{pmatrix}-1.35&amp;1.05\\-0.45&amp;0.35\\0.45&amp;-0.35\\1.35&amp;-1.05\end{pmatrix},
+\qquad SS_M=6.5.
+\]</span></p>
+<p>予測値はすべて1本の直線上にあり、RDA軸は1本です。その特異値は<span class="math inline">\(\sqrt{6.5}\)</span>、種方向の単位ベクトルの1つは<span class="math inline">\((0.9,-0.7)^\mathsf T/\sqrt{1.3}\)</span>です。軸の符号は反転しても同じ解です。</p>
+</section>
+<section id="sec-hellinger" class="level2">
+<h2 data-anchor-id="sec-hellinger">群集データの前処理：Hellinger変換</h2>
+<p>生の存在量をそのまま使うRDAは、変動の大きい種や総存在量の差に強く影響されます。相対組成を重視する場合には、目的に応じてHellinger変換を検討できます。</p>
+<p><span class="math display">\[
+Z_{ij}=\sqrt{\frac{Y_{ij}}{\sum_{k=1}^sY_{ik}}}.
+\]</span></p>
+<p>これは「サンプルごとに相対存在量にする」「平方根を取る」の2段階です。変換後の<span class="math inline">\(\mathbf Z\)</span>でRDAを行うと、Hellinger距離に基づく解析になります。この距離には、定義によって定数<span class="math inline">\(1/\sqrt2\)</span>を付ける流儀もあります。全距離への共通の定数倍は<span class="math inline">\(R^2\)</span>やpseudo-<span class="math inline">\(F\)</span>を変えません。</p>
+<p>全ゼロ行では式の分母が0になります。解析前に検出し、そのサンプルが空の群集なのか欠測・失敗なのかを確認して扱いを決めます。Hellinger変換は総存在量の情報を取り除き、組成を解析する選択です。単なる数値安定化ではありません。<a href="https://doi.org/10.1007/s004420100716">Legendre &amp; Gallagher (2001)</a>と<a href="https://vegandevs.github.io/vegan/reference/decostand.html">decostand公式ヘルプ</a>を参照してください。</p>
+<p>種ごとに分散をそろえる標準化は、Hellinger変換とは別の操作です。変換の後に標準化を加えると、さらに応答の幾何学が変わります。RDAと比較するPERMANOVAにも、同じ前処理を施した行列のEuclidean距離を使う必要があります。</p>
+</section>
+<section id="sec-ordination" class="level2">
+<h2 data-anchor-id="sec-ordination">序列化図の例</h2>
+<p>砂丘植生の20サンプルを例に、Hellinger変換した種組成と環境の関係を示します。土壌A1層の厚さを連続変数、管理区分を因子として用います。植生データはveganの付属データに基づきます。</p>
+<p>全体検定とは別に、項ごとの逐次検定・周辺検定、軸ごとの検定もできます。目的に合うものを事前に選びます。<a href="https://vegandevs.github.io/vegan/reference/anova.cca.html">置換検定の解説</a>に検定対象と置換方式が整理されています。</p>
+<section id="予測サンプルの配置を描く" class="level3">
+<h3 data-anchor-id="予測サンプルの配置を描く">予測サンプルの配置を描く</h3>
+<p>以下では予測されたサンプル（LC scores）を示します。生のサンプル座標とは異なり、環境で説明された成分だけの配置です。</p>
+<div id="fig-rda-ordination" class="quarto-float quarto-figure quarto-figure-center" alt="環境から予測された20サンプルをRDA1とRDA2に配置した図。管理区分ごとの色分けと重心、土壌A1層の厚さの矢印を示す。">
+<figure class="quarto-float quarto-float-fig figure">
+<div aria-describedby="fig-rda-ordination-caption-0ceaefa1-69ba-4598-a22c-09a6ac19f8ca">
+<img src="figures/rda-ordination.svg" style="width:100.0%" alt="環境から予測された20サンプルをRDA1とRDA2に配置した図。管理区分ごとの色分けと重心、土壌A1層の厚さの矢印を示す。" class="figure-img">
+</div>
+<figcaption class="quarto-float-caption-bottom quarto-float-caption quarto-float-fig" id="fig-rda-ordination-caption-0ceaefa1-69ba-4598-a22c-09a6ac19f8ca">
+図&nbsp;1: Hellinger変換後の砂丘植生のRDA。点は環境から予測されたサンプル座標（LC）、色は管理区分、矢印は連続環境変数A1、文字は管理区分の重心。最初の2制約軸を表示し、サンプル間の距離を重視する規格化を用いた。
+</figcaption>
+</figure>
+</div>
+</section>
+<section id="図を読むときの区別" class="level3">
+<h3 data-anchor-id="図を読むときの区別">図を読むときの区別</h3>
+<table class="caption-top table">
+<colgroup>
+<col style="width: 33%">
+<col style="width: 33%">
+<col style="width: 33%">
+</colgroup>
+<thead>
+<tr class="header">
+<th style="text-align: left;">要素</th>
+<th style="text-align: left;">読み方</th>
+<th style="text-align: left;">限界</th>
+</tr>
+</thead>
+<tbody>
+<tr class="odd">
+<td style="text-align: left;">サンプル点</td>
+<td style="text-align: left;">似た座標は、表示された軸上で似た説明成分を持つ</td>
+<td style="text-align: left;">2軸に捨てた変動と残差がある</td>
+</tr>
+<tr class="even">
+<td style="text-align: left;">環境矢印</td>
+<td style="text-align: left;">その変数が増える方向の目安</td>
+<td style="text-align: left;">長さはスコアの規格化にも依存し、p値や因果効果を示さない</td>
+</tr>
+<tr class="odd">
+<td style="text-align: left;">因子の重心</td>
+<td style="text-align: left;">各水準に対応する位置</td>
+<td style="text-align: left;">因子を連続勾配の矢印のように解釈しない</td>
+</tr>
+<tr class="even">
+<td style="text-align: left;">種スコア</td>
+<td style="text-align: left;">種が序列化軸のどの方向に対応するか</td>
+<td style="text-align: left;">大きな種別の効果や有意性を単独で証明しない</td>
+</tr>
+</tbody>
+</table>
+<p>スコアの規格化には、サンプル間の距離を重視するものと、種側の関係を読み取ることを重視するものがあります。軸数と規格化によって近似の意味が変わるため、種とサンプルの点同士の単純な距離を存在量と同一視せず、軸の表す割合とスコアの定義を確認します。</p>
+<p>観測した応答から得るサンプルスコア（WA scores）と、環境の線形結合による予測サンプルスコア（LC scores）は異なります。最初に、どちらを図示したかを記録します。スコアの定義は<a href="https://vegandevs.github.io/vegan/reference/cca.object.html">序列化スコアの解説</a>も参照してください。</p>
+</section>
+</section>
+<section id="r2調整済みr2partial-rda" class="level2">
+<h2 data-anchor-id="r2調整済みr2partial-rda"><span class="math inline">\(R^2\)</span>、調整済み<span class="math inline">\(R^2\)</span>、partial RDA</h2>
+<section id="説明率と過剰適合" class="level3">
+<h3 data-anchor-id="説明率と過剰適合">説明率と過剰適合</h3>
+<p><span class="math display">\[
+R^2=\frac{SS_M}{SS_T},\qquad
+R_{\mathrm{adj}}^2=1-(1-R^2)\frac{n-1}{n-1-r}.
+\]</span></p>
+<p>これは通常の、条件付けを伴わないRDAでの式です。説明変数を増やすと標本内の<span class="math inline">\(R^2\)</span>は下がりませんが、調整済み<span class="math inline">\(R^2\)</span>は自由度を考慮し、負になることもあります。予測性能の保証ではなく、検証データに対する予測とは区別します。</p>
+</section>
+<section id="共変量を取り除くpartial-rda" class="level3">
+<h3 data-anchor-id="共変量を取り除くpartial-rda">共変量を取り除くpartial RDA</h3>
+<p>例えば地点間の平均差を取り除き、水温との地点内の関連を調べる場合、地点を共変量として条件付けるpartial RDAを用います。</p>
+<p>中心化した共変量の列空間への射影を<span class="math inline">\(\mathbf H_Z\)</span>、<span class="math inline">\(\mathbf M_Z=\mathbf I-\mathbf H_Z\)</span>とおくと、応答と説明変数の両方から共変量の成分を取り除きます。</p>
+<p><span class="math display">\[\mathbf Y_*=\mathbf M_Z\mathbf Y_c,\qquad
+\mathbf X_*=\mathbf M_Z\mathbf X_c.\]</span></p>
+<p>この<span class="math inline">\(\mathbf Y_*\)</span>を<span class="math inline">\(\mathbf X_*\)</span>に回帰します。地点の平均差を共変量で除く操作と、置換を地点内に制限する操作は役割が異なります。条件付けだけで自己相関や反復測定の依存がなくなるとは限りません。自由度、置換対象、<span class="math inline">\(R^2\)</span>の分母も、通常の全体モデルと区別して記載します。</p>
+</section>
+</section>
+<section id="braycurtisを使うならdb-rda" class="level2">
+<h2 data-anchor-id="braycurtisを使うならdb-rda">Bray–Curtisを使うならdb-RDA</h2>
+<p>通常のRDAは、解析に使った応答行列のEuclidean幾何に基づきます。Bray–Curtis距離での序列化・モデル検定が目的なら、distance-based RDA（db-RDA）を使います。</p>
+<p>非Euclidean距離のGower中心化行列には、負の固有値が生じることがあります。負の成分も含む距離分解と、正の主座標だけを用いる近似では、結果が同じとは限りません。PERMANOVAとの同等性を比較する際は、同じ距離分解を用います。平方根変換やLingoes補正を使う場合も、両手法の設定をそろえます。補正後は解析対象の距離が変わります。<a href="https://vegandevs.github.io/vegan/reference/dbrda.html">db-RDAの解説</a>を参照してください。</p>
+</section>
+<section id="解釈と報告" class="level2">
+<h2 data-anchor-id="解釈と報告">解釈と報告</h2>
+<p>RDAの線形性は、前処理した応答とモデル行列の間の線形性です。Hellinger変換や多項式を使えば、元の存在量と水温の直線関係を仮定しているわけではありません。それでも、応答曲線の取り違え、共線性、外れ値、季節性・空間構造による交絡を検討する必要があります。</p>
+<p>結果には、応答の前処理、説明式、条件付け、応答列の標準化の有無、全体の<span class="math inline">\(R^2\)</span>と調整済み<span class="math inline">\(R^2\)</span>、置換の設計・回数・p値、図のスコアの種類・規格化・軸寄与率の分母を記載します。軸の見やすい分離だけで関連や因果を判断しません。</p>
+</section>
+<section id="次に読む参考文献" class="level2">
+<h2 data-anchor-id="次に読む参考文献">次に読む・参考文献</h2>
+<ul>
+<li><a href="../stat/permanova.html">PERMANOVA：距離の平方和と置換検定</a></li>
+<li><a href="../stat/permanova-rda.html">比較・数学的同等性：RDAとPERMANOVAの検定が一致する条件</a></li>
+<li>Legendre, P. &amp; Gallagher, E. D. (2001). <em>Ecologically meaningful transformations for ordination of species data</em>. Oecologia, 129, 271–280. <a href="https://doi.org/10.1007/s004420100716">DOI</a></li>
+<li>Legendre, P. &amp; Anderson, M. J. (1999). <em>Distance-based redundancy analysis: testing multispecies responses in multifactorial ecological experiments</em>. Ecological Monographs, 69, 1–24. <a href="https://doi.org/10.1890/0012-9615%281999%29069%5B0001%3ADBRATM%5D2.0.CO%3B2">DOI</a></li>
+<li>実装の参考資料：<a href="https://vegandevs.github.io/vegan/reference/cca.html">RDA</a>、<a href="https://vegandevs.github.io/vegan/reference/anova.cca.html">置換検定</a>、<a href="https://vegandevs.github.io/vegan/reference/plot.cca.html">序列化図とスコア</a>、<a href="https://vegandevs.github.io/vegan/reference/RsquareAdj.html">調整済み説明率</a>、<a href="https://vegandevs.github.io/vegan/reference/dbrda.html">db-RDA</a>。</li>
+</ul>
+
+
+</section>
+
+</main> <!-- /main -->
+</div> <!-- /content -->
+<footer class="footer">
+  <div class="nav-footer">
+    <div class="nav-footer-left">
+<p style="text-align: left; padding-left: 5%;">
+Copyright 2024, Hiroaki Fujita.<br> Graduate School of Biostudies,<br> Center for Living Systems Information Science (CeLiSIS),<br> Kyoto University.
+</p>
+</div>   
+    <div class="nav-footer-center">
+      &nbsp;
+    </div>
+    <div class="nav-footer-right">
+      <ul class="footer-items list-unstyled">
+    <li class="nav-item compact">
+    <a class="nav-link" href="https://github.com/hiroakif93">
+      <i class="bi bi-github" role="img">
+</i> 
+    </a>
+  </li>  
+    <li class="nav-item">
+    <a class="nav-link" href="https://scholar.google.com/citations?hl=ja&amp;user=YaIBsrwAAAAJ">
+<p>Google scholar</p>
+</a>
+  </li>  
+</ul>
+    </div>
+  </div>
+</footer>
+
+
+
+
+</body></html>

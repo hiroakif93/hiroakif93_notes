@@ -1,0 +1,199 @@
+---
+title: "CVの分解と群間の増幅・相殺"
+author: "ChatGPT"
+date: 2026-11-27
+date-format: "YYYY年M月D日"
+lang: ja
+format: html
+---
+
+**作成者：ChatGPT** · [統計の入口](index.qmd)
+
+群集全体の総存在量：$X_T=X_R+X_N$。時間平均：$\mu_T$。標準偏差：$\sigma_T$。
+
+$$
+CV_T=\frac{\sigma_T}{\mu_T}
+$$
+
+## CVの分解方法一覧 {#sec-methods}
+
+::: {.table-responsive}
+
+| 分解方法 | 分解式 | 評価対象 |
+|:--|:--|:--|
+| ① [共同変動指数](https://doi.org/10.1111/ele.12019 "Thibaut & Connolly (2013), 式(3)・(4)：CVの乗法的分解") | $\displaystyle CV_T=\sqrt{\phi_T}\sum_i p_iCV_i$ | 個体群の変動性と種間の同調性 |
+| ② 標準偏差による配分 | $\displaystyle CV_T=\frac{\sqrt{\phi_T}}{\mu_T}\left(\sum_{i\in R}\sigma_i+\sum_{i\in N}\sigma_i\right)$ | $R$・$N$の個体群変動量に基づく配分 |
+| ③ [分散・共分散分解（3項）](#sec-variance-references "Roscher et al. (2011), 式(3)–(6), Fig. 4b；関連例：Hammond et al. (2020)") | $\displaystyle CV_T^2=\frac{\sigma_R^2+\sigma_N^2+2\operatorname{Cov}(X_R,X_N)}{\mu_T^2}$ | $R$・$N$の集約された変動性と群間の増幅・相殺 |
+| ④ [分散・共分散分解（5項）](#sec-variance-references "Roscher et al. (2011), Fig. 4a–f；関連例：Segrestin & Lepš (2022)") | $\displaystyle CV_T^2=V_R+V_N+C_{RR}+C_{NN}+C_{RN}$ | 各種の変動性、群内・群間の増幅・相殺 |
+| ⑤ [オイラーリスク分解](https://arxiv.org/html/0708.2542#S3.SS1 "Tasche (2008), §3.1, 式(3.4a)：標準偏差の寄与の分解") | $\displaystyle CV_T=\frac{\operatorname{Cov}(X_R,X_T)}{\sigma_T\mu_T}+\frac{\operatorname{Cov}(X_N,X_T)}{\sigma_T\mu_T}$ | $R$・$N$の総存在量の変動への正味の寄与 |
+
+:::
+
+## 各分解項の定義 {#sec-terms}
+
+::: {.table-responsive}
+
+| 分解項 | 計算式 | 意味 |
+|:--|:--|:--|
+| [$\phi_T$](https://doi.org/10.1086/589746 "Loreau & de Mazancourt (2008), 式(9)：共同変動指数の定義") | $\displaystyle\frac{\sigma_T^2}{\left(\sum_i\sigma_i\right)^2}$ | 群集全体の共同変動指数 |
+| $p_i$ | $\displaystyle\frac{\mu_i}{\mu_T}$ | 平均存在量による重み |
+| $V_R$ | $\displaystyle\frac{\sum_{i\in R}\sigma_i^2}{\mu_T^2}$ | $R$に属する各種の変動 |
+| $V_N$ | $\displaystyle\frac{\sum_{i\in N}\sigma_i^2}{\mu_T^2}$ | $N$に属する各種の変動 |
+| $C_{RR}$ | $\displaystyle\frac{2\sum_{\substack{i<j\\i,j\in R}}\operatorname{Cov}(X_i,X_j)}{\mu_T^2}$ | $R$内の増幅・相殺 |
+| $C_{NN}$ | $\displaystyle\frac{2\sum_{\substack{i<j\\i,j\in N}}\operatorname{Cov}(X_i,X_j)}{\mu_T^2}$ | $N$内の増幅・相殺 |
+| $C_{RN}$ | $\displaystyle\frac{2\operatorname{Cov}(X_R,X_N)}{\mu_T^2}$ | $R$・$N$間の増幅・相殺 |
+
+:::
+
+## 標準形からの式変形 {#sec-derivation}
+
+![CVの標準形と5つの分解方法の関係。矢印は本ノートでの式変形。](figures/cv-decomposition-flow.png){#fig-cv-decomposition-flow width=100% fig-alt="CVの定義から共同変動指数①と標準偏差配分②への流れ、二乗CVから3項分解③と5項分解④への流れ、群間共分散の等分からオイラー分解⑤への流れ。"}
+
+### 標準形 → ① → ②
+
+$S=\sum_i\sigma_i$、$\sqrt{\phi_T}=\sigma_T/S$、$p_iCV_i=\sigma_i/\mu_T$による書き換え。[^synchrony]
+
+$$
+\begin{aligned}
+CV_T
+&=\frac{\sigma_T}{\mu_T}
+=\frac{\sigma_T}{S}\frac{S}{\mu_T}\\
+&=\sqrt{\phi_T}\sum_i\frac{\sigma_i}{\mu_T}
+=\sqrt{\phi_T}\sum_i p_iCV_i
+&&\text{①}\\
+&=\frac{\sqrt{\phi_T}}{\mu_T}
+\left(\sum_{i\in R}\sigma_i+\sum_{i\in N}\sigma_i\right)
+&&\text{②}
+\end{aligned}
+$$
+
+### 標準形 → ③ → ④
+
+両辺の二乗と、和の分散の展開。[^variance]
+
+$$
+\begin{aligned}
+CV_T^2
+&=\frac{\operatorname{Var}(X_R+X_N)}{\mu_T^2}\\
+&=\frac{\sigma_R^2+\sigma_N^2+2\operatorname{Cov}(X_R,X_N)}{\mu_T^2}
+&&\text{③}
+\end{aligned}
+$$
+
+群分散の種別展開：
+
+$$
+\frac{\sigma_R^2}{\mu_T^2}=V_R+C_{RR},\qquad
+\frac{\sigma_N^2}{\mu_T^2}=V_N+C_{NN}.
+$$
+
+$$
+CV_T^2=V_R+V_N+C_{RR}+C_{NN}+C_{RN}
+\qquad\text{④}
+$$
+
+### ③・④ → ⑤
+
+共分散の線形性による展開と、$\sigma_T\mu_T$による除算（$\sigma_T>0$）。[^euler]
+
+$$
+\begin{aligned}
+\sigma_T^2
+&=\operatorname{Cov}(X_R+X_N,X_T)\\
+&=\operatorname{Cov}(X_R,X_T)+\operatorname{Cov}(X_N,X_T),\\[4pt]
+CV_T
+&=\frac{\operatorname{Cov}(X_R,X_T)}{\sigma_T\mu_T}
++\frac{\operatorname{Cov}(X_N,X_T)}{\sigma_T\mu_T}
+\qquad\text{⑤}
+\end{aligned}
+$$
+
+④との対応：**群間共分散の等分と、$CV_T$による除算**。
+
+$$
+\begin{aligned}
+E_R
+&=\frac{\sigma_R^2+\operatorname{Cov}(X_R,X_N)}{\sigma_T\mu_T}
+=\frac{V_R+C_{RR}+C_{RN}/2}{CV_T},\\
+E_N
+&=\frac{\sigma_N^2+\operatorname{Cov}(X_R,X_N)}{\sigma_T\mu_T}
+=\frac{V_N+C_{NN}+C_{RN}/2}{CV_T},\\
+CV_T&=E_R+E_N.
+\end{aligned}
+$$
+
+## 増幅・相殺効果の評価指標 {#sec-amplification}
+
+::: {.table-responsive}
+
+| 指標 | 計算式 | 意味 |
+|:--|:--|:--|
+| 共分散項 | $\displaystyle\frac{2\operatorname{Cov}(X_R,X_N)}{\mu_T^2}$ | 二乗CVに対する増幅・相殺量 |
+| [相対的な増幅・相殺効果](https://doi.org/10.2307/1938071 "Schluter (1984)の分散比との関係：A = VR − 1（本ノートでの式変形）") | $\displaystyle A_{RN}=\frac{2\operatorname{Cov}(X_R,X_N)}{\sigma_R^2+\sigma_N^2}$ | 無相関状態を基準とした二乗CVの増減率 |
+| CVの増減率 | $\displaystyle\sqrt{1+A_{RN}}-1$ | 無相関状態を基準としたCVの増減率 |
+| 相関係数 | $\displaystyle\rho_{RN}=\frac{\operatorname{Cov}(X_R,X_N)}{\sigma_R\sigma_N}$ | 変動パターンの同調性 |
+
+:::
+
+## 分解方法の比較 {#sec-comparison}
+
+::: {.table-responsive}
+
+| 評価対象 | ① | ② | ③ | ④ | ⑤ |
+|:--|:--:|:--:|:--:|:--:|:--:|
+| 各種の変動性の分離 | ○ | ○ | — | ○ | — |
+| 群集全体の同調性の分離 | ○ | ○ | — | — | — |
+| $R$内の増幅・相殺の分離 | — | — | — | ○ | — |
+| $N$内の増幅・相殺の分離 | — | — | — | ○ | — |
+| $R$・$N$間の増幅・相殺の分離 | — | — | ○ | ○ | — |
+| $R$・$N$の正味の寄与 | — | — | — | — | ○ |
+| CVの加法的分解 | — | ○ | — | — | ○ |
+| 二乗CVの加法的分解 | — | — | ○ | ○ | — |
+
+:::
+
+## 研究目的に応じた選択 {#sec-euler}
+
+今回の研究目的に適した方法：**④と⑤の併用**。
+
+- **④**：変動の構成要素の分離。
+- **⑤**：$R$・$N$それぞれの正味の寄与の評価。
+
+⑤の位置づけ：標準偏差のオイラー分解を平均値で標準化した分解。
+
+$A_{RN}$の位置づけ：今回の記号による、**2群の分散比から1を引いた指標**。[^variance-ratio]
+
+## 出典と対応箇所 {#sec-references}
+
+### 共同変動指数とCV {#sec-synchrony-references}
+
+::: {.table-responsive}
+
+| 出典 | 数式・内容 | 位置づけ・対応箇所 |
+|:--|:--|:--|
+| [Loreau & de Mazancourt (2008)](https://doi.org/10.1086/589746 "Species Synchrony and Its Drivers: Neutral and Nonneutral Community Dynamics in Fluctuating Environments") — *The American Naturalist* | $\displaystyle\phi_T=\frac{\sigma_T^2}{(\sum_i\sigma_i)^2}$ | 共同変動指数の提案。式(9) |
+| [Thibaut & Connolly (2013)](https://doi.org/10.1111/ele.12019 "Understanding diversity–stability relationships: towards a unified model of portfolio effects") — *Ecology Letters* | $\displaystyle CV_T=\sqrt{\phi_T}\sum_i p_iCV_i$ | 共同変動指数を用いたCVの乗法的分解。式(3)・(4) |
+| [Loreau & de Mazancourt (2013)](https://doi.org/10.1111/ele.12073 "Biodiversity and ecosystem stability: a synthesis of underlying mechanisms") — *Ecology Letters* | $\displaystyle CV_T^2=\frac{\sigma_T^2}{\mu_T^2}$、分散・共分散と共同変動指数の関係 | 安定化メカニズムの理論的検証。式(2)–(4) |
+
+:::
+
+### ③・④の応用・関連例 {#sec-variance-references}
+
+::: {.table-responsive}
+
+| 対応 | 出典 | 内容 | 対応箇所 |
+|:--|:--|:--|:--|
+| ③ 3項分解 | [Roscher et al. (2011)](https://doi.org/10.1111/j.1365-2745.2011.01875.x "Identifying population- and community-level mechanisms of diversity–stability relationships in experimental grasslands") — *Journal of Ecology* | 7年間の草地実験における植物機能群間の補償的動態の評価 | 式(3)–(6)、Fig. 4b |
+| ③の関連分解 | [Hammond et al. (2020)](https://doi.org/10.1002/ecs2.3078 "Disentangling local, metapopulation, and cross-community sources of stabilization and asynchrony in metacommunities") — *Ecosphere* | メタ群集における異なる階層の非同調性・安定化効果の分離 | 式(2)、Fig. 1 |
+| ④ 5項分解 | [Roscher et al. (2011)](https://doi.org/10.1111/j.1365-2745.2011.01875.x "Identifying population- and community-level mechanisms of diversity–stability relationships in experimental grasslands") — *Journal of Ecology* | 植物の機能群内・機能群間の分散と共分散の評価 | Fig. 4a–f |
+| ④の関連分解 | [Segrestin & Lepš (2022)](https://doi.org/10.1111/1365-2745.13898 "Towards a better ecological understanding of metacommunity stability: A multiscale framework to disentangle population variability and synchrony effects") — *Journal of Ecology* | 16年間の草地データによる分散・共分散行列の階層的分解 | 式(2)–(4)、Fig. 1・4 |
+
+:::
+
+[^synchrony]: 共同変動指数$\phi_T$の定義：[Loreau & de Mazancourt (2008), 式(9)](https://doi.org/10.1086/589746)。①のCVの乗法的分解：[Thibaut & Connolly (2013), 式(3)・(4)](https://doi.org/10.1111/ele.12019)。②は①の群別集計。
+
+[^variance]: 二乗CV、分散・共分散、共同変動指数の関係：[Loreau & de Mazancourt (2013), 式(2)–(4)](https://doi.org/10.1111/ele.12073)。③・④は、和の分散の恒等式の2群への整理。応用・関連例：[文献対応表](#sec-variance-references)。
+
+[^euler]: 標準偏差のオイラー寄与$\operatorname{Cov}(X_i,X_T)/\sigma_T$：[Tasche (2008), *Capital Allocation to Business Units and Sub-Portfolios: the Euler Principle*, §3.1, 式(3.4a), $c=1$](https://arxiv.org/html/0708.2542#S3.SS1)。⑤は、各寄与を$\mu_T$で標準化した形。④との対応は、本ノートでの式変形。
+
+[^variance-ratio]: 分散比の定義：[Schluter (1984), *A Variance Test for Detecting Species Associations, with Some Example Applications*](https://doi.org/10.2307/1938071)。2群への適用による$\mathrm{VR}_{RN}=\sigma_T^2/(\sigma_R^2+\sigma_N^2)$、$A_{RN}=\mathrm{VR}_{RN}-1$（本ノートでの式変形）。

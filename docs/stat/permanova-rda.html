@@ -1,0 +1,864 @@
+<!DOCTYPE html>
+<html xmlns="http://www.w3.org/1999/xhtml" lang="ja" xml:lang="ja"><head>
+
+<meta charset="utf-8">
+<meta name="generator" content="quarto-1.5.57">
+
+<meta name="viewport" content="width=device-width, initial-scale=1.0, user-scalable=yes">
+
+<meta name="author" content="ChatGPT">
+
+<title>PERMANOVAとRDA：比較と数学的同等性 – hiroakif93’s Notes</title>
+<style>
+code{white-space: pre-wrap;}
+span.smallcaps{font-variant: small-caps;}
+div.columns{display: flex; gap: min(4vw, 1.5em);}
+div.column{flex: auto; overflow-x: auto;}
+div.hanging-indent{margin-left: 1.5em; text-indent: -1.5em;}
+ul.task-list{list-style: none;}
+ul.task-list li input[type="checkbox"] {
+  width: 0.8em;
+  margin: 0 0.8em 0.2em -1em; /* quarto-specific, see https://github.com/quarto-dev/quarto-cli/issues/4556 */ 
+  vertical-align: middle;
+}
+</style>
+
+
+<script src="../site_libs/quarto-nav/quarto-nav.js"></script>
+<script src="../site_libs/quarto-nav/headroom.min.js"></script>
+<script src="../site_libs/clipboard/clipboard.min.js"></script>
+<script src="../site_libs/quarto-search/autocomplete.umd.js"></script>
+<script src="../site_libs/quarto-search/fuse.min.js"></script>
+<script src="../site_libs/quarto-search/quarto-search.js"></script>
+<meta name="quarto:offset" content="../">
+<script src="../site_libs/quarto-html/quarto.js"></script>
+<script src="../site_libs/quarto-html/popper.min.js"></script>
+<script src="../site_libs/bootstrap/bootstrap.min.js"></script>
+<link href="../site_libs/bootstrap/bootstrap-icons.css" rel="stylesheet">
+<link href="../site_libs/bootstrap/bootstrap.min.css" rel="stylesheet" id="quarto-bootstrap" data-mode="light">
+<script id="quarto-search-options" type="application/json">{
+  "location": "navbar",
+  "copy-button": false,
+  "collapse-after": 3,
+  "panel-placement": "end",
+  "type": "overlay",
+  "limit": 50,
+  "keyboard-shortcut": [
+    "f",
+    "/",
+    "s"
+  ],
+  "show-item-context": false,
+  "language": {
+    "search-no-results-text": "一致なし",
+    "search-matching-documents-text": "一致した文書",
+    "search-copy-link-title": "検索へのリンクをコピー",
+    "search-hide-matches-text": "追加の検索結果を非表示",
+    "search-more-match-text": "追加の検索結果",
+    "search-more-matches-text": "追加の検索結果",
+    "search-clear-button-title": "消去",
+    "search-text-placeholder": "",
+    "search-detached-cancel-button-title": "取消",
+    "search-submit-button-title": "検索",
+    "search-label": "サーチ"
+  }
+}</script>
+
+  <script src="https://cdnjs.cloudflare.com/polyfill/v3/polyfill.min.js?features=es6"></script>
+  <script src="https://cdn.jsdelivr.net/npm/mathjax@3/es5/tex-chtml-full.js" type="text/javascript"></script>
+
+<script type="text/javascript">
+const typesetMath = (el) => {
+  if (window.MathJax) {
+    // MathJax Typeset
+    window.MathJax.typeset([el]);
+  } else if (window.katex) {
+    // KaTeX Render
+    var mathElements = el.getElementsByClassName("math");
+    var macros = [];
+    for (var i = 0; i < mathElements.length; i++) {
+      var texText = mathElements[i].firstChild;
+      if (mathElements[i].tagName == "SPAN") {
+        window.katex.render(texText.data, mathElements[i], {
+          displayMode: mathElements[i].classList.contains('display'),
+          throwOnError: false,
+          macros: macros,
+          fleqn: false
+        });
+      }
+    }
+  }
+}
+window.Quarto = {
+  typesetMath
+};
+</script>
+
+<link rel="stylesheet" href="../styles.css">
+</head>
+
+<body class="nav-sidebar docked nav-fixed">
+
+<div id="quarto-search-results"></div>
+  <header id="quarto-header" class="headroom fixed-top">
+    <nav class="navbar navbar-expand-lg " data-bs-theme="dark">
+      <div class="navbar-container container-fluid">
+      <div class="navbar-brand-container mx-auto">
+    <a class="navbar-brand" href="../index.html">
+    <span class="navbar-title">hiroakif93’s Notes</span>
+    </a>
+  </div>
+            <div id="quarto-search" class="" title="サーチ"></div>
+          <button class="navbar-toggler" type="button" data-bs-toggle="collapse" data-bs-target="#navbarCollapse" aria-controls="navbarCollapse" role="menu" aria-expanded="false" aria-label="ナビゲーションを切り替える" onclick="if (window.quartoToggleHeadroom) { window.quartoToggleHeadroom(); }">
+  <span class="navbar-toggler-icon"></span>
+</button>
+          <div class="collapse navbar-collapse" id="navbarCollapse">
+            <ul class="navbar-nav navbar-nav-scroll me-auto">
+  <li class="nav-item">
+    <a class="nav-link" href="../index.html"> 
+<span class="menu-text">HOME</span></a>
+  </li>  
+  <li class="nav-item">
+    <a class="nav-link" href="../r/index.html"> 
+<span class="menu-text">R wiki</span></a>
+  </li>  
+  <li class="nav-item">
+    <a class="nav-link" href="../bioinfo/index.html"> 
+<span class="menu-text">Bioinfomatics</span></a>
+  </li>  
+  <li class="nav-item">
+    <a class="nav-link" href="../systems/index.html"> 
+<span class="menu-text">Dynamical systems</span></a>
+  </li>  
+  <li class="nav-item">
+    <a class="nav-link active" href="../stat/index.html" aria-current="page"> 
+<span class="menu-text">Statistics</span></a>
+  </li>  
+  <li class="nav-item">
+    <a class="nav-link" href="../Misc/index.html"> 
+<span class="menu-text">Misc</span></a>
+  </li>  
+</ul>
+          </div> <!-- /navcollapse -->
+            <div class="quarto-navbar-tools">
+</div>
+      </div> <!-- /container-fluid -->
+    </nav>
+  <nav class="quarto-secondary-nav">
+    <div class="container-fluid d-flex">
+      <button type="button" class="quarto-btn-toggle btn" data-bs-toggle="collapse" role="button" data-bs-target=".quarto-sidebar-collapse-item" aria-controls="quarto-sidebar" aria-expanded="false" aria-label="サイドバーを切り替える" onclick="if (window.quartoToggleHeadroom) { window.quartoToggleHeadroom(); }">
+        <i class="bi bi-layout-text-sidebar-reverse"></i>
+      </button>
+        <nav class="quarto-page-breadcrumbs" aria-label="breadcrumb"><ol class="breadcrumb"><li class="breadcrumb-item"><a href="../stat/permanova.html">群集構造解析</a></li><li class="breadcrumb-item"><a href="../stat/permanova-rda.html">PERMANOVAとRDA：比較と数学的同等性</a></li></ol></nav>
+        <a class="flex-grow-1" role="navigation" data-bs-toggle="collapse" data-bs-target=".quarto-sidebar-collapse-item" aria-controls="quarto-sidebar" aria-expanded="false" aria-label="サイドバーを切り替える" onclick="if (window.quartoToggleHeadroom) { window.quartoToggleHeadroom(); }">      
+        </a>
+    </div>
+  </nav>
+</header>
+<!-- content -->
+<div id="quarto-content" class="quarto-container page-columns page-rows-contents page-layout-article page-navbar">
+<!-- sidebar -->
+  <nav id="quarto-sidebar" class="sidebar collapse collapse-horizontal quarto-sidebar-collapse-item sidebar-navigation docked overflow-auto">
+    <div class="sidebar-menu-container"> 
+    <ul class="list-unstyled mt-1">
+        <li class="sidebar-item">
+  <div class="sidebar-item-container"> 
+  <a href="../stat/index.html" class="sidebar-item-text sidebar-link">
+ <span class="menu-text">統計・群集構造解析</span></a>
+  </div>
+</li>
+        <li class="sidebar-item sidebar-item-section">
+      <div class="sidebar-item-container"> 
+            <a class="sidebar-item-text sidebar-link text-start" data-bs-toggle="collapse" data-bs-target="#quarto-sidebar-section-1" role="navigation" aria-expanded="true">
+ <span class="menu-text">群集構造解析</span></a>
+          <a class="sidebar-item-toggle text-start" data-bs-toggle="collapse" data-bs-target="#quarto-sidebar-section-1" role="navigation" aria-expanded="true" aria-label="セクションを切り替え">
+            <i class="bi bi-chevron-right ms-2"></i>
+          </a> 
+      </div>
+      <ul id="quarto-sidebar-section-1" class="collapse list-unstyled sidebar-section depth1 show">  
+          <li class="sidebar-item">
+  <div class="sidebar-item-container"> 
+  <a href="../stat/permanova.html" class="sidebar-item-text sidebar-link">
+ <span class="menu-text">PERMANOVA：距離に基づく群集構造の検定</span></a>
+  </div>
+</li>
+          <li class="sidebar-item">
+  <div class="sidebar-item-container"> 
+  <a href="../stat/rda.html" class="sidebar-item-text sidebar-link">
+ <span class="menu-text">RDA：多変量回帰から群集の序列化へ</span></a>
+  </div>
+</li>
+          <li class="sidebar-item">
+  <div class="sidebar-item-container"> 
+  <a href="../stat/permanova-rda.html" class="sidebar-item-text sidebar-link active">
+ <span class="menu-text">PERMANOVAとRDA：比較と数学的同等性</span></a>
+  </div>
+</li>
+      </ul>
+  </li>
+        <li class="sidebar-item sidebar-item-section">
+      <div class="sidebar-item-container"> 
+            <a class="sidebar-item-text sidebar-link text-start" data-bs-toggle="collapse" data-bs-target="#quarto-sidebar-section-2" role="navigation" aria-expanded="true">
+ <span class="menu-text">群集の時間変動</span></a>
+          <a class="sidebar-item-toggle text-start" data-bs-toggle="collapse" data-bs-target="#quarto-sidebar-section-2" role="navigation" aria-expanded="true" aria-label="セクションを切り替え">
+            <i class="bi bi-chevron-right ms-2"></i>
+          </a> 
+      </div>
+      <ul id="quarto-sidebar-section-2" class="collapse list-unstyled sidebar-section depth1 show">  
+          <li class="sidebar-item">
+  <div class="sidebar-item-container"> 
+  <a href="../stat/cv-decomposition.html" class="sidebar-item-text sidebar-link">
+ <span class="menu-text">CVの分解と群間の増幅・相殺</span></a>
+  </div>
+</li>
+      </ul>
+  </li>
+        <li class="sidebar-item sidebar-item-section">
+      <div class="sidebar-item-container"> 
+            <a class="sidebar-item-text sidebar-link text-start" data-bs-toggle="collapse" data-bs-target="#quarto-sidebar-section-3" role="navigation" aria-expanded="true">
+ <span class="menu-text">その他のメモ</span></a>
+          <a class="sidebar-item-toggle text-start" data-bs-toggle="collapse" data-bs-target="#quarto-sidebar-section-3" role="navigation" aria-expanded="true" aria-label="セクションを切り替え">
+            <i class="bi bi-chevron-right ms-2"></i>
+          </a> 
+      </div>
+      <ul id="quarto-sidebar-section-3" class="collapse list-unstyled sidebar-section depth1 show">  
+          <li class="sidebar-item">
+  <div class="sidebar-item-container"> 
+  <a href="../stat/glmm.html" class="sidebar-item-text sidebar-link">
+ <span class="menu-text">一般化線形モデル</span></a>
+  </div>
+</li>
+          <li class="sidebar-item">
+  <div class="sidebar-item-container"> 
+  <a href="../stat/lifemap.html" class="sidebar-item-text sidebar-link">
+ <span class="menu-text">Lifemap</span></a>
+  </div>
+</li>
+      </ul>
+  </li>
+    </ul>
+    </div>
+</nav>
+<div id="quarto-sidebar-glass" class="quarto-sidebar-collapse-item" data-bs-toggle="collapse" data-bs-target=".quarto-sidebar-collapse-item"></div>
+<!-- margin-sidebar -->
+    <div id="quarto-margin-sidebar" class="sidebar margin-sidebar">
+        <nav id="TOC" role="doc-toc" class="toc-active">
+    <h2 id="toc-title">目次</h2>
+   
+  <ul>
+  <li><a href="#結論平方和の分解に使う内積構造が同じ" id="toc-結論平方和の分解に使う内積構造が同じ" class="nav-link active" data-scroll-target="#結論平方和の分解に使う内積構造が同じ">結論：平方和の分解に使う内積構造が同じ</a>
+  <ul class="collapse">
+  <li><a href="#方法の比較" id="toc-方法の比較" class="nav-link" data-scroll-target="#方法の比較">方法の比較</a></li>
+  </ul></li>
+  <li><a href="#sec-conditions" id="toc-sec-conditions" class="nav-link" data-scroll-target="#sec-conditions">同等性を述べるための条件</a></li>
+  <li><a href="#記号をそろえる" id="toc-記号をそろえる" class="nav-link" data-scroll-target="#記号をそろえる">記号をそろえる</a></li>
+  <li><a href="#sec-proof" id="toc-sec-proof" class="nav-link" data-scroll-target="#sec-proof">距離から内積へ：なぜGower中心化をするのか</a>
+  <ul class="collapse">
+  <li><a href="#euclidean距離を展開する" id="toc-euclidean距離を展開する" class="nav-link" data-scroll-target="#euclidean距離を展開する">Euclidean距離を展開する</a></li>
+  <li><a href="#mathbf-gと主座標分析pcoa" id="toc-mathbf-gと主座標分析pcoa" class="nav-link" data-scroll-target="#mathbf-gと主座標分析pcoa"><span class="math inline">\(\mathbf G\)</span>と主座標分析（PCoA）</a></li>
+  </ul></li>
+  <li><a href="#平方和r2pseudo-fの一致" id="toc-平方和r2pseudo-fの一致" class="nav-link" data-scroll-target="#平方和r2pseudo-fの一致">平方和・<span class="math inline">\(R^2\)</span>・pseudo-<span class="math inline">\(F\)</span>の一致</a>
+  <ul class="collapse">
+  <li><a href="#説明平方和" id="toc-説明平方和" class="nav-link" data-scroll-target="#説明平方和">説明平方和</a></li>
+  <li><a href="#全平方和と残差平方和" id="toc-全平方和と残差平方和" class="nav-link" data-scroll-target="#全平方和と残差平方和">全平方和と残差平方和</a></li>
+  <li><a href="#逐次周辺効果と条件付けのあるモデル" id="toc-逐次周辺効果と条件付けのあるモデル" class="nav-link" data-scroll-target="#逐次周辺効果と条件付けのあるモデル">逐次・周辺効果と条件付けのあるモデル</a></li>
+  </ul></li>
+  <li><a href="#同じpermutationならp値まで一致する" id="toc-同じpermutationならp値まで一致する" class="nav-link" data-scroll-target="#同じpermutationならp値まで一致する">同じPermutationならp値まで一致する</a></li>
+  <li><a href="#sec-example" id="toc-sec-example" class="nav-link" data-scroll-target="#sec-example">4サンプルの数値例</a>
+  <ul class="collapse">
+  <li><a href="#元データと回帰" id="toc-元データと回帰" class="nav-link" data-scroll-target="#元データと回帰">元データと回帰</a></li>
+  <li><a href="#距離から計算しても同じ" id="toc-距離から計算しても同じ" class="nav-link" data-scroll-target="#距離から計算しても同じ">距離から計算しても同じ</a></li>
+  <li><a href="#予測と残差を種空間で見る" id="toc-予測と残差を種空間で見る" class="nav-link" data-scroll-target="#予測と残差を種空間で見る">予測と残差を種空間で見る</a></li>
+  </ul></li>
+  <li><a href="#sec-permutation-example" id="toc-sec-permutation-example" class="nav-link" data-scroll-target="#sec-permutation-example">共通の置換でp値を比較する</a></li>
+  <li><a href="#sec-distances" id="toc-sec-distances" class="nav-link" data-scroll-target="#sec-distances">Hellinger・Bray–Curtis・db-RDAの整理</a>
+  <ul class="collapse">
+  <li><a href="#braycurtisではdb-rdaと比較する" id="toc-braycurtisではdb-rdaと比較する" class="nav-link" data-scroll-target="#braycurtisではdb-rdaと比較する">Bray–Curtisではdb-RDAと比較する</a></li>
+  <li><a href="#非euclidean距離と負の固有値" id="toc-非euclidean距離と負の固有値" class="nav-link" data-scroll-target="#非euclidean距離と負の固有値">非Euclidean距離と負の固有値</a></li>
+  </ul></li>
+  <li><a href="#sec-species" id="toc-sec-species" class="nav-link" data-scroll-target="#sec-species">「水温と相関する種が多いと説明力が上がる？」</a></li>
+  <li><a href="#一致しないときの確認と結果の使い分け" id="toc-一致しないときの確認と結果の使い分け" class="nav-link" data-scroll-target="#一致しないときの確認と結果の使い分け">一致しないときの確認と結果の使い分け</a></li>
+  <li><a href="#参考文献と関連ページ" id="toc-参考文献と関連ページ" class="nav-link" data-scroll-target="#参考文献と関連ページ">参考文献と関連ページ</a></li>
+  </ul>
+<div class="quarto-other-links"><h2>その他のリンク</h2><ul><li><a href="https://hiroakif93.github.io/"><i class="bi bi-link-45deg"></i>Hiroaki Fujita's Website</a></li></ul></div></nav>
+    </div>
+<!-- main -->
+<main class="content" id="quarto-document-content">
+
+<header id="title-block-header" class="quarto-title-block default"><nav class="quarto-page-breadcrumbs quarto-title-breadcrumbs d-none d-lg-block" aria-label="breadcrumb"><ol class="breadcrumb"><li class="breadcrumb-item"><a href="../stat/permanova.html">群集構造解析</a></li><li class="breadcrumb-item"><a href="../stat/permanova-rda.html">PERMANOVAとRDA：比較と数学的同等性</a></li></ol></nav>
+<div class="quarto-title">
+<h1 class="title">PERMANOVAとRDA：比較と数学的同等性</h1>
+<p class="subtitle lead">距離と内積をつなぎ、同じ検定になる条件を確かめる</p>
+</div>
+
+
+
+<div class="quarto-title-meta">
+
+    <div>
+    <div class="quarto-title-meta-heading">作者</div>
+    <div class="quarto-title-meta-contents">
+             <p>ChatGPT </p>
+          </div>
+  </div>
+    
+    <div>
+    <div class="quarto-title-meta-heading">公開</div>
+    <div class="quarto-title-meta-contents">
+      <p class="date">2026年11月20日</p>
+    </div>
+  </div>
+  
+    
+  </div>
+  
+
+
+</header>
+
+
+<p><strong>作成者：ChatGPT</strong> · <a href="../stat/index.html">統計の入口</a> · <a href="../stat/permanova.html">PERMANOVAの解説</a> · <a href="../stat/rda.html">RDAの解説</a></p>
+<section id="結論平方和の分解に使う内積構造が同じ" class="level2">
+<h2 data-anchor-id="結論平方和の分解に使う内積構造が同じ">結論：平方和の分解に使う内積構造が同じ</h2>
+<p><strong>PERMANOVAとRDAが同じ検定結果を与える理由は、平方和を分解するために使う内積構造が、Euclidean距離では同じになることです。</strong></p>
+<p>平方和は、ベクトルの長さの二乗を合計したものです。長さの二乗は、自分自身との内積で表せます。さらに、環境への射影を通して説明平方和を求めるには、サンプル間の内積に相当する情報が必要になります。</p>
+<p>RDAは元の群集行列を中心化し、その内積構造<span class="math inline">\(\mathbf Y_c\mathbf Y_c^\mathsf T\)</span>を使います。PERMANOVAは距離から出発するため、距離二乗行列をGower二重中心化して、内積に相当する行列<span class="math inline">\(\mathbf G\)</span>を求めます。Euclidean距離なら、</p>
+<p><span class="math display">\[\boxed{\mathbf G=-\frac12\mathbf J\mathbf D^{(2)}\mathbf J
+=\mathbf Y_c\mathbf Y_c^\mathsf T}\]</span></p>
+<p>となります。したがって、同じ環境モデルへの射影<span class="math inline">\(\mathbf H\)</span>を使えば、説明平方和も、</p>
+<p><span class="math display">\[\boxed{\operatorname{tr}(\mathbf H\mathbf G)
+=\operatorname{tr}(\mathbf Y_c^\mathsf T\mathbf H\mathbf Y_c)}\]</span></p>
+<p>と一致します。<strong>「平方和を求めるための内積の情報を、異なる出発点から取り出しているが、その情報が同じ」というのが、両手法の同等性の核心です。</strong></p>
+<p>同じ応答データ、Euclidean距離、説明モデル、検定・置換設定をそろえると、この共通の平方和から<span class="math inline">\(R^2\)</span>、pseudo-<span class="math inline">\(F\)</span>、p値も一致します。RDAは、さらに説明された変動を序列化軸に分けて図示します。両者の検定結果の一致を、独立した2つの証拠として数えることはできません。この対応は<a href="https://vegandevs.github.io/vegan/reference/adonis.html">veganの公式解説</a>にも記載されています。</p>
+<section id="方法の比較" class="level3">
+<h3 data-anchor-id="方法の比較">方法の比較</h3>
+<table class="caption-top table">
+<colgroup>
+<col style="width: 33%">
+<col style="width: 33%">
+<col style="width: 33%">
+</colgroup>
+<thead>
+<tr class="header">
+<th style="text-align: left;">観点</th>
+<th style="text-align: left;">PERMANOVA</th>
+<th style="text-align: left;">通常のRDA</th>
+</tr>
+</thead>
+<tbody>
+<tr class="odd">
+<td style="text-align: left;">出発点</td>
+<td style="text-align: left;">サンプル間の距離・非類似度</td>
+<td style="text-align: left;">サンプル×応答変数の行列</td>
+</tr>
+<tr class="even">
+<td style="text-align: left;">説明変数</td>
+<td style="text-align: left;">連続変数・因子・交互作用など</td>
+<td style="text-align: left;">同左</td>
+</tr>
+<tr class="odd">
+<td style="text-align: left;">幾何学</td>
+<td style="text-align: left;">選んだ距離で決まる</td>
+<td style="text-align: left;">解析した応答行列のEuclidean幾何</td>
+</tr>
+<tr class="even">
+<td style="text-align: left;">中核の計算</td>
+<td style="text-align: left;">距離から作った<span class="math inline">\(\mathbf G\)</span>をモデルで分解</td>
+<td style="text-align: left;">多変量回帰し、予測値をSVD</td>
+</tr>
+<tr class="odd">
+<td style="text-align: left;">主な出力</td>
+<td style="text-align: left;">平方和、<span class="math inline">\(R^2\)</span>、pseudo-<span class="math inline">\(F\)</span>、置換p値</td>
+<td style="text-align: left;">同じ変動の検定に加え、制約軸・種やサンプルのスコア</td>
+</tr>
+<tr class="even">
+<td style="text-align: left;">Bray–Curtisとの対応</td>
+<td style="text-align: left;">そのまま距離を指定できる</td>
+<td style="text-align: left;">通常のRDAの代わりにdb-RDAを使う</td>
+</tr>
+</tbody>
+</table>
+</section>
+</section>
+<section id="sec-conditions" class="level2">
+<h2 data-anchor-id="sec-conditions">同等性を述べるための条件</h2>
+<p>以下では、観測に等しい重みを与え、切片を含み、条件付けする共変量のない<strong>モデル全体の検定</strong>をまず扱います。</p>
+<ol type="1">
+<li>同じサンプルを同じ行順で使う。欠測や全ゼロ行の扱いもそろえる。</li>
+<li>同じ応答行列を使う。変換・種ごとの標準化まで含めてそろえる。</li>
+<li>PERMANOVAにはその行列のEuclidean距離を使う。</li>
+<li>同じモデル行列、ランク、自由度、検定対象を使う。</li>
+<li>p値の比較では、同じ許容置換、実際の置換行列、残差を含む置換方式、超過の数え方を使う。</li>
+</ol>
+<p>この条件の下で、同じ尺度に換算した平方和、<span class="math inline">\(R^2\)</span>、pseudo-<span class="math inline">\(F\)</span>が一致します。同一Permutationで各回の統計量も一致するのでp値も一致します。実際の数値計算では丸め誤差の範囲での一致です。</p>
+</section>
+<section id="記号をそろえる" class="level2">
+<h2 data-anchor-id="記号をそろえる">記号をそろえる</h2>
+<table class="caption-top table">
+<colgroup>
+<col style="width: 50%">
+<col style="width: 50%">
+</colgroup>
+<thead>
+<tr class="header">
+<th style="text-align: left;">記号</th>
+<th style="text-align: left;">次元・意味</th>
+</tr>
+</thead>
+<tbody>
+<tr class="odd">
+<td style="text-align: left;"><span class="math inline">\(\mathbf Y\)</span></td>
+<td style="text-align: left;"><span class="math inline">\(n\times s\)</span>。<span class="math inline">\(n\)</span>サンプル、<span class="math inline">\(s\)</span>種の応答行列</td>
+</tr>
+<tr class="even">
+<td style="text-align: left;"><span class="math inline">\(\mathbf X\)</span></td>
+<td style="text-align: left;"><span class="math inline">\(n\times k\)</span>。切片以外の説明モデル行列</td>
+</tr>
+<tr class="odd">
+<td style="text-align: left;"><span class="math inline">\(\mathbf J=\mathbf I_n-\mathbf1\mathbf1^\mathsf T/n\)</span></td>
+<td style="text-align: left;"><span class="math inline">\(n\times n\)</span>。列平均を引く中心化行列</td>
+</tr>
+<tr class="even">
+<td style="text-align: left;"><span class="math inline">\(\mathbf Y_c=\mathbf J\mathbf Y\)</span>, <span class="math inline">\(\mathbf X_c=\mathbf J\mathbf X\)</span></td>
+<td style="text-align: left;">列ごとに中心化した行列</td>
+</tr>
+<tr class="odd">
+<td style="text-align: left;"><span class="math inline">\(r=\operatorname{rank}(\mathbf X_c)\)</span></td>
+<td style="text-align: left;">説明部分の自由度</td>
+</tr>
+<tr class="even">
+<td style="text-align: left;"><span class="math inline">\(\mathbf H=\mathbf X_c(\mathbf X_c^\mathsf T\mathbf X_c)^{-1}\mathbf X_c^\mathsf T\)</span></td>
+<td style="text-align: left;"><span class="math inline">\(n\times n\)</span>。環境モデルの部分空間への直交射影</td>
+</tr>
+<tr class="odd">
+<td style="text-align: left;"><span class="math inline">\(\mathbf D^{(2)}=(d_{ij}^{\,2})\)</span></td>
+<td style="text-align: left;">距離の<strong>要素ごとの二乗</strong>。行列積ではない</td>
+</tr>
+<tr class="even">
+<td style="text-align: left;"><span class="math inline">\(\mathbf G=-\mathbf J\mathbf D^{(2)}\mathbf J/2\)</span></td>
+<td style="text-align: left;"><span class="math inline">\(n\times n\)</span>。Gower二重中心化行列</td>
+</tr>
+</tbody>
+</table>
+<p><span class="math inline">\(\mathbf H\)</span>の逆行列の式は、<span class="math inline">\(\mathbf X_c\)</span>が列フルランクの場合です。一般には一般化逆行列やQR分解で同じ列空間への射影を作ります。以下では<span class="math inline">\(SS_T&gt;0\)</span>かつ<span class="math inline">\(0&lt;r&lt;n-1\)</span>を仮定します。</p>
+</section>
+<section id="sec-proof" class="level2">
+<h2 data-anchor-id="sec-proof">距離から内積へ：なぜGower中心化をするのか</h2>
+<section id="euclidean距離を展開する" class="level3">
+<h3 data-anchor-id="euclidean距離を展開する">Euclidean距離を展開する</h3>
+<p><span class="math inline">\(\mathbf Y\)</span>の第<span class="math inline">\(i\)</span>行を列ベクトル<span class="math inline">\(\mathbf y_i\)</span>として表すと、</p>
+<p><span class="math display">\[
+d_{ij}^{\,2}=\|\mathbf y_i-\mathbf y_j\|^2
+=\mathbf y_i^\mathsf T\mathbf y_i
++\mathbf y_j^\mathsf T\mathbf y_j
+-2\mathbf y_i^\mathsf T\mathbf y_j.
+\]</span></p>
+<p><span class="math inline">\(a_i=\|\mathbf y_i\|^2\)</span>を並べたベクトルを<span class="math inline">\(\mathbf a\)</span>とすると、行列では</p>
+<p><span class="math display">\[
+\mathbf D^{(2)}=
+\mathbf a\mathbf1^\mathsf T+\mathbf1\mathbf a^\mathsf T
+-2\mathbf Y\mathbf Y^\mathsf T.
+\]</span></p>
+<p>左右から<span class="math inline">\(\mathbf J\)</span>を掛けると、<span class="math inline">\(\mathbf J\mathbf1=\mathbf0\)</span>により最初の2項が消えます。</p>
+<p><span class="math display">\[
+\begin{aligned}
+\mathbf G&amp;=-\frac12\mathbf J\mathbf D^{(2)}\mathbf J\\
+&amp;=\mathbf J\mathbf Y\mathbf Y^\mathsf T\mathbf J\\
+&amp;=\boxed{\mathbf Y_c\mathbf Y_c^\mathsf T}.
+\end{aligned}
+\]</span></p>
+<p><strong>距離だけから、重心を原点としたサンプル間の内積を復元できました。</strong> <span class="math inline">\(\mathbf G\)</span>は群集を説明変数へ射影するための、距離と回帰をつなぐ橋です。元の種座標そのものは一意には復元できません。座標を回転・反転しても内積と距離は同じです。この対応は<a href="https://doi.org/10.1093/biomet/53.3-4.325">Gower (1966)</a>の主座標分析の基礎です。</p>
+</section>
+<section id="mathbf-gと主座標分析pcoa" class="level3">
+<h3 data-anchor-id="mathbf-gと主座標分析pcoa"><span class="math inline">\(\mathbf G\)</span>と主座標分析（PCoA）</h3>
+<p>Euclidean距離なら<span class="math inline">\(\mathbf G\)</span>は半正定値です。正の固有値を並べた<span class="math inline">\(\boldsymbol\Lambda\)</span>と対応する固有ベクトル<span class="math inline">\(\mathbf Q\)</span>を使い、</p>
+<p><span class="math display">\[\mathbf G=\mathbf Q\boldsymbol\Lambda\mathbf Q^\mathsf T,
+\qquad \mathbf Z=\mathbf Q\boldsymbol\Lambda^{1/2}\]</span></p>
+<p>とすれば、<span class="math inline">\(\mathbf Z\)</span>は元と同じ距離を持つ座標です。PERMANOVAの全体検定は<span class="math inline">\(\mathbf G\)</span>から計算できるので、全座標を明示的に復元してから回帰する必要はありません。</p>
+<p>非Euclidean距離でも二重中心化自体はできますが、負の固有値が生じると、<span class="math inline">\(\mathbf G\)</span>は実数のEuclidean座標のGram行列ではありません。したがって、その場合に未変換の種行列<span class="math inline">\(\mathbf Y\)</span>との等式を使ってはいけません。</p>
+</section>
+</section>
+<section id="平方和r2pseudo-fの一致" class="level2">
+<h2 data-anchor-id="平方和r2pseudo-fの一致">平方和・<span class="math inline">\(R^2\)</span>・pseudo-<span class="math inline">\(F\)</span>の一致</h2>
+<section id="説明平方和" class="level3">
+<h3 data-anchor-id="説明平方和">説明平方和</h3>
+<p>RDAの予測行列は<span class="math inline">\(\widehat{\mathbf Y}_c=\mathbf H\mathbf Y_c\)</span>です。<span class="math inline">\(\mathbf H\)</span>の対称性と冪等性から、</p>
+<p><span class="math display">\[
+\begin{aligned}
+SS_M^{\mathrm{RDA}}
+&amp;=\|\mathbf H\mathbf Y_c\|_F^2\\
+&amp;=\operatorname{tr}(\mathbf Y_c^\mathsf T\mathbf H^\mathsf T\mathbf H\mathbf Y_c)\\
+&amp;=\operatorname{tr}(\mathbf Y_c^\mathsf T\mathbf H\mathbf Y_c).
+\end{aligned}
+\]</span></p>
+<p>PERMANOVAの説明平方和は<span class="math inline">\(\operatorname{tr}(\mathbf H\mathbf G)\)</span>です。Euclideanの場合の等式とtraceの巡回性を使うと、</p>
+<p><span class="math display">\[
+\begin{aligned}
+SS_M^{\mathrm{PERMANOVA}}
+&amp;=\operatorname{tr}(\mathbf H\mathbf G)\\
+&amp;=\operatorname{tr}(\mathbf H\mathbf Y_c\mathbf Y_c^\mathsf T)\\
+&amp;=\boxed{\operatorname{tr}(\mathbf Y_c^\mathsf T\mathbf H\mathbf Y_c)}
+=SS_M^{\mathrm{RDA}}.
+\end{aligned}
+\]</span></p>
+<p>なお、予測行列のGram行列そのものは<span class="math inline">\(\mathbf H\mathbf G\mathbf H\)</span>です。そのtraceが<span class="math inline">\(\operatorname{tr}(\mathbf H\mathbf G)\)</span>に等しくなるのであって、行列として<span class="math inline">\(\mathbf H\mathbf G\mathbf H=\mathbf H\mathbf G\)</span>と一般に言えるわけではありません。</p>
+</section>
+<section id="全平方和と残差平方和" class="level3">
+<h3 data-anchor-id="全平方和と残差平方和">全平方和と残差平方和</h3>
+<p><span class="math display">\[
+SS_T=\operatorname{tr}(\mathbf G)
+=\operatorname{tr}(\mathbf Y_c^\mathsf T\mathbf Y_c)
+=\|\mathbf Y_c\|_F^2,
+\]</span></p>
+<p><span class="math display">\[
+SS_E=SS_T-SS_M
+=\| (\mathbf I_n-\mathbf H)\mathbf Y_c\|_F^2.
+\]</span></p>
+<p>従って、</p>
+<p><span class="math display">\[
+\boxed{R^2=\frac{SS_M}{SS_T}},\qquad
+\boxed{F_{\mathrm{pseudo}}=
+\frac{SS_M/r}{SS_E/(n-1-r)}}
+\]</span></p>
+<p>も一致します。veganの通常のRDAは分散尺度<span class="math inline">\(SS/(n-1)\)</span>を表示しますが、分子・分母への共通の定数倍は<span class="math inline">\(R^2\)</span>と<span class="math inline">\(F\)</span>では相殺されます。</p>
+</section>
+<section id="逐次周辺効果と条件付けのあるモデル" class="level3">
+<h3 data-anchor-id="逐次周辺効果と条件付けのあるモデル">逐次・周辺効果と条件付けのあるモデル</h3>
+<p>上の証明は全体検定ですが、入れ子モデルの追加平方和は</p>
+<p><span class="math display">\[SS_{\mathrm{extra}}=
+\operatorname{tr}[(\mathbf H_{\mathrm{full}}-\mathbf H_{\mathrm{reduced}})\mathbf G]\]</span></p>
+<p>と表せます。これに同じtraceの変形を適用できます。ただし、逐次効果の検定と周辺効果の検定は異なる縮小モデルを使います。同じ項名でも、検定対象をそろえなければ比較できません。</p>
+<p>共変量<span class="math inline">\(Z\)</span>を条件付けて取り除く場合も、両手法の条件付け、ランク、検定に使う残差・置換方式を一致させる必要があります。全体モデルの簡単な自由度式をそのまま流用しません。RDAの軸ごとの検定も、PERMANOVAの全体検定とは異なる問いです。</p>
+</section>
+</section>
+<section id="同じpermutationならp値まで一致する" class="level2">
+<h2 data-anchor-id="同じpermutationならp値まで一致する">同じPermutationならp値まで一致する</h2>
+<p>行の置換を表す行列を<span class="math inline">\(\mathbf P_b\)</span>とします。条件付けのない単純な全体検定では、応答の行を置換したときの中心化Gram行列は、</p>
+<p><span class="math display">\[\mathbf G_b=
+\mathbf P_b\mathbf G\mathbf P_b^\mathsf T
+=(\mathbf P_b\mathbf Y_c)(\mathbf P_b\mathbf Y_c)^\mathsf T\]</span></p>
+<p>です。<span class="math inline">\(\mathbf J\)</span>は行置換と可換なので、この式が成立します。<strong>各置換後にも同じ平方和の等式が成り立つため、観測値だけでなく、置換による<span class="math inline">\(F\)</span>の分布全体が同じ</strong>になります。</p>
+<p>同じ超過の数え方を使えばp値も一致します。乱数のseedを同じにするだけでは、関数内部での乱数の消費が同じとは限りません。確実な比較には、共通の置換インデックス行列を事前に生成して渡します。</p>
+<p>これは数値的一致の話です。<a href="../stat/permanova.html#sec-exchangeability">時系列や反復測定の交換可能性</a>に反する置換を両手法で共有しても、p値が妥当になるわけではありません。</p>
+</section>
+<section id="sec-example" class="level2">
+<h2 data-anchor-id="sec-example">4サンプルの数値例</h2>
+<section id="元データと回帰" class="level3">
+<h3 data-anchor-id="元データと回帰">元データと回帰</h3>
+<table class="caption-top table">
+<thead>
+<tr class="header">
+<th style="text-align: left;">サンプル</th>
+<th style="text-align: right;">水温 <span class="math inline">\(x_i\)</span></th>
+<th style="text-align: right;">種1</th>
+<th style="text-align: right;">種2</th>
+</tr>
+</thead>
+<tbody>
+<tr class="odd">
+<td style="text-align: left;">1</td>
+<td style="text-align: right;">1</td>
+<td style="text-align: right;">1</td>
+<td style="text-align: right;">4</td>
+</tr>
+<tr class="even">
+<td style="text-align: left;">2</td>
+<td style="text-align: right;">2</td>
+<td style="text-align: right;">2</td>
+<td style="text-align: right;">3</td>
+</tr>
+<tr class="odd">
+<td style="text-align: left;">3</td>
+<td style="text-align: right;">3</td>
+<td style="text-align: right;">2</td>
+<td style="text-align: right;">2</td>
+</tr>
+<tr class="even">
+<td style="text-align: left;">4</td>
+<td style="text-align: right;">4</td>
+<td style="text-align: right;">4</td>
+<td style="text-align: right;">2</td>
+</tr>
+</tbody>
+</table>
+<p><span class="math display">\[
+\mathbf Y_c=
+\begin{pmatrix}-1.25&amp;1.25\\-0.25&amp;0.25\\-0.25&amp;-0.75\\1.75&amp;-0.75\end{pmatrix},
+\qquad\mathbf x_c=
+\begin{pmatrix}-1.5\\-0.5\\0.5\\1.5\end{pmatrix}.
+\]</span></p>
+<p><span class="math display">\[
+\mathbf x_c^\mathsf T\mathbf x_c=5,\qquad
+\mathbf x_c^\mathsf T\mathbf Y_c=(4.5,-3.5),\qquad
+\widehat{\mathbf B}=(0.9,-0.7).
+\]</span></p>
+<p>RDAの説明平方和は、</p>
+<p><span class="math display">\[SS_M=\frac{4.5^2+(-3.5)^2}{5}=6.5.\]</span></p>
+</section>
+<section id="距離から計算しても同じ" class="level3">
+<h3 data-anchor-id="距離から計算しても同じ">距離から計算しても同じ</h3>
+<p><span class="math display">\[
+\mathbf D^{(2)}=
+\begin{pmatrix}0&amp;2&amp;5&amp;13\\2&amp;0&amp;1&amp;5\\5&amp;1&amp;0&amp;4\\13&amp;5&amp;4&amp;0\end{pmatrix},
+\qquad
+\mathbf G=\frac18
+\begin{pmatrix}25&amp;5&amp;-5&amp;-25\\5&amp;1&amp;-1&amp;-5\\-5&amp;-1&amp;5&amp;1\\-25&amp;-5&amp;1&amp;29\end{pmatrix}.
+\]</span></p>
+<p><span class="math display">\[
+SS_T=\frac{2+5+13+1+5+4}{4}=7.5,
+\qquad
+SS_M=\frac{\mathbf x_c^\mathsf T\mathbf G\mathbf x_c}{5}=6.5.
+\]</span></p>
+<table class="caption-top table">
+<thead>
+<tr class="header">
+<th style="text-align: left;">同じ平方和尺度での値</th>
+<th style="text-align: right;">RDA</th>
+<th style="text-align: right;">Euclidean PERMANOVA</th>
+</tr>
+</thead>
+<tbody>
+<tr class="odd">
+<td style="text-align: left;">全平方和 <span class="math inline">\(SS_T\)</span></td>
+<td style="text-align: right;">7.5</td>
+<td style="text-align: right;">7.5</td>
+</tr>
+<tr class="even">
+<td style="text-align: left;">説明平方和 <span class="math inline">\(SS_M\)</span></td>
+<td style="text-align: right;">6.5</td>
+<td style="text-align: right;">6.5</td>
+</tr>
+<tr class="odd">
+<td style="text-align: left;">残差平方和 <span class="math inline">\(SS_E\)</span></td>
+<td style="text-align: right;">1.0</td>
+<td style="text-align: right;">1.0</td>
+</tr>
+<tr class="even">
+<td style="text-align: left;"><span class="math inline">\(R^2\)</span></td>
+<td style="text-align: right;">0.86667</td>
+<td style="text-align: right;">0.86667</td>
+</tr>
+<tr class="odd">
+<td style="text-align: left;">説明・残差自由度</td>
+<td style="text-align: right;">1, 2</td>
+<td style="text-align: right;">1, 2</td>
+</tr>
+<tr class="even">
+<td style="text-align: left;">pseudo-<span class="math inline">\(F\)</span></td>
+<td style="text-align: right;">13</td>
+<td style="text-align: right;">13</td>
+</tr>
+<tr class="odd">
+<td style="text-align: left;">全24配置による正確なp値</td>
+<td style="text-align: right;">0.08333</td>
+<td style="text-align: right;">0.08333</td>
+</tr>
+</tbody>
+</table>
+</section>
+<section id="予測と残差を種空間で見る" class="level3">
+<h3 data-anchor-id="予測と残差を種空間で見る">予測と残差を種空間で見る</h3>
+<div id="fig-projection-example" class="quarto-float quarto-figure quarto-figure-center" alt="4つの観測群集と水温からの予測群集を種1と種2の平面で結んだ図。種1が増え、種2が減る方向に予測値が並ぶ。">
+<figure class="quarto-float quarto-float-fig figure">
+<div aria-describedby="fig-projection-example-caption-0ceaefa1-69ba-4598-a22c-09a6ac19f8ca">
+<img src="figures/permanova-rda-projection.svg" style="width:100.0%" alt="4つの観測群集と水温からの予測群集を種1と種2の平面で結んだ図。種1が増え、種2が減る方向に予測値が並ぶ。" class="figure-img">
+</div>
+<figcaption class="quarto-float-caption-bottom quarto-float-caption quarto-float-fig" id="fig-projection-example-caption-0ceaefa1-69ba-4598-a22c-09a6ac19f8ca">
+図&nbsp;1: 同じ数値例を種1・種2の平面に描いたもの。緑の線は水温から予測された群集の軌跡、白丸は各サンプルの予測値、破線は観測値と予測値の差。破線は環境モデルへの回帰残差であり、この種空間の線への垂線とは限らない。
+</figcaption>
+</figure>
+</div>
+</section>
+</section>
+<section id="sec-permutation-example" class="level2">
+<h2 data-anchor-id="sec-permutation-example">共通の置換でp値を比較する</h2>
+<p>この数値例では、観測された配置を含めて<span class="math inline">\(4!=24\)</span>通りの対応関係があります。観測配置以外の23通りを両手法で共通に使うと、それぞれの配置で<span class="math inline">\(F\)</span>が一致します。そのうち観測値<span class="math inline">\(F=13\)</span>以上になるのは1通りです。観測配置自身を加えると、</p>
+<p><span class="math display">\[p=\frac{1+1}{23+1}=\frac{2}{24}=0.08333\]</span></p>
+<p>となり、両手法のp値も同じです。ランダム置換を使う場合も、実際に同じ対応関係を入れ替えることで、この一致を比較できます。</p>
+</section>
+<section id="sec-distances" class="level2">
+<h2 data-anchor-id="sec-distances">Hellinger・Bray–Curtis・db-RDAの整理</h2>
+<table class="caption-top table">
+<colgroup>
+<col style="width: 33%">
+<col style="width: 33%">
+<col style="width: 33%">
+</colgroup>
+<thead>
+<tr class="header">
+<th style="text-align: left;">前処理と距離</th>
+<th style="text-align: left;">対応する序列化</th>
+<th style="text-align: left;">PERMANOVAと一致させる条件</th>
+</tr>
+</thead>
+<tbody>
+<tr class="odd">
+<td style="text-align: left;">元の<span class="math inline">\(\mathbf Y\)</span>のEuclidean</td>
+<td style="text-align: left;">種ごとの標準化を加えないRDA</td>
+<td style="text-align: left;">同じ<span class="math inline">\(\mathbf Y\)</span>のEuclidean距離</td>
+</tr>
+<tr class="even">
+<td style="text-align: left;">Hellinger変換<span class="math inline">\(\mathbf Z\)</span>のEuclidean</td>
+<td style="text-align: left;">同じ<span class="math inline">\(\mathbf Z\)</span>のRDA</td>
+<td style="text-align: left;">同じ<span class="math inline">\(\mathbf Z\)</span>のEuclidean距離</td>
+</tr>
+<tr class="odd">
+<td style="text-align: left;">Bray–Curtis</td>
+<td style="text-align: left;">Bray–Curtisに基づくdb-RDA</td>
+<td style="text-align: left;">同じ入力行列・距離分解・距離補正</td>
+</tr>
+<tr class="even">
+<td style="text-align: left;">平方根距離・Lingoes等で補正した距離</td>
+<td style="text-align: left;">同じ補正を用いたdb-RDA</td>
+<td style="text-align: left;">平方根変換や加法定数もそろえる</td>
+</tr>
+</tbody>
+</table>
+<p>Hellinger変換した行列にBray–Curtisを使うことは、Hellinger距離を使うこととは違います。通常のRDAとBray–CurtisのPERMANOVAが一致しないことは、計算の失敗ではなく、解析する幾何学が違うためです。</p>
+<section id="braycurtisではdb-rdaと比較する" class="level3">
+<h3 data-anchor-id="braycurtisではdb-rdaと比較する">Bray–Curtisではdb-RDAと比較する</h3>
+<p>同じ4サンプルをBray–Curtisで解析すると、次のようになります。両手法で同じ23通りの置換を使っています。</p>
+<table class="caption-top table">
+<thead>
+<tr class="header">
+<th style="text-align: left;">統計量</th>
+<th style="text-align: right;">Bray–Curtisのdb-RDA</th>
+<th style="text-align: right;">Bray–CurtisのPERMANOVA</th>
+</tr>
+</thead>
+<tbody>
+<tr class="odd">
+<td style="text-align: left;"><span class="math inline">\(R^2\)</span></td>
+<td style="text-align: right;">0.90343</td>
+<td style="text-align: right;">0.90343</td>
+</tr>
+<tr class="even">
+<td style="text-align: left;">pseudo-<span class="math inline">\(F\)</span></td>
+<td style="text-align: right;">18.71010</td>
+<td style="text-align: right;">18.71010</td>
+</tr>
+<tr class="odd">
+<td style="text-align: left;">正確なp値</td>
+<td style="text-align: right;">0.08333</td>
+<td style="text-align: right;">0.08333</td>
+</tr>
+</tbody>
+</table>
+<p>この例では<span class="math inline">\(R^2\approx0.90343\)</span>、<span class="math inline">\(F\approx18.71010\)</span>です。Euclideanの値とは異なりますが、同じBray–Curtisを使う2手法同士では一致します。p値がEuclideanの例と同じになるのはこの小さな例の結果であり、距離を変えても一般にp値が不変という意味ではありません。</p>
+</section>
+<section id="非euclidean距離と負の固有値" class="level3">
+<h3 data-anchor-id="非euclidean距離と負の固有値">非Euclidean距離と負の固有値</h3>
+<p>db-RDAには、負の固有値に対応する成分も含む距離分解と、正の主座標だけを使う近似があります。PERMANOVAと比較するときは、負の成分も含めて同じ距離の平方和を分解する方法を使います。通常のEuclidean分散と同じ解釈を機械的に当てはめず、固有値と距離の性質を確認します。<a href="https://vegandevs.github.io/vegan/reference/dbrda.html">db-RDAの解説</a>も参照してください。</p>
+<p>平方根変換やLingoes・Cailliez補正を使うなら、両手法で同じ補正を用います。「負の固有値を消した」という計算上の操作だけでなく、<strong>解析する非類似度を変更した</strong>ことを報告します。db-RDAの発展の背景は<a href="https://doi.org/10.1890/0012-9615%281999%29069%5B0001%3ADBRATM%5D2.0.CO%3B2">Legendre &amp; Anderson (1999)</a>を参照してください。</p>
+</section>
+</section>
+<section id="sec-species" class="level2">
+<h2 data-anchor-id="sec-species">「水温と相関する種が多いと説明力が上がる？」</h2>
+<p>Euclidean距離、水温1変数、切片ありの場合、種<span class="math inline">\(j\)</span>の全平方和を<span class="math inline">\(SS_j=\|\mathbf y_{c,j}\|^2\)</span>、水温とのPearson相関を<span class="math inline">\(\rho_j\)</span>とすると、</p>
+<p><span class="math display">\[
+SS_{M,j}=\frac{(\mathbf x_c^\mathsf T\mathbf y_{c,j})^2}
+{\mathbf x_c^\mathsf T\mathbf x_c}=SS_j\rho_j^2.
+\]</span></p>
+<p>従って、</p>
+<p><span class="math display">\[\boxed{R^2=\frac{\sum_j SS_j\rho_j^2}{\sum_j SS_j}}.\]</span></p>
+<p>これはRDAにもEuclidean PERMANOVAにも成立します。定数の種は<span class="math inline">\(SS_j=0\)</span>なので、相関係数が定義されなくても寄与は0として除きます。</p>
+<p><strong>種の数だけでなく、各種が担う変動と相関の強さが重要</strong>です。正・負どちらの相関も二乗として寄与します。同じ重み・相関を持つ反応種を増やす比較なら説明率が上がる状況を作れますが、新たな種の<span class="math inline">\(\rho_j^2\)</span>が現在の<span class="math inline">\(R^2\)</span>より小さければ、加えることで<span class="math inline">\(R^2\)</span>は下がります。「相関する種を増やせば必ず上がる」とは言えません。</p>
+<p>例えば10種の分散が等しく、反応種が<span class="math inline">\(|\rho|=0.8\)</span>、残りが<span class="math inline">\(\rho=0\)</span>なら、反応種が2、5、8種のとき<span class="math inline">\(R^2\)</span>はそれぞれ0.128、0.320、0.512です。一方、変動を支配する1種だけで大きな<span class="math inline">\(R^2\)</span>になることもあります。</p>
+<p>Hellinger変換後には、式を<strong>変換後の種の値</strong>に適用します。Bray–Curtisにはこの単純な相関二乗の加重平均の式を一般化できません。</p>
+</section>
+<section id="一致しないときの確認と結果の使い分け" class="level2">
+<h2 data-anchor-id="一致しないときの確認と結果の使い分け">一致しないときの確認と結果の使い分け</h2>
+<table class="caption-top table">
+<colgroup>
+<col style="width: 50%">
+<col style="width: 50%">
+</colgroup>
+<thead>
+<tr class="header">
+<th style="text-align: left;">確認する点</th>
+<th style="text-align: left;">異なると何が変わるか</th>
+</tr>
+</thead>
+<tbody>
+<tr class="odd">
+<td style="text-align: left;">応答の変換・種ごとの標準化・欠測の除去・行順</td>
+<td style="text-align: left;">データと幾何学</td>
+</tr>
+<tr class="even">
+<td style="text-align: left;">EuclideanとBray–Curtis、距離の平方根変換・加法補正</td>
+<td style="text-align: left;">距離と平方和</td>
+</tr>
+<tr class="odd">
+<td style="text-align: left;">説明式、交互作用、共変量による条件付け、共線性</td>
+<td style="text-align: left;">予測部分空間と自由度</td>
+</tr>
+<tr class="even">
+<td style="text-align: left;">全体・逐次・周辺効果・軸ごとの検定</td>
+<td style="text-align: left;">検定する帰無仮説</td>
+</tr>
+<tr class="odd">
+<td style="text-align: left;">同じPermutation行列か、同じ残差置換モデルか</td>
+<td style="text-align: left;">置換分布とp値</td>
+</tr>
+<tr class="even">
+<td style="text-align: left;">平方和か、<span class="math inline">\(SS/(n-1)\)</span>のinertiaか</td>
+<td style="text-align: left;">表示尺度。<span class="math inline">\(R^2\)</span>と<span class="math inline">\(F\)</span>は共通尺度因子に不変</td>
+</tr>
+<tr class="odd">
+<td style="text-align: left;">生の<span class="math inline">\(R^2\)</span>か、調整済み<span class="math inline">\(R^2\)</span>か</td>
+<td style="text-align: left;">自由度補正の有無</td>
+</tr>
+</tbody>
+</table>
+<p>同じEuclidean解析なら、両手法は同じ内積構造に基づいて平方和を分解しています。そのため、PERMANOVAの表で全体の効果量と検定を示し、RDAの図でその説明変動の方向を示せます。手法間の一致を「頑健性の独立な確認」と書かず、同じモデルを相補的に表示したと説明します。</p>
+<p>時系列の季節性、処理の割付単位、群内分散の不均一、共線性、因果と相関の区別は、手法を選び直すだけでは解決しません。図とp値を出す前に、<a href="../stat/permanova.html#sec-exchangeability">PERMANOVAの置換設計</a>と<a href="../stat/rda.html">RDAの解釈</a>に立ち戻ります。</p>
+</section>
+<section id="参考文献と関連ページ" class="level2">
+<h2 data-anchor-id="参考文献と関連ページ">参考文献と関連ページ</h2>
+<ul>
+<li><a href="../stat/permanova.html">PERMANOVAの詳しい解説</a> · <a href="../stat/rda.html">RDAの詳しい解説</a> · <a href="../stat/index.html">統計の入口</a></li>
+<li>Gower, J. C. (1966). <em>Some distance properties of latent root and vector methods used in multivariate analysis</em>. Biometrika, 53, 325–338. <a href="https://doi.org/10.1093/biomet/53.3-4.325">DOI</a></li>
+<li>Anderson, M. J. (2001). <em>A new method for non-parametric multivariate analysis of variance</em>. Austral Ecology, 26, 32–46. <a href="https://doi.org/10.1111/j.1442-9993.2001.01070.pp.x">DOI</a></li>
+<li>McArdle, B. H. &amp; Anderson, M. J. (2001). <em>Fitting multivariate models to community data: a comment on distance-based redundancy analysis</em>. Ecology, 82, 290–297. <a href="https://doi.org/10.1890/0012-9658%282001%29082%5B0290%3AFMMTCD%5D2.0.CO%3B2">DOI</a></li>
+<li>Legendre, P. &amp; Anderson, M. J. (1999). <em>Distance-based redundancy analysis: testing multispecies responses in multifactorial ecological experiments</em>. Ecological Monographs, 69, 1–24. <a href="https://doi.org/10.1890/0012-9615%281999%29069%5B0001%3ADBRATM%5D2.0.CO%3B2">DOI</a></li>
+<li>Legendre, P. &amp; Gallagher, E. D. (2001). <em>Ecologically meaningful transformations for ordination of species data</em>. Oecologia, 129, 271–280. <a href="https://doi.org/10.1007/s004420100716">DOI</a></li>
+<li>実装の参考資料：<a href="https://vegandevs.github.io/vegan/reference/adonis.html">PERMANOVA</a>、<a href="https://vegandevs.github.io/vegan/reference/cca.html">RDA</a>、<a href="https://vegandevs.github.io/vegan/reference/anova.cca.html">置換検定</a>、<a href="https://vegandevs.github.io/vegan/reference/dbrda.html">db-RDA</a>。</li>
+</ul>
+
+
+</section>
+
+</main> <!-- /main -->
+</div> <!-- /content -->
+<footer class="footer">
+  <div class="nav-footer">
+    <div class="nav-footer-left">
+<p style="text-align: left; padding-left: 5%;">
+Copyright 2024, Hiroaki Fujita.<br> Graduate School of Biostudies,<br> Center for Living Systems Information Science (CeLiSIS),<br> Kyoto University.
+</p>
+</div>   
+    <div class="nav-footer-center">
+      &nbsp;
+    </div>
+    <div class="nav-footer-right">
+      <ul class="footer-items list-unstyled">
+    <li class="nav-item compact">
+    <a class="nav-link" href="https://github.com/hiroakif93">
+      <i class="bi bi-github" role="img">
+</i> 
+    </a>
+  </li>  
+    <li class="nav-item">
+    <a class="nav-link" href="https://scholar.google.com/citations?hl=ja&amp;user=YaIBsrwAAAAJ">
+<p>Google scholar</p>
+</a>
+  </li>  
+</ul>
+    </div>
+  </div>
+</footer>
+
+
+
+
+</body></html>

@@ -1,0 +1,332 @@
+---
+title: "PERMANOVAとRDA：比較と数学的同等性"
+subtitle: "距離と内積をつなぎ、同じ検定になる条件を確かめる"
+author: "ChatGPT"
+date: 2026-11-20
+date-format: "YYYY年M月D日"
+lang: ja
+format: html
+---
+
+**作成者：ChatGPT** · [統計の入口](index.qmd) · [PERMANOVAの解説](permanova.qmd) · [RDAの解説](rda.qmd)
+
+## 結論：平方和の分解に使う内積構造が同じ
+
+**PERMANOVAとRDAが同じ検定結果を与える理由は、平方和を分解するために使う内積構造が、Euclidean距離では同じになることです。**
+
+平方和は、ベクトルの長さの二乗を合計したものです。長さの二乗は、自分自身との内積で表せます。さらに、環境への射影を通して説明平方和を求めるには、サンプル間の内積に相当する情報が必要になります。
+
+RDAは元の群集行列を中心化し、その内積構造$\mathbf Y_c\mathbf Y_c^\mathsf T$を使います。PERMANOVAは距離から出発するため、距離二乗行列をGower二重中心化して、内積に相当する行列$\mathbf G$を求めます。Euclidean距離なら、
+
+$$\boxed{\mathbf G=-\frac12\mathbf J\mathbf D^{(2)}\mathbf J
+=\mathbf Y_c\mathbf Y_c^\mathsf T}$$
+
+となります。したがって、同じ環境モデルへの射影$\mathbf H$を使えば、説明平方和も、
+
+$$\boxed{\operatorname{tr}(\mathbf H\mathbf G)
+=\operatorname{tr}(\mathbf Y_c^\mathsf T\mathbf H\mathbf Y_c)}$$
+
+と一致します。**「平方和を求めるための内積の情報を、異なる出発点から取り出しているが、その情報が同じ」というのが、両手法の同等性の核心です。**
+
+同じ応答データ、Euclidean距離、説明モデル、検定・置換設定をそろえると、この共通の平方和から$R^2$、pseudo-$F$、p値も一致します。RDAは、さらに説明された変動を序列化軸に分けて図示します。両者の検定結果の一致を、独立した2つの証拠として数えることはできません。この対応は[veganの公式解説](https://vegandevs.github.io/vegan/reference/adonis.html)にも記載されています。
+
+### 方法の比較
+
+| 観点 | PERMANOVA | 通常のRDA |
+|:--|:--|:--|
+| 出発点 | サンプル間の距離・非類似度 | サンプル×応答変数の行列 |
+| 説明変数 | 連続変数・因子・交互作用など | 同左 |
+| 幾何学 | 選んだ距離で決まる | 解析した応答行列のEuclidean幾何 |
+| 中核の計算 | 距離から作った$\mathbf G$をモデルで分解 | 多変量回帰し、予測値をSVD |
+| 主な出力 | 平方和、$R^2$、pseudo-$F$、置換p値 | 同じ変動の検定に加え、制約軸・種やサンプルのスコア |
+| Bray–Curtisとの対応 | そのまま距離を指定できる | 通常のRDAの代わりにdb-RDAを使う |
+
+## 同等性を述べるための条件 {#sec-conditions}
+
+以下では、観測に等しい重みを与え、切片を含み、条件付けする共変量のない**モデル全体の検定**をまず扱います。
+
+1. 同じサンプルを同じ行順で使う。欠測や全ゼロ行の扱いもそろえる。
+2. 同じ応答行列を使う。変換・種ごとの標準化まで含めてそろえる。
+3. PERMANOVAにはその行列のEuclidean距離を使う。
+4. 同じモデル行列、ランク、自由度、検定対象を使う。
+5. p値の比較では、同じ許容置換、実際の置換行列、残差を含む置換方式、超過の数え方を使う。
+
+この条件の下で、同じ尺度に換算した平方和、$R^2$、pseudo-$F$が一致します。同一Permutationで各回の統計量も一致するのでp値も一致します。実際の数値計算では丸め誤差の範囲での一致です。
+
+## 記号をそろえる
+
+| 記号 | 次元・意味 |
+|:--|:--|
+| $\mathbf Y$ | $n\times s$。$n$サンプル、$s$種の応答行列 |
+| $\mathbf X$ | $n\times k$。切片以外の説明モデル行列 |
+| $\mathbf J=\mathbf I_n-\mathbf1\mathbf1^\mathsf T/n$ | $n\times n$。列平均を引く中心化行列 |
+| $\mathbf Y_c=\mathbf J\mathbf Y$, $\mathbf X_c=\mathbf J\mathbf X$ | 列ごとに中心化した行列 |
+| $r=\operatorname{rank}(\mathbf X_c)$ | 説明部分の自由度 |
+| $\mathbf H=\mathbf X_c(\mathbf X_c^\mathsf T\mathbf X_c)^{-1}\mathbf X_c^\mathsf T$ | $n\times n$。環境モデルの部分空間への直交射影 |
+| $\mathbf D^{(2)}=(d_{ij}^{\,2})$ | 距離の**要素ごとの二乗**。行列積ではない |
+| $\mathbf G=-\mathbf J\mathbf D^{(2)}\mathbf J/2$ | $n\times n$。Gower二重中心化行列 |
+
+$\mathbf H$の逆行列の式は、$\mathbf X_c$が列フルランクの場合です。一般には一般化逆行列やQR分解で同じ列空間への射影を作ります。以下では$SS_T>0$かつ$0<r<n-1$を仮定します。
+
+## 距離から内積へ：なぜGower中心化をするのか {#sec-proof}
+
+### Euclidean距離を展開する
+
+$\mathbf Y$の第$i$行を列ベクトル$\mathbf y_i$として表すと、
+
+$$
+d_{ij}^{\,2}=\|\mathbf y_i-\mathbf y_j\|^2
+=\mathbf y_i^\mathsf T\mathbf y_i
++\mathbf y_j^\mathsf T\mathbf y_j
+-2\mathbf y_i^\mathsf T\mathbf y_j.
+$$
+
+$a_i=\|\mathbf y_i\|^2$を並べたベクトルを$\mathbf a$とすると、行列では
+
+$$
+\mathbf D^{(2)}=
+\mathbf a\mathbf1^\mathsf T+\mathbf1\mathbf a^\mathsf T
+-2\mathbf Y\mathbf Y^\mathsf T.
+$$
+
+左右から$\mathbf J$を掛けると、$\mathbf J\mathbf1=\mathbf0$により最初の2項が消えます。
+
+$$
+\begin{aligned}
+\mathbf G&=-\frac12\mathbf J\mathbf D^{(2)}\mathbf J\\
+&=\mathbf J\mathbf Y\mathbf Y^\mathsf T\mathbf J\\
+&=\boxed{\mathbf Y_c\mathbf Y_c^\mathsf T}.
+\end{aligned}
+$$
+
+**距離だけから、重心を原点としたサンプル間の内積を復元できました。** $\mathbf G$は群集を説明変数へ射影するための、距離と回帰をつなぐ橋です。元の種座標そのものは一意には復元できません。座標を回転・反転しても内積と距離は同じです。この対応は[Gower (1966)](https://doi.org/10.1093/biomet/53.3-4.325)の主座標分析の基礎です。
+
+### $\mathbf G$と主座標分析（PCoA）
+
+Euclidean距離なら$\mathbf G$は半正定値です。正の固有値を並べた$\boldsymbol\Lambda$と対応する固有ベクトル$\mathbf Q$を使い、
+
+$$\mathbf G=\mathbf Q\boldsymbol\Lambda\mathbf Q^\mathsf T,
+\qquad \mathbf Z=\mathbf Q\boldsymbol\Lambda^{1/2}$$
+
+とすれば、$\mathbf Z$は元と同じ距離を持つ座標です。PERMANOVAの全体検定は$\mathbf G$から計算できるので、全座標を明示的に復元してから回帰する必要はありません。
+
+非Euclidean距離でも二重中心化自体はできますが、負の固有値が生じると、$\mathbf G$は実数のEuclidean座標のGram行列ではありません。したがって、その場合に未変換の種行列$\mathbf Y$との等式を使ってはいけません。
+
+## 平方和・$R^2$・pseudo-$F$の一致
+
+### 説明平方和
+
+RDAの予測行列は$\widehat{\mathbf Y}_c=\mathbf H\mathbf Y_c$です。$\mathbf H$の対称性と冪等性から、
+
+$$
+\begin{aligned}
+SS_M^{\mathrm{RDA}}
+&=\|\mathbf H\mathbf Y_c\|_F^2\\
+&=\operatorname{tr}(\mathbf Y_c^\mathsf T\mathbf H^\mathsf T\mathbf H\mathbf Y_c)\\
+&=\operatorname{tr}(\mathbf Y_c^\mathsf T\mathbf H\mathbf Y_c).
+\end{aligned}
+$$
+
+PERMANOVAの説明平方和は$\operatorname{tr}(\mathbf H\mathbf G)$です。Euclideanの場合の等式とtraceの巡回性を使うと、
+
+$$
+\begin{aligned}
+SS_M^{\mathrm{PERMANOVA}}
+&=\operatorname{tr}(\mathbf H\mathbf G)\\
+&=\operatorname{tr}(\mathbf H\mathbf Y_c\mathbf Y_c^\mathsf T)\\
+&=\boxed{\operatorname{tr}(\mathbf Y_c^\mathsf T\mathbf H\mathbf Y_c)}
+=SS_M^{\mathrm{RDA}}.
+\end{aligned}
+$$
+
+なお、予測行列のGram行列そのものは$\mathbf H\mathbf G\mathbf H$です。そのtraceが$\operatorname{tr}(\mathbf H\mathbf G)$に等しくなるのであって、行列として$\mathbf H\mathbf G\mathbf H=\mathbf H\mathbf G$と一般に言えるわけではありません。
+
+### 全平方和と残差平方和
+
+$$
+SS_T=\operatorname{tr}(\mathbf G)
+=\operatorname{tr}(\mathbf Y_c^\mathsf T\mathbf Y_c)
+=\|\mathbf Y_c\|_F^2,
+$$
+
+$$
+SS_E=SS_T-SS_M
+=\| (\mathbf I_n-\mathbf H)\mathbf Y_c\|_F^2.
+$$
+
+従って、
+
+$$
+\boxed{R^2=\frac{SS_M}{SS_T}},\qquad
+\boxed{F_{\mathrm{pseudo}}=
+\frac{SS_M/r}{SS_E/(n-1-r)}}
+$$
+
+も一致します。veganの通常のRDAは分散尺度$SS/(n-1)$を表示しますが、分子・分母への共通の定数倍は$R^2$と$F$では相殺されます。
+
+### 逐次・周辺効果と条件付けのあるモデル
+
+上の証明は全体検定ですが、入れ子モデルの追加平方和は
+
+$$SS_{\mathrm{extra}}=
+\operatorname{tr}[(\mathbf H_{\mathrm{full}}-\mathbf H_{\mathrm{reduced}})\mathbf G]$$
+
+と表せます。これに同じtraceの変形を適用できます。ただし、逐次効果の検定と周辺効果の検定は異なる縮小モデルを使います。同じ項名でも、検定対象をそろえなければ比較できません。
+
+共変量$Z$を条件付けて取り除く場合も、両手法の条件付け、ランク、検定に使う残差・置換方式を一致させる必要があります。全体モデルの簡単な自由度式をそのまま流用しません。RDAの軸ごとの検定も、PERMANOVAの全体検定とは異なる問いです。
+
+## 同じPermutationならp値まで一致する
+
+行の置換を表す行列を$\mathbf P_b$とします。条件付けのない単純な全体検定では、応答の行を置換したときの中心化Gram行列は、
+
+$$\mathbf G_b=
+\mathbf P_b\mathbf G\mathbf P_b^\mathsf T
+=(\mathbf P_b\mathbf Y_c)(\mathbf P_b\mathbf Y_c)^\mathsf T$$
+
+です。$\mathbf J$は行置換と可換なので、この式が成立します。**各置換後にも同じ平方和の等式が成り立つため、観測値だけでなく、置換による$F$の分布全体が同じ**になります。
+
+同じ超過の数え方を使えばp値も一致します。乱数のseedを同じにするだけでは、関数内部での乱数の消費が同じとは限りません。確実な比較には、共通の置換インデックス行列を事前に生成して渡します。
+
+これは数値的一致の話です。[時系列や反復測定の交換可能性](permanova.qmd#sec-exchangeability)に反する置換を両手法で共有しても、p値が妥当になるわけではありません。
+
+## 4サンプルの数値例 {#sec-example}
+
+### 元データと回帰
+
+| サンプル | 水温 $x_i$ | 種1 | 種2 |
+|:--|--:|--:|--:|
+| 1 | 1 | 1 | 4 |
+| 2 | 2 | 2 | 3 |
+| 3 | 3 | 2 | 2 |
+| 4 | 4 | 4 | 2 |
+
+$$
+\mathbf Y_c=
+\begin{pmatrix}-1.25&1.25\\-0.25&0.25\\-0.25&-0.75\\1.75&-0.75\end{pmatrix},
+\qquad\mathbf x_c=
+\begin{pmatrix}-1.5\\-0.5\\0.5\\1.5\end{pmatrix}.
+$$
+
+$$
+\mathbf x_c^\mathsf T\mathbf x_c=5,\qquad
+\mathbf x_c^\mathsf T\mathbf Y_c=(4.5,-3.5),\qquad
+\widehat{\mathbf B}=(0.9,-0.7).
+$$
+
+RDAの説明平方和は、
+
+$$SS_M=\frac{4.5^2+(-3.5)^2}{5}=6.5.$$
+
+### 距離から計算しても同じ
+
+$$
+\mathbf D^{(2)}=
+\begin{pmatrix}0&2&5&13\\2&0&1&5\\5&1&0&4\\13&5&4&0\end{pmatrix},
+\qquad
+\mathbf G=\frac18
+\begin{pmatrix}25&5&-5&-25\\5&1&-1&-5\\-5&-1&5&1\\-25&-5&1&29\end{pmatrix}.
+$$
+
+$$
+SS_T=\frac{2+5+13+1+5+4}{4}=7.5,
+\qquad
+SS_M=\frac{\mathbf x_c^\mathsf T\mathbf G\mathbf x_c}{5}=6.5.
+$$
+
+| 同じ平方和尺度での値 | RDA | Euclidean PERMANOVA |
+|:--|--:|--:|
+| 全平方和 $SS_T$ | 7.5 | 7.5 |
+| 説明平方和 $SS_M$ | 6.5 | 6.5 |
+| 残差平方和 $SS_E$ | 1.0 | 1.0 |
+| $R^2$ | 0.86667 | 0.86667 |
+| 説明・残差自由度 | 1, 2 | 1, 2 |
+| pseudo-$F$ | 13 | 13 |
+| 全24配置による正確なp値 | 0.08333 | 0.08333 |
+
+### 予測と残差を種空間で見る
+
+![同じ数値例を種1・種2の平面に描いたもの。緑の線は水温から予測された群集の軌跡、白丸は各サンプルの予測値、破線は観測値と予測値の差。破線は環境モデルへの回帰残差であり、この種空間の線への垂線とは限らない。](figures/permanova-rda-projection.svg){#fig-projection-example width=100% fig-alt="4つの観測群集と水温からの予測群集を種1と種2の平面で結んだ図。種1が増え、種2が減る方向に予測値が並ぶ。"}
+
+## 共通の置換でp値を比較する {#sec-permutation-example}
+
+この数値例では、観測された配置を含めて$4!=24$通りの対応関係があります。観測配置以外の23通りを両手法で共通に使うと、それぞれの配置で$F$が一致します。そのうち観測値$F=13$以上になるのは1通りです。観測配置自身を加えると、
+
+$$p=\frac{1+1}{23+1}=\frac{2}{24}=0.08333$$
+
+となり、両手法のp値も同じです。ランダム置換を使う場合も、実際に同じ対応関係を入れ替えることで、この一致を比較できます。
+
+## Hellinger・Bray–Curtis・db-RDAの整理 {#sec-distances}
+
+| 前処理と距離 | 対応する序列化 | PERMANOVAと一致させる条件 |
+|:--|:--|:--|
+| 元の$\mathbf Y$のEuclidean | 種ごとの標準化を加えないRDA | 同じ$\mathbf Y$のEuclidean距離 |
+| Hellinger変換$\mathbf Z$のEuclidean | 同じ$\mathbf Z$のRDA | 同じ$\mathbf Z$のEuclidean距離 |
+| Bray–Curtis | Bray–Curtisに基づくdb-RDA | 同じ入力行列・距離分解・距離補正 |
+| 平方根距離・Lingoes等で補正した距離 | 同じ補正を用いたdb-RDA | 平方根変換や加法定数もそろえる |
+
+Hellinger変換した行列にBray–Curtisを使うことは、Hellinger距離を使うこととは違います。通常のRDAとBray–CurtisのPERMANOVAが一致しないことは、計算の失敗ではなく、解析する幾何学が違うためです。
+
+### Bray–Curtisではdb-RDAと比較する
+
+同じ4サンプルをBray–Curtisで解析すると、次のようになります。両手法で同じ23通りの置換を使っています。
+
+| 統計量 | Bray–Curtisのdb-RDA | Bray–CurtisのPERMANOVA |
+|:--|--:|--:|
+| $R^2$ | 0.90343 | 0.90343 |
+| pseudo-$F$ | 18.71010 | 18.71010 |
+| 正確なp値 | 0.08333 | 0.08333 |
+
+この例では$R^2\approx0.90343$、$F\approx18.71010$です。Euclideanの値とは異なりますが、同じBray–Curtisを使う2手法同士では一致します。p値がEuclideanの例と同じになるのはこの小さな例の結果であり、距離を変えても一般にp値が不変という意味ではありません。
+
+### 非Euclidean距離と負の固有値
+
+db-RDAには、負の固有値に対応する成分も含む距離分解と、正の主座標だけを使う近似があります。PERMANOVAと比較するときは、負の成分も含めて同じ距離の平方和を分解する方法を使います。通常のEuclidean分散と同じ解釈を機械的に当てはめず、固有値と距離の性質を確認します。[db-RDAの解説](https://vegandevs.github.io/vegan/reference/dbrda.html)も参照してください。
+
+平方根変換やLingoes・Cailliez補正を使うなら、両手法で同じ補正を用います。「負の固有値を消した」という計算上の操作だけでなく、**解析する非類似度を変更した**ことを報告します。db-RDAの発展の背景は[Legendre & Anderson (1999)](https://doi.org/10.1890/0012-9615%281999%29069%5B0001%3ADBRATM%5D2.0.CO%3B2)を参照してください。
+
+## 「水温と相関する種が多いと説明力が上がる？」 {#sec-species}
+
+Euclidean距離、水温1変数、切片ありの場合、種$j$の全平方和を$SS_j=\|\mathbf y_{c,j}\|^2$、水温とのPearson相関を$\rho_j$とすると、
+
+$$
+SS_{M,j}=\frac{(\mathbf x_c^\mathsf T\mathbf y_{c,j})^2}
+{\mathbf x_c^\mathsf T\mathbf x_c}=SS_j\rho_j^2.
+$$
+
+従って、
+
+$$\boxed{R^2=\frac{\sum_j SS_j\rho_j^2}{\sum_j SS_j}}.$$
+
+これはRDAにもEuclidean PERMANOVAにも成立します。定数の種は$SS_j=0$なので、相関係数が定義されなくても寄与は0として除きます。
+
+**種の数だけでなく、各種が担う変動と相関の強さが重要**です。正・負どちらの相関も二乗として寄与します。同じ重み・相関を持つ反応種を増やす比較なら説明率が上がる状況を作れますが、新たな種の$\rho_j^2$が現在の$R^2$より小さければ、加えることで$R^2$は下がります。「相関する種を増やせば必ず上がる」とは言えません。
+
+例えば10種の分散が等しく、反応種が$|\rho|=0.8$、残りが$\rho=0$なら、反応種が2、5、8種のとき$R^2$はそれぞれ0.128、0.320、0.512です。一方、変動を支配する1種だけで大きな$R^2$になることもあります。
+
+Hellinger変換後には、式を**変換後の種の値**に適用します。Bray–Curtisにはこの単純な相関二乗の加重平均の式を一般化できません。
+
+## 一致しないときの確認と結果の使い分け
+
+| 確認する点 | 異なると何が変わるか |
+|:--|:--|
+| 応答の変換・種ごとの標準化・欠測の除去・行順 | データと幾何学 |
+| EuclideanとBray–Curtis、距離の平方根変換・加法補正 | 距離と平方和 |
+| 説明式、交互作用、共変量による条件付け、共線性 | 予測部分空間と自由度 |
+| 全体・逐次・周辺効果・軸ごとの検定 | 検定する帰無仮説 |
+| 同じPermutation行列か、同じ残差置換モデルか | 置換分布とp値 |
+| 平方和か、$SS/(n-1)$のinertiaか | 表示尺度。$R^2$と$F$は共通尺度因子に不変 |
+| 生の$R^2$か、調整済み$R^2$か | 自由度補正の有無 |
+
+同じEuclidean解析なら、両手法は同じ内積構造に基づいて平方和を分解しています。そのため、PERMANOVAの表で全体の効果量と検定を示し、RDAの図でその説明変動の方向を示せます。手法間の一致を「頑健性の独立な確認」と書かず、同じモデルを相補的に表示したと説明します。
+
+時系列の季節性、処理の割付単位、群内分散の不均一、共線性、因果と相関の区別は、手法を選び直すだけでは解決しません。図とp値を出す前に、[PERMANOVAの置換設計](permanova.qmd#sec-exchangeability)と[RDAの解釈](rda.qmd)に立ち戻ります。
+
+## 参考文献と関連ページ
+
+- [PERMANOVAの詳しい解説](permanova.qmd) · [RDAの詳しい解説](rda.qmd) · [統計の入口](index.qmd)
+- Gower, J. C. (1966). *Some distance properties of latent root and vector methods used in multivariate analysis*. Biometrika, 53, 325–338. [DOI](https://doi.org/10.1093/biomet/53.3-4.325)
+- Anderson, M. J. (2001). *A new method for non-parametric multivariate analysis of variance*. Austral Ecology, 26, 32–46. [DOI](https://doi.org/10.1111/j.1442-9993.2001.01070.pp.x)
+- McArdle, B. H. & Anderson, M. J. (2001). *Fitting multivariate models to community data: a comment on distance-based redundancy analysis*. Ecology, 82, 290–297. [DOI](https://doi.org/10.1890/0012-9658%282001%29082%5B0290%3AFMMTCD%5D2.0.CO%3B2)
+- Legendre, P. & Anderson, M. J. (1999). *Distance-based redundancy analysis: testing multispecies responses in multifactorial ecological experiments*. Ecological Monographs, 69, 1–24. [DOI](https://doi.org/10.1890/0012-9615%281999%29069%5B0001%3ADBRATM%5D2.0.CO%3B2)
+- Legendre, P. & Gallagher, E. D. (2001). *Ecologically meaningful transformations for ordination of species data*. Oecologia, 129, 271–280. [DOI](https://doi.org/10.1007/s004420100716)
+- 実装の参考資料：[PERMANOVA](https://vegandevs.github.io/vegan/reference/adonis.html)、[RDA](https://vegandevs.github.io/vegan/reference/cca.html)、[置換検定](https://vegandevs.github.io/vegan/reference/anova.cca.html)、[db-RDA](https://vegandevs.github.io/vegan/reference/dbrda.html)。

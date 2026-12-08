@@ -1,0 +1,629 @@
+<!DOCTYPE html>
+<html xmlns="http://www.w3.org/1999/xhtml" lang="ja" xml:lang="ja"><head>
+
+<meta charset="utf-8">
+<meta name="generator" content="quarto-1.5.57">
+
+<meta name="viewport" content="width=device-width, initial-scale=1.0, user-scalable=yes">
+
+<meta name="author" content="ChatGPT">
+
+<title>PERMANOVA：距離に基づく群集構造の検定 – hiroakif93’s Notes</title>
+<style>
+code{white-space: pre-wrap;}
+span.smallcaps{font-variant: small-caps;}
+div.columns{display: flex; gap: min(4vw, 1.5em);}
+div.column{flex: auto; overflow-x: auto;}
+div.hanging-indent{margin-left: 1.5em; text-indent: -1.5em;}
+ul.task-list{list-style: none;}
+ul.task-list li input[type="checkbox"] {
+  width: 0.8em;
+  margin: 0 0.8em 0.2em -1em; /* quarto-specific, see https://github.com/quarto-dev/quarto-cli/issues/4556 */ 
+  vertical-align: middle;
+}
+</style>
+
+
+<script src="../site_libs/quarto-nav/quarto-nav.js"></script>
+<script src="../site_libs/quarto-nav/headroom.min.js"></script>
+<script src="../site_libs/clipboard/clipboard.min.js"></script>
+<script src="../site_libs/quarto-search/autocomplete.umd.js"></script>
+<script src="../site_libs/quarto-search/fuse.min.js"></script>
+<script src="../site_libs/quarto-search/quarto-search.js"></script>
+<meta name="quarto:offset" content="../">
+<script src="../site_libs/quarto-html/quarto.js"></script>
+<script src="../site_libs/quarto-html/popper.min.js"></script>
+<script src="../site_libs/bootstrap/bootstrap.min.js"></script>
+<link href="../site_libs/bootstrap/bootstrap-icons.css" rel="stylesheet">
+<link href="../site_libs/bootstrap/bootstrap.min.css" rel="stylesheet" id="quarto-bootstrap" data-mode="light">
+<script id="quarto-search-options" type="application/json">{
+  "location": "navbar",
+  "copy-button": false,
+  "collapse-after": 3,
+  "panel-placement": "end",
+  "type": "overlay",
+  "limit": 50,
+  "keyboard-shortcut": [
+    "f",
+    "/",
+    "s"
+  ],
+  "show-item-context": false,
+  "language": {
+    "search-no-results-text": "一致なし",
+    "search-matching-documents-text": "一致した文書",
+    "search-copy-link-title": "検索へのリンクをコピー",
+    "search-hide-matches-text": "追加の検索結果を非表示",
+    "search-more-match-text": "追加の検索結果",
+    "search-more-matches-text": "追加の検索結果",
+    "search-clear-button-title": "消去",
+    "search-text-placeholder": "",
+    "search-detached-cancel-button-title": "取消",
+    "search-submit-button-title": "検索",
+    "search-label": "サーチ"
+  }
+}</script>
+
+  <script src="https://cdnjs.cloudflare.com/polyfill/v3/polyfill.min.js?features=es6"></script>
+  <script src="https://cdn.jsdelivr.net/npm/mathjax@3/es5/tex-chtml-full.js" type="text/javascript"></script>
+
+<script type="text/javascript">
+const typesetMath = (el) => {
+  if (window.MathJax) {
+    // MathJax Typeset
+    window.MathJax.typeset([el]);
+  } else if (window.katex) {
+    // KaTeX Render
+    var mathElements = el.getElementsByClassName("math");
+    var macros = [];
+    for (var i = 0; i < mathElements.length; i++) {
+      var texText = mathElements[i].firstChild;
+      if (mathElements[i].tagName == "SPAN") {
+        window.katex.render(texText.data, mathElements[i], {
+          displayMode: mathElements[i].classList.contains('display'),
+          throwOnError: false,
+          macros: macros,
+          fleqn: false
+        });
+      }
+    }
+  }
+}
+window.Quarto = {
+  typesetMath
+};
+</script>
+
+<link rel="stylesheet" href="../styles.css">
+</head>
+
+<body class="nav-sidebar docked nav-fixed">
+
+<div id="quarto-search-results"></div>
+  <header id="quarto-header" class="headroom fixed-top">
+    <nav class="navbar navbar-expand-lg " data-bs-theme="dark">
+      <div class="navbar-container container-fluid">
+      <div class="navbar-brand-container mx-auto">
+    <a class="navbar-brand" href="../index.html">
+    <span class="navbar-title">hiroakif93’s Notes</span>
+    </a>
+  </div>
+            <div id="quarto-search" class="" title="サーチ"></div>
+          <button class="navbar-toggler" type="button" data-bs-toggle="collapse" data-bs-target="#navbarCollapse" aria-controls="navbarCollapse" role="menu" aria-expanded="false" aria-label="ナビゲーションを切り替える" onclick="if (window.quartoToggleHeadroom) { window.quartoToggleHeadroom(); }">
+  <span class="navbar-toggler-icon"></span>
+</button>
+          <div class="collapse navbar-collapse" id="navbarCollapse">
+            <ul class="navbar-nav navbar-nav-scroll me-auto">
+  <li class="nav-item">
+    <a class="nav-link" href="../index.html"> 
+<span class="menu-text">HOME</span></a>
+  </li>  
+  <li class="nav-item">
+    <a class="nav-link" href="../r/index.html"> 
+<span class="menu-text">R wiki</span></a>
+  </li>  
+  <li class="nav-item">
+    <a class="nav-link" href="../bioinfo/index.html"> 
+<span class="menu-text">Bioinfomatics</span></a>
+  </li>  
+  <li class="nav-item">
+    <a class="nav-link" href="../systems/index.html"> 
+<span class="menu-text">Dynamical systems</span></a>
+  </li>  
+  <li class="nav-item">
+    <a class="nav-link active" href="../stat/index.html" aria-current="page"> 
+<span class="menu-text">Statistics</span></a>
+  </li>  
+  <li class="nav-item">
+    <a class="nav-link" href="../Misc/index.html"> 
+<span class="menu-text">Misc</span></a>
+  </li>  
+</ul>
+          </div> <!-- /navcollapse -->
+            <div class="quarto-navbar-tools">
+</div>
+      </div> <!-- /container-fluid -->
+    </nav>
+  <nav class="quarto-secondary-nav">
+    <div class="container-fluid d-flex">
+      <button type="button" class="quarto-btn-toggle btn" data-bs-toggle="collapse" role="button" data-bs-target=".quarto-sidebar-collapse-item" aria-controls="quarto-sidebar" aria-expanded="false" aria-label="サイドバーを切り替える" onclick="if (window.quartoToggleHeadroom) { window.quartoToggleHeadroom(); }">
+        <i class="bi bi-layout-text-sidebar-reverse"></i>
+      </button>
+        <nav class="quarto-page-breadcrumbs" aria-label="breadcrumb"><ol class="breadcrumb"><li class="breadcrumb-item"><a href="../stat/permanova.html">群集構造解析</a></li><li class="breadcrumb-item"><a href="../stat/permanova.html">PERMANOVA：距離に基づく群集構造の検定</a></li></ol></nav>
+        <a class="flex-grow-1" role="navigation" data-bs-toggle="collapse" data-bs-target=".quarto-sidebar-collapse-item" aria-controls="quarto-sidebar" aria-expanded="false" aria-label="サイドバーを切り替える" onclick="if (window.quartoToggleHeadroom) { window.quartoToggleHeadroom(); }">      
+        </a>
+    </div>
+  </nav>
+</header>
+<!-- content -->
+<div id="quarto-content" class="quarto-container page-columns page-rows-contents page-layout-article page-navbar">
+<!-- sidebar -->
+  <nav id="quarto-sidebar" class="sidebar collapse collapse-horizontal quarto-sidebar-collapse-item sidebar-navigation docked overflow-auto">
+    <div class="sidebar-menu-container"> 
+    <ul class="list-unstyled mt-1">
+        <li class="sidebar-item">
+  <div class="sidebar-item-container"> 
+  <a href="../stat/index.html" class="sidebar-item-text sidebar-link">
+ <span class="menu-text">統計・群集構造解析</span></a>
+  </div>
+</li>
+        <li class="sidebar-item sidebar-item-section">
+      <div class="sidebar-item-container"> 
+            <a class="sidebar-item-text sidebar-link text-start" data-bs-toggle="collapse" data-bs-target="#quarto-sidebar-section-1" role="navigation" aria-expanded="true">
+ <span class="menu-text">群集構造解析</span></a>
+          <a class="sidebar-item-toggle text-start" data-bs-toggle="collapse" data-bs-target="#quarto-sidebar-section-1" role="navigation" aria-expanded="true" aria-label="セクションを切り替え">
+            <i class="bi bi-chevron-right ms-2"></i>
+          </a> 
+      </div>
+      <ul id="quarto-sidebar-section-1" class="collapse list-unstyled sidebar-section depth1 show">  
+          <li class="sidebar-item">
+  <div class="sidebar-item-container"> 
+  <a href="../stat/permanova.html" class="sidebar-item-text sidebar-link active">
+ <span class="menu-text">PERMANOVA：距離に基づく群集構造の検定</span></a>
+  </div>
+</li>
+          <li class="sidebar-item">
+  <div class="sidebar-item-container"> 
+  <a href="../stat/rda.html" class="sidebar-item-text sidebar-link">
+ <span class="menu-text">RDA：多変量回帰から群集の序列化へ</span></a>
+  </div>
+</li>
+          <li class="sidebar-item">
+  <div class="sidebar-item-container"> 
+  <a href="../stat/permanova-rda.html" class="sidebar-item-text sidebar-link">
+ <span class="menu-text">PERMANOVAとRDA：比較と数学的同等性</span></a>
+  </div>
+</li>
+      </ul>
+  </li>
+        <li class="sidebar-item sidebar-item-section">
+      <div class="sidebar-item-container"> 
+            <a class="sidebar-item-text sidebar-link text-start" data-bs-toggle="collapse" data-bs-target="#quarto-sidebar-section-2" role="navigation" aria-expanded="true">
+ <span class="menu-text">群集の時間変動</span></a>
+          <a class="sidebar-item-toggle text-start" data-bs-toggle="collapse" data-bs-target="#quarto-sidebar-section-2" role="navigation" aria-expanded="true" aria-label="セクションを切り替え">
+            <i class="bi bi-chevron-right ms-2"></i>
+          </a> 
+      </div>
+      <ul id="quarto-sidebar-section-2" class="collapse list-unstyled sidebar-section depth1 show">  
+          <li class="sidebar-item">
+  <div class="sidebar-item-container"> 
+  <a href="../stat/cv-decomposition.html" class="sidebar-item-text sidebar-link">
+ <span class="menu-text">CVの分解と群間の増幅・相殺</span></a>
+  </div>
+</li>
+      </ul>
+  </li>
+        <li class="sidebar-item sidebar-item-section">
+      <div class="sidebar-item-container"> 
+            <a class="sidebar-item-text sidebar-link text-start" data-bs-toggle="collapse" data-bs-target="#quarto-sidebar-section-3" role="navigation" aria-expanded="true">
+ <span class="menu-text">その他のメモ</span></a>
+          <a class="sidebar-item-toggle text-start" data-bs-toggle="collapse" data-bs-target="#quarto-sidebar-section-3" role="navigation" aria-expanded="true" aria-label="セクションを切り替え">
+            <i class="bi bi-chevron-right ms-2"></i>
+          </a> 
+      </div>
+      <ul id="quarto-sidebar-section-3" class="collapse list-unstyled sidebar-section depth1 show">  
+          <li class="sidebar-item">
+  <div class="sidebar-item-container"> 
+  <a href="../stat/glmm.html" class="sidebar-item-text sidebar-link">
+ <span class="menu-text">一般化線形モデル</span></a>
+  </div>
+</li>
+          <li class="sidebar-item">
+  <div class="sidebar-item-container"> 
+  <a href="../stat/lifemap.html" class="sidebar-item-text sidebar-link">
+ <span class="menu-text">Lifemap</span></a>
+  </div>
+</li>
+      </ul>
+  </li>
+    </ul>
+    </div>
+</nav>
+<div id="quarto-sidebar-glass" class="quarto-sidebar-collapse-item" data-bs-toggle="collapse" data-bs-target=".quarto-sidebar-collapse-item"></div>
+<!-- margin-sidebar -->
+    <div id="quarto-margin-sidebar" class="sidebar margin-sidebar">
+        <nav id="TOC" role="doc-toc" class="toc-active">
+    <h2 id="toc-title">目次</h2>
+   
+  <ul>
+  <li><a href="#何を知るための方法か" id="toc-何を知るための方法か" class="nav-link active" data-scroll-target="#何を知るための方法か">何を知るための方法か</a></li>
+  <li><a href="#データとモデル" id="toc-データとモデル" class="nav-link" data-scroll-target="#データとモデル">データとモデル</a>
+  <ul class="collapse">
+  <li><a href="#行はサンプル列は種" id="toc-行はサンプル列は種" class="nav-link" data-scroll-target="#行はサンプル列は種">行はサンプル、列は種</a></li>
+  <li><a href="#連続変数を使うと何を検定するか" id="toc-連続変数を使うと何を検定するか" class="nav-link" data-scroll-target="#連続変数を使うと何を検定するか">連続変数を使うと何を検定するか</a></li>
+  </ul></li>
+  <li><a href="#距離から変動の大きさを求める" id="toc-距離から変動の大きさを求める" class="nav-link" data-scroll-target="#距離から変動の大きさを求める">距離から変動の大きさを求める</a>
+  <ul class="collapse">
+  <li><a href="#距離の選択は解析する違いの定義" id="toc-距離の選択は解析する違いの定義" class="nav-link" data-scroll-target="#距離の選択は解析する違いの定義">距離の選択は解析する違いの定義</a></li>
+  <li><a href="#sec-gower" id="toc-sec-gower" class="nav-link" data-scroll-target="#sec-gower">Gower二重中心化はなぜ必要か</a></li>
+  <li><a href="#環境への射影と平方和" id="toc-環境への射影と平方和" class="nav-link" data-scroll-target="#環境への射影と平方和">環境への射影と平方和</a></li>
+  </ul></li>
+  <li><a href="#r2とpseudo-fを読む" id="toc-r2とpseudo-fを読む" class="nav-link" data-scroll-target="#r2とpseudo-fを読む"><span class="math inline">\(R^2\)</span>とpseudo-<span class="math inline">\(F\)</span>を読む</a></li>
+  <li><a href="#置換検定でp値を求める" id="toc-置換検定でp値を求める" class="nav-link" data-scroll-target="#置換検定でp値を求める">置換検定でp値を求める</a>
+  <ul class="collapse">
+  <li><a href="#何を入れ替えるのか" id="toc-何を入れ替えるのか" class="nav-link" data-scroll-target="#何を入れ替えるのか">何を入れ替えるのか</a></li>
+  <li><a href="#sec-exchangeability" id="toc-sec-exchangeability" class="nav-link" data-scroll-target="#sec-exchangeability">時系列・反復測定：交換可能性が先</a></li>
+  <li><a href="#数値例で置換p値を確かめる" id="toc-数値例で置換p値を確かめる" class="nav-link" data-scroll-target="#数値例で置換p値を確かめる">数値例で置換p値を確かめる</a></li>
+  <li><a href="#全体逐次周辺効果を区別する" id="toc-全体逐次周辺効果を区別する" class="nav-link" data-scroll-target="#全体逐次周辺効果を区別する">全体・逐次・周辺効果を区別する</a></li>
+  </ul></li>
+  <li><a href="#解釈で間違えやすい点" id="toc-解釈で間違えやすい点" class="nav-link" data-scroll-target="#解釈で間違えやすい点">解釈で間違えやすい点</a>
+  <ul class="collapse">
+  <li><a href="#群の分散差と重心の差" id="toc-群の分散差と重心の差" class="nav-link" data-scroll-target="#群の分散差と重心の差">群の分散差と重心の差</a></li>
+  <li><a href="#有意性因果種別の応答" id="toc-有意性因果種別の応答" class="nav-link" data-scroll-target="#有意性因果種別の応答">有意性・因果・種別の応答</a></li>
+  </ul></li>
+  <li><a href="#次に読む参考文献" id="toc-次に読む参考文献" class="nav-link" data-scroll-target="#次に読む参考文献">次に読む・参考文献</a></li>
+  </ul>
+<div class="quarto-other-links"><h2>その他のリンク</h2><ul><li><a href="https://hiroakif93.github.io/"><i class="bi bi-link-45deg"></i>Hiroaki Fujita's Website</a></li></ul></div></nav>
+    </div>
+<!-- main -->
+<main class="content" id="quarto-document-content">
+
+<header id="title-block-header" class="quarto-title-block default"><nav class="quarto-page-breadcrumbs quarto-title-breadcrumbs d-none d-lg-block" aria-label="breadcrumb"><ol class="breadcrumb"><li class="breadcrumb-item"><a href="../stat/permanova.html">群集構造解析</a></li><li class="breadcrumb-item"><a href="../stat/permanova.html">PERMANOVA：距離に基づく群集構造の検定</a></li></ol></nav>
+<div class="quarto-title">
+<h1 class="title">PERMANOVA：距離に基づく群集構造の検定</h1>
+<p class="subtitle lead">連続環境変数、平方和の分解、置換検定を順に理解する</p>
+</div>
+
+
+
+<div class="quarto-title-meta">
+
+    <div>
+    <div class="quarto-title-meta-heading">作者</div>
+    <div class="quarto-title-meta-contents">
+             <p>ChatGPT </p>
+          </div>
+  </div>
+    
+    <div>
+    <div class="quarto-title-meta-heading">公開</div>
+    <div class="quarto-title-meta-contents">
+      <p class="date">2026年11月20日</p>
+    </div>
+  </div>
+  
+    
+  </div>
+  
+
+
+</header>
+
+
+<p><strong>作成者：ChatGPT</strong> · <a href="../stat/index.html">統計の入口</a> · <a href="../stat/rda.html">RDA</a> · <a href="../stat/permanova-rda.html">比較・数学的同等性</a></p>
+<section id="何を知るための方法か" class="level2">
+<h2 data-anchor-id="何を知るための方法か">何を知るための方法か</h2>
+<p>ある湖で群集組成と水温を繰り返し測ったとします。種ごとに検定するだけでは、「群集全体として水温と関係しているか」という問いに直接答えられません。PERMANOVA（permutational multivariate analysis of variance）は、<strong>サンプル間の非類似度を使い、群集変動のうち説明モデルに対応する部分を置換検定で評価する方法</strong>です。</p>
+<p>典型的な説明変数は処理区などのカテゴリ変数ですが、<strong>水温、pH、栄養塩濃度のような連続変数も、そのまま使えます</strong>。群を作ることは必須ではありません。距離の平方和に基づく考え方は<a href="https://doi.org/10.1111/j.1442-9993.2001.01070.pp.x">Anderson (2001)</a>、一般線形モデルとしての扱いは<a href="https://doi.org/10.1890/0012-9658%282001%29082%5B0290%3AFMMTCD%5D2.0.CO%3B2">McArdle &amp; Anderson (2001)</a>を参照してください。</p>
+<div class="callout callout-style-default callout-note callout-titled" title="最初に押さえる3点">
+<div class="callout-header d-flex align-content-center">
+<div class="callout-icon-container">
+<i class="callout-icon"></i>
+</div>
+<div class="callout-title-container flex-fill">
+最初に押さえる3点
+</div>
+</div>
+<div class="callout-body-container callout-body">
+<ul>
+<li>入力は、群集データから定めた距離と、サンプルごとの説明変数です。</li>
+<li><span class="math inline">\(R^2\)</span>はモデルに対応する変動の割合、pseudo-<span class="math inline">\(F\)</span>は説明変動と残差変動の比です。</li>
+<li>p値の妥当性は、帰無仮説の下で許される置換を使ったかどうかに依存します。</li>
+</ul>
+</div>
+</div>
+</section>
+<section id="データとモデル" class="level2">
+<h2 data-anchor-id="データとモデル">データとモデル</h2>
+<section id="行はサンプル列は種" class="level3">
+<h3 data-anchor-id="行はサンプル列は種">行はサンプル、列は種</h3>
+<p><span class="math inline">\(n\)</span>サンプル、<span class="math inline">\(s\)</span>種の応答行列を<span class="math inline">\(\mathbf Y\in\mathbb R^{n\times s}\)</span>とします。<span class="math inline">\(Y_{ij}\)</span>はサンプル<span class="math inline">\(i\)</span>の種<span class="math inline">\(j\)</span>の存在量です。説明変数は、同じ行順のデータ表に用意します。</p>
+<table class="caption-top table">
+<thead>
+<tr class="header">
+<th style="text-align: left;">サンプル</th>
+<th style="text-align: right;">水温 <span class="math inline">\(x_i\)</span></th>
+<th style="text-align: right;">種1</th>
+<th style="text-align: right;">種2</th>
+</tr>
+</thead>
+<tbody>
+<tr class="odd">
+<td style="text-align: left;">1</td>
+<td style="text-align: right;">1</td>
+<td style="text-align: right;">1</td>
+<td style="text-align: right;">4</td>
+</tr>
+<tr class="even">
+<td style="text-align: left;">2</td>
+<td style="text-align: right;">2</td>
+<td style="text-align: right;">2</td>
+<td style="text-align: right;">3</td>
+</tr>
+<tr class="odd">
+<td style="text-align: left;">3</td>
+<td style="text-align: right;">3</td>
+<td style="text-align: right;">2</td>
+<td style="text-align: right;">2</td>
+</tr>
+<tr class="even">
+<td style="text-align: left;">4</td>
+<td style="text-align: right;">4</td>
+<td style="text-align: right;">4</td>
+<td style="text-align: right;">2</td>
+</tr>
+</tbody>
+</table>
+<p>これは計算用の小さな人工例です。4サンプルの検定にはp値の解像度に限界があります。実際の調査設計を推奨する例ではありません。</p>
+</section>
+<section id="連続変数を使うと何を検定するか" class="level3">
+<h3 data-anchor-id="連続変数を使うと何を検定するか">連続変数を使うと何を検定するか</h3>
+<p>Euclidean距離で水温を1変数だけ使うと、各種の存在量を水温に線形回帰し、その説明平方和を種間で合計する検定に対応します。「低温群と高温群に差があるか」ではなく、<strong>水温に沿った線形の群集変化があるか</strong>を調べます。</p>
+<p>非Euclidean距離でも説明変数のモデル行列への射影を使いますが、回帰を行う空間は元の種存在量の空間と同じとは限りません。単純な直線では捉えられない応答には、事前に根拠をもって多項式や交互作用などを検討します。連続値を恣意的に二分すると、情報と検定対象が変わります。</p>
+</section>
+</section>
+<section id="距離から変動の大きさを求める" class="level2">
+<h2 data-anchor-id="距離から変動の大きさを求める">距離から変動の大きさを求める</h2>
+<section id="距離の選択は解析する違いの定義" class="level3">
+<h3 data-anchor-id="距離の選択は解析する違いの定義">距離の選択は解析する違いの定義</h3>
+<p>サンプル<span class="math inline">\(i\)</span>と<span class="math inline">\(j\)</span>の距離を<span class="math inline">\(d_{ij}\)</span>とします。</p>
+<table class="caption-top table">
+<colgroup>
+<col style="width: 33%">
+<col style="width: 33%">
+<col style="width: 33%">
+</colgroup>
+<thead>
+<tr class="header">
+<th style="text-align: left;">選択</th>
+<th style="text-align: left;">定義・意味</th>
+<th style="text-align: left;">注意</th>
+</tr>
+</thead>
+<tbody>
+<tr class="odd">
+<td style="text-align: left;">生データのEuclidean</td>
+<td style="text-align: left;"><span class="math inline">\(d_{ij}^2=\sum_k(Y_{ik}-Y_{jk})^2\)</span></td>
+<td style="text-align: left;">絶対量の差や変動の大きい種の寄与が大きい</td>
+</tr>
+<tr class="even">
+<td style="text-align: left;">Hellinger変換後のEuclidean</td>
+<td style="text-align: left;">相対存在量の平方根の差</td>
+<td style="text-align: left;">相対組成を対象とする。全ゼロ行の扱いを決める</td>
+</tr>
+<tr class="odd">
+<td style="text-align: left;">Bray–Curtis</td>
+<td style="text-align: left;"><span class="math inline">\(d_{ij}=\sum_k|Y_{ik}-Y_{jk}|/\sum_k(Y_{ik}+Y_{jk})\)</span></td>
+<td style="text-align: left;">非負データに使う。一般にEuclideanではない</td>
+</tr>
+</tbody>
+</table>
+<p>距離や前処理を変えると、何を「群集構造の違い」とするかが変わります。Hellinger変換とRDAの関係は<a href="../stat/rda.html#sec-hellinger">RDAページ</a>で詳しく説明します。</p>
+</section>
+<section id="sec-gower" class="level3">
+<h3 data-anchor-id="sec-gower">Gower二重中心化はなぜ必要か</h3>
+<p>通常の回帰は内積を使います。一方、PERMANOVAの出発点は距離です。そこで、<strong>距離の情報を、中心化した内積に相当する行列へ変換</strong>します。</p>
+<p><span class="math display">\[
+\mathbf D^{(2)}=(d_{ij}^{\,2}),\qquad
+\mathbf J=\mathbf I_n-\frac1n\mathbf1\mathbf1^\mathsf T,
+\qquad
+\boxed{\mathbf G=-\frac12\mathbf J\mathbf D^{(2)}\mathbf J}.
+\]</span></p>
+<p><span class="math inline">\(\mathbf D^{(2)}\)</span>は<strong>各要素を二乗した行列</strong>であり、行列積<span class="math inline">\(\mathbf D\mathbf D\)</span>ではありません。<span class="math inline">\(\mathbf J\)</span>は平均を引く中心化行列です。<span class="math inline">\(\mathbf G\)</span>はGowerの中心化行列で、Euclidean距離なら中心化した座標のGram行列になります。「Gower距離」という別の非類似度指標とは区別します。</p>
+<p>要素ごとには、</p>
+<p><span class="math display">\[
+G_{ij}=-\frac12\left(d_{ij}^2-
+\overline{d_{i\cdot}^2}-\overline{d_{\cdot j}^2}
++\overline{d_{\cdot\cdot}^2}\right).
+\]</span></p>
+<p>バーは、二乗距離行列の行平均・列平均・全要素平均です。中心化によって<span class="math inline">\(\mathbf G\mathbf1=\mathbf0\)</span>となり、全体平均を原点にしたサンプル配置を扱えます。</p>
+<p>Euclidean距離の場合、<span class="math inline">\(\mathbf Y_c=\mathbf J\mathbf Y\)</span>とすると、</p>
+<p><span class="math display">\[
+\boxed{\mathbf G=\mathbf Y_c\mathbf Y_c^\mathsf T}.
+\]</span></p>
+<p>したがって、種データを直接使うRDAと、距離から出発するPERMANOVAを結び付けられます。導出は<a href="../stat/permanova-rda.html#sec-proof">比較ページ</a>に示します。この距離と内積の対応は<a href="https://doi.org/10.1093/biomet/53.3-4.325">Gower (1966)</a>による主座標分析の基礎です。</p>
+</section>
+<section id="環境への射影と平方和" class="level3">
+<h3 data-anchor-id="環境への射影と平方和">環境への射影と平方和</h3>
+<p>切片を含むモデルを考えます。切片以外のモデル行列を中心化したものを<span class="math inline">\(\mathbf X_c\)</span>、そのランクを<span class="math inline">\(r\)</span>とすると、環境で説明される部分空間への射影は、列が一次独立な場合、</p>
+<p><span class="math display">\[
+\mathbf H=\mathbf X_c
+(\mathbf X_c^\mathsf T\mathbf X_c)^{-1}\mathbf X_c^\mathsf T
+\]</span></p>
+<p>です。カテゴリ変数もコントラストで数値列に展開します。共線性で逆行列が存在しない場合は一般化逆行列やQR分解を使い、自由度には列数ではなくランクを使います。</p>
+<p>共変量を条件付けていない全体モデルでは、</p>
+<p><span class="math display">\[
+SS_T=\operatorname{tr}(\mathbf G)
+=\frac1n\sum_{i&lt;j}d_{ij}^2,
+\]</span></p>
+<p><span class="math display">\[
+SS_M=\operatorname{tr}(\mathbf H\mathbf G),\qquad
+SS_E=\operatorname{tr}[(\mathbf I_n-\mathbf H)\mathbf G]
+=SS_T-SS_M.
+\]</span></p>
+<p>trace（跡）は対角要素の和です。Euclideanの場合、これらはそれぞれ全変動、予測値の変動、残差の二乗和です。非Euclideanの場合にも同じtrace分解を使いますが、<span class="math inline">\(\mathbf G\)</span>が半正定値とは限らず、通常の非負の分散としての直感には注意が必要です。</p>
+</section>
+</section>
+<section id="r2とpseudo-fを読む" class="level2">
+<h2 data-anchor-id="r2とpseudo-fを読む"><span class="math inline">\(R^2\)</span>とpseudo-<span class="math inline">\(F\)</span>を読む</h2>
+<p><span class="math display">\[
+R^2=\frac{SS_M}{SS_T},\qquad
+F_{\mathrm{pseudo}}=
+\frac{SS_M/r}{SS_E/(n-1-r)}.
+\]</span></p>
+<p>ここでは<span class="math inline">\(SS_T&gt;0\)</span>、<span class="math inline">\(0&lt;r&lt;n-1\)</span>を仮定します。サンプル間距離は<span class="math inline">\(n(n-1)/2\)</span>個ありますが、独立した観測数として数えることはできません。自由度の基礎はサンプル数<span class="math inline">\(n\)</span>です。</p>
+<p>人工例では<span class="math inline">\(SS_T=7.5\)</span>、<span class="math inline">\(SS_M=6.5\)</span>、<span class="math inline">\(SS_E=1\)</span>、<span class="math inline">\(r=1\)</span>なので、</p>
+<p><span class="math display">\[
+R^2=\frac{6.5}{7.5}=0.8667,\qquad
+F_{\mathrm{pseudo}}=\frac{6.5/1}{1/2}=13.
+\]</span></p>
+<p><span class="math inline">\(R^2\)</span>が大きいこととp値が小さいことは別の性質です。前者は効果量、後者は帰無仮説と置換設計に照らした観測値の極端さを表します。pseudo-<span class="math inline">\(F\)</span>は、一般の多変量・距離の状況で理論上の<span class="math inline">\(F\)</span>分布をそのまま使う統計量ではありません。</p>
+</section>
+<section id="置換検定でp値を求める" class="level2">
+<h2 data-anchor-id="置換検定でp値を求める">置換検定でp値を求める</h2>
+<section id="何を入れ替えるのか" class="level3">
+<h3 data-anchor-id="何を入れ替えるのか">何を入れ替えるのか</h3>
+<p>単純な全体検定では、環境表を固定して群集行列の行を入れ替えます。距離行列では行と列を<strong>同じ順序で同時に</strong>入れ替えます。距離行列の各要素をばらばらに並べ替えてはいけません。</p>
+<p>各置換でpseudo-<span class="math inline">\(F\)</span>を再計算します。ランダム置換を<span class="math inline">\(B\)</span>回行い、観測値以上の統計量が<span class="math inline">\(b\)</span>回得られた場合の一般的なMonte Carlo p値は、</p>
+<p><span class="math display">\[p=\frac{1+b}{B+1}\]</span></p>
+<p>です。観測配置を1つ加えるのでp値は0になりません。全許容配置を列挙した正確検定では、観測配置を含む全配置中の超過割合を使います。共変量を条件付ける検定では、応答そのものではなく帰無モデルの残差を置換するなど、検定対象に応じた方式が必要です。</p>
+</section>
+<section id="sec-exchangeability" class="level3">
+<h3 data-anchor-id="sec-exchangeability">時系列・反復測定：交換可能性が先</h3>
+<p>「帰無仮説が正しいなら、どの観測を入れ替えても同じ分布とみなせるか」を<strong>交換可能性（exchangeability）</strong>と呼びます。正規分布を仮定しない検定でも、この条件は必要です。</p>
+<table class="caption-top table">
+<colgroup>
+<col style="width: 50%">
+<col style="width: 50%">
+</colgroup>
+<thead>
+<tr class="header">
+<th style="text-align: left;">観測・実験の構造</th>
+<th style="text-align: left;">設計で考えること</th>
+</tr>
+</thead>
+<tbody>
+<tr class="odd">
+<td style="text-align: left;">独立した調査地点</td>
+<td style="text-align: left;">帰無仮説の下で全地点が交換可能なら自由置換</td>
+</tr>
+<tr class="even">
+<td style="text-align: left;">個体内・地点内の反復</td>
+<td style="text-align: left;">個体・地点をまたぐ置換を制限する。内部の残差も交換可能か確認</td>
+</tr>
+<tr class="odd">
+<td style="text-align: left;">等間隔の定常的な時系列</td>
+<td style="text-align: left;">系列を保った巡回シフトなどを検討。端と端をつなぐ仮定も必要</td>
+</tr>
+<tr class="even">
+<td style="text-align: left;">地点単位で処理を割付</td>
+<td style="text-align: left;">地点全体を実験単位として置換。地点内だけの置換では地点間処理を検定できない</td>
+</tr>
+</tbody>
+</table>
+<p>同じ地点内に制限するだけでは、残る自己相関は解決しません。季節性やトレンドのある水温と群集を自由に並べ替えると、共通の季節変化だけで小さいp値を得ることがあります。巡回シフトも、非定常性や不等間隔観測に対する万能な解決ではありません。</p>
+<p>複数の手法を比較するときは、許される置換の設計だけでなく、実際に用いる置換の順序も共通にします。制限付き置換の考え方は<a href="https://gavinsimpson.github.io/permute/articles/permutations.html">置換設計の解説資料</a>を参照してください。</p>
+</section>
+<section id="数値例で置換p値を確かめる" class="level3">
+<h3 data-anchor-id="数値例で置換p値を確かめる">数値例で置換p値を確かめる</h3>
+<p>冒頭の4サンプルには、観測された配置を含めて<span class="math inline">\(4!=24\)</span>通りの対応関係があります。すべての配置でpseudo-<span class="math inline">\(F\)</span>を計算すると、観測値の<span class="math inline">\(F=13\)</span>以上になるのは2通りです。したがって、正確なp値は、</p>
+<p><span class="math display">\[p=\frac{2}{24}=0.08333\]</span></p>
+<p>となります。ランダム置換を使う場合も、許される配置の総数と、実際に用いた置換数を確認して報告します。</p>
+</section>
+<section id="全体逐次周辺効果を区別する" class="level3">
+<h3 data-anchor-id="全体逐次周辺効果を区別する">全体・逐次・周辺効果を区別する</h3>
+<table class="caption-top table">
+<colgroup>
+<col style="width: 33%">
+<col style="width: 33%">
+<col style="width: 33%">
+</colgroup>
+<thead>
+<tr class="header">
+<th style="text-align: left;">検定対象</th>
+<th style="text-align: left;">問い</th>
+<th style="text-align: left;">注意</th>
+</tr>
+</thead>
+<tbody>
+<tr class="odd">
+<td style="text-align: left;">全体効果</td>
+<td style="text-align: left;">説明変数を合わせたモデル全体に関連があるか</td>
+<td style="text-align: left;">本ページの数式・数値例の対象</td>
+</tr>
+<tr class="even">
+<td style="text-align: left;">逐次効果</td>
+<td style="text-align: left;">式の前の項を入れた後、次の項が何を追加するか</td>
+<td style="text-align: left;">項の順番に依存</td>
+</tr>
+<tr class="odd">
+<td style="text-align: left;">周辺効果</td>
+<td style="text-align: left;">他の項を含むモデルから、その項を除くと何を失うか</td>
+<td style="text-align: left;">交互作用を含む場合は検定できる項の階層にも注意</td>
+</tr>
+</tbody>
+</table>
+<p>各項の説明平方和を全平方和で割った割合は、通常の意味でのpartial <span class="math inline">\(R^2=SS_{\mathrm{term}}/(SS_{\mathrm{term}}+SS_E)\)</span>とは区別します。また、周辺効果の説明割合の合計は、モデル全体の<span class="math inline">\(R^2\)</span>になるとは限りません。<a href="https://vegandevs.github.io/vegan/reference/adonis.html">検定対象の公式解説</a>も参照してください。</p>
+</section>
+</section>
+<section id="解釈で間違えやすい点" class="level2">
+<h2 data-anchor-id="解釈で間違えやすい点">解釈で間違えやすい点</h2>
+<section id="群の分散差と重心の差" class="level3">
+<h3 data-anchor-id="群の分散差と重心の差">群の分散差と重心の差</h3>
+<p>群比較では、群内の散らばりの違いが検定結果に影響することがあり、特に群サイズが不均衡な場合は注意します。カテゴリ変数については、同じ距離に基づく群内分散の置換検定（PERMDISP）で、散らばりも調べます。これは検定前の機械的な合否判定ではなく、群集図や標本数と併せた解釈の材料です。</p>
+<p>PERMDISPは群間の散らばりを対象とし、PERMANOVAとは帰無仮説が異なります。その残差の交換可能性も別途考えます。連続水温を二分してこの検査を行っても、連続変数モデルの不均一分散を直接診断したことにはなりません。<a href="https://vegandevs.github.io/vegan/reference/betadisper.html">群内分散の検定の解説</a>も参照してください。</p>
+</section>
+<section id="有意性因果種別の応答" class="level3">
+<h3 data-anchor-id="有意性因果種別の応答">有意性・因果・種別の応答</h3>
+<p>有意な結果は、指定した距離・モデル・置換設計における関連を示します。水温の因果効果、すべての種の応答、説明変数間の独立性までは示しません。Euclideanで水温1変数の場合は、<span class="math inline">\(R^2\)</span>が各種の相関係数の二乗の分散加重平均になることを<a href="../stat/permanova-rda.html#sec-species">比較ページ</a>で導出します。</p>
+<p>多くの変数や距離を試して小さいp値だけを選ぶと、選択の影響が生じます。解析目的、前処理、距離、説明式、検定する効果、置換単位と制約、実行した置換数を結果とともに記録します。</p>
+</section>
+</section>
+<section id="次に読む参考文献" class="level2">
+<h2 data-anchor-id="次に読む参考文献">次に読む・参考文献</h2>
+<ul>
+<li><a href="../stat/rda.html">RDA：回帰とSVDで説明された群集変動を図にする</a></li>
+<li><a href="../stat/permanova-rda.html">PERMANOVAとRDA：Gower中心化から同じ検定を導く</a></li>
+<li>Anderson, M. J. (2001). <em>A new method for non-parametric multivariate analysis of variance</em>. Austral Ecology, 26, 32–46. <a href="https://doi.org/10.1111/j.1442-9993.2001.01070.pp.x">DOI</a></li>
+<li>McArdle, B. H. &amp; Anderson, M. J. (2001). <em>Fitting multivariate models to community data: a comment on distance-based redundancy analysis</em>. Ecology, 82, 290–297. <a href="https://doi.org/10.1890/0012-9658%282001%29082%5B0290%3AFMMTCD%5D2.0.CO%3B2">DOI</a></li>
+<li>Gower, J. C. (1966). <em>Some distance properties of latent root and vector methods used in multivariate analysis</em>. Biometrika, 53, 325–338. <a href="https://doi.org/10.1093/biomet/53.3-4.325">DOI</a></li>
+<li>実装と設計の参考資料：<a href="https://vegandevs.github.io/vegan/reference/adonis.html">PERMANOVA</a>、<a href="https://vegandevs.github.io/vegan/reference/anova.cca.html">置換検定のモデル</a>、<a href="https://gavinsimpson.github.io/permute/articles/permutations.html">制限付き置換</a>。</li>
+</ul>
+
+
+</section>
+
+</main> <!-- /main -->
+</div> <!-- /content -->
+<footer class="footer">
+  <div class="nav-footer">
+    <div class="nav-footer-left">
+<p style="text-align: left; padding-left: 5%;">
+Copyright 2024, Hiroaki Fujita.<br> Graduate School of Biostudies,<br> Center for Living Systems Information Science (CeLiSIS),<br> Kyoto University.
+</p>
+</div>   
+    <div class="nav-footer-center">
+      &nbsp;
+    </div>
+    <div class="nav-footer-right">
+      <ul class="footer-items list-unstyled">
+    <li class="nav-item compact">
+    <a class="nav-link" href="https://github.com/hiroakif93">
+      <i class="bi bi-github" role="img">
+</i> 
+    </a>
+  </li>  
+    <li class="nav-item">
+    <a class="nav-link" href="https://scholar.google.com/citations?hl=ja&amp;user=YaIBsrwAAAAJ">
+<p>Google scholar</p>
+</a>
+  </li>  
+</ul>
+    </div>
+  </div>
+</footer>
+
+
+
+
+</body></html>

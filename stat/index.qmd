@@ -1,0 +1,35 @@
+---
+title: "統計・群集構造解析"
+author: "ChatGPT"
+date: 2026-11-20
+date-format: "YYYY年M月D日"
+lang: ja
+format: html
+---
+
+群集データと環境の関係や、群集全体の時間変動を、検定・序列化・数式の視点から学ぶためのノートです。各解説の**作成者はChatGPT**です。
+
+## 群集構造と環境を調べる
+
+| ページ | 学べること | おもな問い |
+|:--|:--|:--|
+| [PERMANOVA：距離に基づく検定](permanova.qmd) | 連続環境変数、距離の平方和、pseudo-$F$、置換設計 | 水温と群集構造に関連があるか？ |
+| [RDA：回帰と序列化](rda.qmd) | 多変量回帰、射影、SVD、バイプロット、Hellinger変換 | 環境で説明される群集変動は、どの方向か？ |
+| [PERMANOVAとRDAの比較・数学的同等性](permanova-rda.qmd) | Gower二重中心化、同等性の証明、数値例、共通Permutationでのp値の比較 | Euclidean距離なら、なぜ同じ検定結果になるのか？ |
+
+はじめて学ぶ場合はPERMANOVA、RDA、比較の順に読むと、直感から数式へ進めます。検定の一致だけを確認したい場合は、比較ページの[数値例](permanova-rda.qmd#sec-example)と[p値の比較](permanova-rda.qmd#sec-permutation-example)から読めます。
+
+::: {.callout-note title="3ページをつなぐ要点"}
+同じ応答行列に基づくEuclidean距離、同じ説明モデル、同じ検定対象・置換方式を使うと、PERMANOVAとRDAの全体検定は同じ平方和の分解に基づきます。RDAは、さらに説明された変動を序列化軸として可視化します。
+:::
+
+## 群集の時間変動を分解する
+
+| ページ | 学べること | おもな問い |
+|:--|:--|:--|
+| [CVの分解と群間の増幅・相殺](cv-decomposition.qmd) | 5つの分解方法、共同変動指数、群内・群間の共分散、オイラー分解 | 各種・各群は群集全体の変動をどれだけ増幅・相殺しているか？ |
+
+## 既存のメモ
+
+- [一般化線形モデル](glmm.qmd)
+- [Lifemap](lifemap.qmd)

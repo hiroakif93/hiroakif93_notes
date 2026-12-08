@@ -1,0 +1,726 @@
+<!DOCTYPE html>
+<html xmlns="http://www.w3.org/1999/xhtml" lang="ja" xml:lang="ja"><head>
+
+<meta charset="utf-8">
+<meta name="generator" content="quarto-1.5.57">
+
+<meta name="viewport" content="width=device-width, initial-scale=1.0, user-scalable=yes">
+
+<meta name="author" content="ChatGPT">
+
+<title>CVの分解と群間の増幅・相殺 – hiroakif93’s Notes</title>
+<style>
+code{white-space: pre-wrap;}
+span.smallcaps{font-variant: small-caps;}
+div.columns{display: flex; gap: min(4vw, 1.5em);}
+div.column{flex: auto; overflow-x: auto;}
+div.hanging-indent{margin-left: 1.5em; text-indent: -1.5em;}
+ul.task-list{list-style: none;}
+ul.task-list li input[type="checkbox"] {
+  width: 0.8em;
+  margin: 0 0.8em 0.2em -1em; /* quarto-specific, see https://github.com/quarto-dev/quarto-cli/issues/4556 */ 
+  vertical-align: middle;
+}
+</style>
+
+
+<script src="../site_libs/quarto-nav/quarto-nav.js"></script>
+<script src="../site_libs/quarto-nav/headroom.min.js"></script>
+<script src="../site_libs/clipboard/clipboard.min.js"></script>
+<script src="../site_libs/quarto-search/autocomplete.umd.js"></script>
+<script src="../site_libs/quarto-search/fuse.min.js"></script>
+<script src="../site_libs/quarto-search/quarto-search.js"></script>
+<meta name="quarto:offset" content="../">
+<script src="../site_libs/quarto-html/quarto.js"></script>
+<script src="../site_libs/quarto-html/popper.min.js"></script>
+<script src="../site_libs/bootstrap/bootstrap.min.js"></script>
+<link href="../site_libs/bootstrap/bootstrap-icons.css" rel="stylesheet">
+<link href="../site_libs/bootstrap/bootstrap.min.css" rel="stylesheet" id="quarto-bootstrap" data-mode="light">
+<script id="quarto-search-options" type="application/json">{
+  "location": "navbar",
+  "copy-button": false,
+  "collapse-after": 3,
+  "panel-placement": "end",
+  "type": "overlay",
+  "limit": 50,
+  "keyboard-shortcut": [
+    "f",
+    "/",
+    "s"
+  ],
+  "show-item-context": false,
+  "language": {
+    "search-no-results-text": "一致なし",
+    "search-matching-documents-text": "一致した文書",
+    "search-copy-link-title": "検索へのリンクをコピー",
+    "search-hide-matches-text": "追加の検索結果を非表示",
+    "search-more-match-text": "追加の検索結果",
+    "search-more-matches-text": "追加の検索結果",
+    "search-clear-button-title": "消去",
+    "search-text-placeholder": "",
+    "search-detached-cancel-button-title": "取消",
+    "search-submit-button-title": "検索",
+    "search-label": "サーチ"
+  }
+}</script>
+
+  <script src="https://cdnjs.cloudflare.com/polyfill/v3/polyfill.min.js?features=es6"></script>
+  <script src="https://cdn.jsdelivr.net/npm/mathjax@3/es5/tex-chtml-full.js" type="text/javascript"></script>
+
+<script type="text/javascript">
+const typesetMath = (el) => {
+  if (window.MathJax) {
+    // MathJax Typeset
+    window.MathJax.typeset([el]);
+  } else if (window.katex) {
+    // KaTeX Render
+    var mathElements = el.getElementsByClassName("math");
+    var macros = [];
+    for (var i = 0; i < mathElements.length; i++) {
+      var texText = mathElements[i].firstChild;
+      if (mathElements[i].tagName == "SPAN") {
+        window.katex.render(texText.data, mathElements[i], {
+          displayMode: mathElements[i].classList.contains('display'),
+          throwOnError: false,
+          macros: macros,
+          fleqn: false
+        });
+      }
+    }
+  }
+}
+window.Quarto = {
+  typesetMath
+};
+</script>
+
+<link rel="stylesheet" href="../styles.css">
+</head>
+
+<body class="nav-sidebar docked nav-fixed">
+
+<div id="quarto-search-results"></div>
+  <header id="quarto-header" class="headroom fixed-top">
+    <nav class="navbar navbar-expand-lg " data-bs-theme="dark">
+      <div class="navbar-container container-fluid">
+      <div class="navbar-brand-container mx-auto">
+    <a class="navbar-brand" href="../index.html">
+    <span class="navbar-title">hiroakif93’s Notes</span>
+    </a>
+  </div>
+            <div id="quarto-search" class="" title="サーチ"></div>
+          <button class="navbar-toggler" type="button" data-bs-toggle="collapse" data-bs-target="#navbarCollapse" aria-controls="navbarCollapse" role="menu" aria-expanded="false" aria-label="ナビゲーションを切り替える" onclick="if (window.quartoToggleHeadroom) { window.quartoToggleHeadroom(); }">
+  <span class="navbar-toggler-icon"></span>
+</button>
+          <div class="collapse navbar-collapse" id="navbarCollapse">
+            <ul class="navbar-nav navbar-nav-scroll me-auto">
+  <li class="nav-item">
+    <a class="nav-link" href="../index.html"> 
+<span class="menu-text">HOME</span></a>
+  </li>  
+  <li class="nav-item">
+    <a class="nav-link" href="../r/index.html"> 
+<span class="menu-text">R wiki</span></a>
+  </li>  
+  <li class="nav-item">
+    <a class="nav-link" href="../bioinfo/index.html"> 
+<span class="menu-text">Bioinfomatics</span></a>
+  </li>  
+  <li class="nav-item">
+    <a class="nav-link" href="../systems/index.html"> 
+<span class="menu-text">Dynamical systems</span></a>
+  </li>  
+  <li class="nav-item">
+    <a class="nav-link active" href="../stat/index.html" aria-current="page"> 
+<span class="menu-text">Statistics</span></a>
+  </li>  
+  <li class="nav-item">
+    <a class="nav-link" href="../Misc/index.html"> 
+<span class="menu-text">Misc</span></a>
+  </li>  
+</ul>
+          </div> <!-- /navcollapse -->
+            <div class="quarto-navbar-tools">
+</div>
+      </div> <!-- /container-fluid -->
+    </nav>
+  <nav class="quarto-secondary-nav">
+    <div class="container-fluid d-flex">
+      <button type="button" class="quarto-btn-toggle btn" data-bs-toggle="collapse" role="button" data-bs-target=".quarto-sidebar-collapse-item" aria-controls="quarto-sidebar" aria-expanded="false" aria-label="サイドバーを切り替える" onclick="if (window.quartoToggleHeadroom) { window.quartoToggleHeadroom(); }">
+        <i class="bi bi-layout-text-sidebar-reverse"></i>
+      </button>
+        <nav class="quarto-page-breadcrumbs" aria-label="breadcrumb"><ol class="breadcrumb"><li class="breadcrumb-item"><a href="../stat/cv-decomposition.html">群集の時間変動</a></li><li class="breadcrumb-item"><a href="../stat/cv-decomposition.html">CVの分解と群間の増幅・相殺</a></li></ol></nav>
+        <a class="flex-grow-1" role="navigation" data-bs-toggle="collapse" data-bs-target=".quarto-sidebar-collapse-item" aria-controls="quarto-sidebar" aria-expanded="false" aria-label="サイドバーを切り替える" onclick="if (window.quartoToggleHeadroom) { window.quartoToggleHeadroom(); }">      
+        </a>
+    </div>
+  </nav>
+</header>
+<!-- content -->
+<div id="quarto-content" class="quarto-container page-columns page-rows-contents page-layout-article page-navbar">
+<!-- sidebar -->
+  <nav id="quarto-sidebar" class="sidebar collapse collapse-horizontal quarto-sidebar-collapse-item sidebar-navigation docked overflow-auto">
+    <div class="sidebar-menu-container"> 
+    <ul class="list-unstyled mt-1">
+        <li class="sidebar-item">
+  <div class="sidebar-item-container"> 
+  <a href="../stat/index.html" class="sidebar-item-text sidebar-link">
+ <span class="menu-text">統計・群集構造解析</span></a>
+  </div>
+</li>
+        <li class="sidebar-item sidebar-item-section">
+      <div class="sidebar-item-container"> 
+            <a class="sidebar-item-text sidebar-link text-start" data-bs-toggle="collapse" data-bs-target="#quarto-sidebar-section-1" role="navigation" aria-expanded="true">
+ <span class="menu-text">群集構造解析</span></a>
+          <a class="sidebar-item-toggle text-start" data-bs-toggle="collapse" data-bs-target="#quarto-sidebar-section-1" role="navigation" aria-expanded="true" aria-label="セクションを切り替え">
+            <i class="bi bi-chevron-right ms-2"></i>
+          </a> 
+      </div>
+      <ul id="quarto-sidebar-section-1" class="collapse list-unstyled sidebar-section depth1 show">  
+          <li class="sidebar-item">
+  <div class="sidebar-item-container"> 
+  <a href="../stat/permanova.html" class="sidebar-item-text sidebar-link">
+ <span class="menu-text">PERMANOVA：距離に基づく群集構造の検定</span></a>
+  </div>
+</li>
+          <li class="sidebar-item">
+  <div class="sidebar-item-container"> 
+  <a href="../stat/rda.html" class="sidebar-item-text sidebar-link">
+ <span class="menu-text">RDA：多変量回帰から群集の序列化へ</span></a>
+  </div>
+</li>
+          <li class="sidebar-item">
+  <div class="sidebar-item-container"> 
+  <a href="../stat/permanova-rda.html" class="sidebar-item-text sidebar-link">
+ <span class="menu-text">PERMANOVAとRDA：比較と数学的同等性</span></a>
+  </div>
+</li>
+      </ul>
+  </li>
+        <li class="sidebar-item sidebar-item-section">
+      <div class="sidebar-item-container"> 
+            <a class="sidebar-item-text sidebar-link text-start" data-bs-toggle="collapse" data-bs-target="#quarto-sidebar-section-2" role="navigation" aria-expanded="true">
+ <span class="menu-text">群集の時間変動</span></a>
+          <a class="sidebar-item-toggle text-start" data-bs-toggle="collapse" data-bs-target="#quarto-sidebar-section-2" role="navigation" aria-expanded="true" aria-label="セクションを切り替え">
+            <i class="bi bi-chevron-right ms-2"></i>
+          </a> 
+      </div>
+      <ul id="quarto-sidebar-section-2" class="collapse list-unstyled sidebar-section depth1 show">  
+          <li class="sidebar-item">
+  <div class="sidebar-item-container"> 
+  <a href="../stat/cv-decomposition.html" class="sidebar-item-text sidebar-link active">
+ <span class="menu-text">CVの分解と群間の増幅・相殺</span></a>
+  </div>
+</li>
+      </ul>
+  </li>
+        <li class="sidebar-item sidebar-item-section">
+      <div class="sidebar-item-container"> 
+            <a class="sidebar-item-text sidebar-link text-start" data-bs-toggle="collapse" data-bs-target="#quarto-sidebar-section-3" role="navigation" aria-expanded="true">
+ <span class="menu-text">その他のメモ</span></a>
+          <a class="sidebar-item-toggle text-start" data-bs-toggle="collapse" data-bs-target="#quarto-sidebar-section-3" role="navigation" aria-expanded="true" aria-label="セクションを切り替え">
+            <i class="bi bi-chevron-right ms-2"></i>
+          </a> 
+      </div>
+      <ul id="quarto-sidebar-section-3" class="collapse list-unstyled sidebar-section depth1 show">  
+          <li class="sidebar-item">
+  <div class="sidebar-item-container"> 
+  <a href="../stat/glmm.html" class="sidebar-item-text sidebar-link">
+ <span class="menu-text">一般化線形モデル</span></a>
+  </div>
+</li>
+          <li class="sidebar-item">
+  <div class="sidebar-item-container"> 
+  <a href="../stat/lifemap.html" class="sidebar-item-text sidebar-link">
+ <span class="menu-text">Lifemap</span></a>
+  </div>
+</li>
+      </ul>
+  </li>
+    </ul>
+    </div>
+</nav>
+<div id="quarto-sidebar-glass" class="quarto-sidebar-collapse-item" data-bs-toggle="collapse" data-bs-target=".quarto-sidebar-collapse-item"></div>
+<!-- margin-sidebar -->
+    <div id="quarto-margin-sidebar" class="sidebar margin-sidebar">
+        <nav id="TOC" role="doc-toc" class="toc-active">
+    <h2 id="toc-title">目次</h2>
+   
+  <ul>
+  <li><a href="#sec-methods" id="toc-sec-methods" class="nav-link active" data-scroll-target="#sec-methods">CVの分解方法一覧</a></li>
+  <li><a href="#sec-terms" id="toc-sec-terms" class="nav-link" data-scroll-target="#sec-terms">各分解項の定義</a></li>
+  <li><a href="#sec-derivation" id="toc-sec-derivation" class="nav-link" data-scroll-target="#sec-derivation">標準形からの式変形</a>
+  <ul class="collapse">
+  <li><a href="#標準形-①-②" id="toc-標準形-①-②" class="nav-link" data-scroll-target="#標準形-①-②">標準形 → ① → ②</a></li>
+  <li><a href="#標準形-③-④" id="toc-標準形-③-④" class="nav-link" data-scroll-target="#標準形-③-④">標準形 → ③ → ④</a></li>
+  <li><a href="#section" id="toc-section" class="nav-link" data-scroll-target="#section">③・④ → ⑤</a></li>
+  </ul></li>
+  <li><a href="#sec-amplification" id="toc-sec-amplification" class="nav-link" data-scroll-target="#sec-amplification">増幅・相殺効果の評価指標</a></li>
+  <li><a href="#sec-comparison" id="toc-sec-comparison" class="nav-link" data-scroll-target="#sec-comparison">分解方法の比較</a></li>
+  <li><a href="#sec-euler" id="toc-sec-euler" class="nav-link" data-scroll-target="#sec-euler">研究目的に応じた選択</a></li>
+  <li><a href="#sec-references" id="toc-sec-references" class="nav-link" data-scroll-target="#sec-references">出典と対応箇所</a>
+  <ul class="collapse">
+  <li><a href="#sec-synchrony-references" id="toc-sec-synchrony-references" class="nav-link" data-scroll-target="#sec-synchrony-references">共同変動指数とCV</a></li>
+  <li><a href="#sec-variance-references" id="toc-sec-variance-references" class="nav-link" data-scroll-target="#sec-variance-references">③・④の応用・関連例</a></li>
+  </ul></li>
+  </ul>
+<div class="quarto-other-links"><h2>その他のリンク</h2><ul><li><a href="https://hiroakif93.github.io/"><i class="bi bi-link-45deg"></i>Hiroaki Fujita's Website</a></li></ul></div></nav>
+    </div>
+<!-- main -->
+<main class="content" id="quarto-document-content">
+
+<header id="title-block-header" class="quarto-title-block default"><nav class="quarto-page-breadcrumbs quarto-title-breadcrumbs d-none d-lg-block" aria-label="breadcrumb"><ol class="breadcrumb"><li class="breadcrumb-item"><a href="../stat/cv-decomposition.html">群集の時間変動</a></li><li class="breadcrumb-item"><a href="../stat/cv-decomposition.html">CVの分解と群間の増幅・相殺</a></li></ol></nav>
+<div class="quarto-title">
+<h1 class="title">CVの分解と群間の増幅・相殺</h1>
+</div>
+
+
+
+<div class="quarto-title-meta">
+
+    <div>
+    <div class="quarto-title-meta-heading">作者</div>
+    <div class="quarto-title-meta-contents">
+             <p>ChatGPT </p>
+          </div>
+  </div>
+    
+    <div>
+    <div class="quarto-title-meta-heading">公開</div>
+    <div class="quarto-title-meta-contents">
+      <p class="date">2026年11月27日</p>
+    </div>
+  </div>
+  
+    
+  </div>
+  
+
+
+</header>
+
+
+<p><strong>作成者：ChatGPT</strong> · <a href="../stat/index.html">統計の入口</a></p>
+<p>群集全体の総存在量：<span class="math inline">\(X_T=X_R+X_N\)</span>。時間平均：<span class="math inline">\(\mu_T\)</span>。標準偏差：<span class="math inline">\(\sigma_T\)</span>。</p>
+<p><span class="math display">\[
+CV_T=\frac{\sigma_T}{\mu_T}
+\]</span></p>
+<section id="sec-methods" class="level2">
+<h2 data-anchor-id="sec-methods">CVの分解方法一覧</h2>
+<div class="table-responsive">
+<table class="caption-top table">
+<thead>
+<tr class="header">
+<th style="text-align: left;">分解方法</th>
+<th style="text-align: left;">分解式</th>
+<th style="text-align: left;">評価対象</th>
+</tr>
+</thead>
+<tbody>
+<tr class="odd">
+<td style="text-align: left;">① <a href="https://doi.org/10.1111/ele.12019" title="Thibaut &amp; Connolly (2013), 式(3)・(4)：CVの乗法的分解">共同変動指数</a></td>
+<td style="text-align: left;"><span class="math inline">\(\displaystyle CV_T=\sqrt{\phi_T}\sum_i p_iCV_i\)</span></td>
+<td style="text-align: left;">個体群の変動性と種間の同調性</td>
+</tr>
+<tr class="even">
+<td style="text-align: left;">② 標準偏差による配分</td>
+<td style="text-align: left;"><span class="math inline">\(\displaystyle CV_T=\frac{\sqrt{\phi_T}}{\mu_T}\left(\sum_{i\in R}\sigma_i+\sum_{i\in N}\sigma_i\right)\)</span></td>
+<td style="text-align: left;"><span class="math inline">\(R\)</span>・<span class="math inline">\(N\)</span>の個体群変動量に基づく配分</td>
+</tr>
+<tr class="odd">
+<td style="text-align: left;">③ <a href="#sec-variance-references" title="Roscher et al. (2011), 式(3)–(6), Fig. 4b；関連例：Hammond et al. (2020)">分散・共分散分解（3項）</a></td>
+<td style="text-align: left;"><span class="math inline">\(\displaystyle CV_T^2=\frac{\sigma_R^2+\sigma_N^2+2\operatorname{Cov}(X_R,X_N)}{\mu_T^2}\)</span></td>
+<td style="text-align: left;"><span class="math inline">\(R\)</span>・<span class="math inline">\(N\)</span>の集約された変動性と群間の増幅・相殺</td>
+</tr>
+<tr class="even">
+<td style="text-align: left;">④ <a href="#sec-variance-references" title="Roscher et al. (2011), Fig. 4a–f；関連例：Segrestin &amp; Lepš (2022)">分散・共分散分解（5項）</a></td>
+<td style="text-align: left;"><span class="math inline">\(\displaystyle CV_T^2=V_R+V_N+C_{RR}+C_{NN}+C_{RN}\)</span></td>
+<td style="text-align: left;">各種の変動性、群内・群間の増幅・相殺</td>
+</tr>
+<tr class="odd">
+<td style="text-align: left;">⑤ <a href="https://arxiv.org/html/0708.2542#S3.SS1" title="Tasche (2008), §3.1, 式(3.4a)：標準偏差の寄与の分解">オイラーリスク分解</a></td>
+<td style="text-align: left;"><span class="math inline">\(\displaystyle CV_T=\frac{\operatorname{Cov}(X_R,X_T)}{\sigma_T\mu_T}+\frac{\operatorname{Cov}(X_N,X_T)}{\sigma_T\mu_T}\)</span></td>
+<td style="text-align: left;"><span class="math inline">\(R\)</span>・<span class="math inline">\(N\)</span>の総存在量の変動への正味の寄与</td>
+</tr>
+</tbody>
+</table>
+</div>
+</section>
+<section id="sec-terms" class="level2">
+<h2 data-anchor-id="sec-terms">各分解項の定義</h2>
+<div class="table-responsive">
+<table class="caption-top table">
+<thead>
+<tr class="header">
+<th style="text-align: left;">分解項</th>
+<th style="text-align: left;">計算式</th>
+<th style="text-align: left;">意味</th>
+</tr>
+</thead>
+<tbody>
+<tr class="odd">
+<td style="text-align: left;"><a href="https://doi.org/10.1086/589746" title="Loreau &amp; de Mazancourt (2008), 式(9)：共同変動指数の定義"><span class="math inline">\(\phi_T\)</span></a></td>
+<td style="text-align: left;"><span class="math inline">\(\displaystyle\frac{\sigma_T^2}{\left(\sum_i\sigma_i\right)^2}\)</span></td>
+<td style="text-align: left;">群集全体の共同変動指数</td>
+</tr>
+<tr class="even">
+<td style="text-align: left;"><span class="math inline">\(p_i\)</span></td>
+<td style="text-align: left;"><span class="math inline">\(\displaystyle\frac{\mu_i}{\mu_T}\)</span></td>
+<td style="text-align: left;">平均存在量による重み</td>
+</tr>
+<tr class="odd">
+<td style="text-align: left;"><span class="math inline">\(V_R\)</span></td>
+<td style="text-align: left;"><span class="math inline">\(\displaystyle\frac{\sum_{i\in R}\sigma_i^2}{\mu_T^2}\)</span></td>
+<td style="text-align: left;"><span class="math inline">\(R\)</span>に属する各種の変動</td>
+</tr>
+<tr class="even">
+<td style="text-align: left;"><span class="math inline">\(V_N\)</span></td>
+<td style="text-align: left;"><span class="math inline">\(\displaystyle\frac{\sum_{i\in N}\sigma_i^2}{\mu_T^2}\)</span></td>
+<td style="text-align: left;"><span class="math inline">\(N\)</span>に属する各種の変動</td>
+</tr>
+<tr class="odd">
+<td style="text-align: left;"><span class="math inline">\(C_{RR}\)</span></td>
+<td style="text-align: left;"><span class="math inline">\(\displaystyle\frac{2\sum_{\substack{i&lt;j\\i,j\in R}}\operatorname{Cov}(X_i,X_j)}{\mu_T^2}\)</span></td>
+<td style="text-align: left;"><span class="math inline">\(R\)</span>内の増幅・相殺</td>
+</tr>
+<tr class="even">
+<td style="text-align: left;"><span class="math inline">\(C_{NN}\)</span></td>
+<td style="text-align: left;"><span class="math inline">\(\displaystyle\frac{2\sum_{\substack{i&lt;j\\i,j\in N}}\operatorname{Cov}(X_i,X_j)}{\mu_T^2}\)</span></td>
+<td style="text-align: left;"><span class="math inline">\(N\)</span>内の増幅・相殺</td>
+</tr>
+<tr class="odd">
+<td style="text-align: left;"><span class="math inline">\(C_{RN}\)</span></td>
+<td style="text-align: left;"><span class="math inline">\(\displaystyle\frac{2\operatorname{Cov}(X_R,X_N)}{\mu_T^2}\)</span></td>
+<td style="text-align: left;"><span class="math inline">\(R\)</span>・<span class="math inline">\(N\)</span>間の増幅・相殺</td>
+</tr>
+</tbody>
+</table>
+</div>
+</section>
+<section id="sec-derivation" class="level2">
+<h2 data-anchor-id="sec-derivation">標準形からの式変形</h2>
+<div id="fig-cv-decomposition-flow" class="quarto-float quarto-figure quarto-figure-center" alt="CVの定義から共同変動指数①と標準偏差配分②への流れ、二乗CVから3項分解③と5項分解④への流れ、群間共分散の等分からオイラー分解⑤への流れ。">
+<figure class="quarto-float quarto-float-fig figure">
+<div aria-describedby="fig-cv-decomposition-flow-caption-0ceaefa1-69ba-4598-a22c-09a6ac19f8ca">
+<img src="figures/cv-decomposition-flow.png" style="width:100.0%" alt="CVの定義から共同変動指数①と標準偏差配分②への流れ、二乗CVから3項分解③と5項分解④への流れ、群間共分散の等分からオイラー分解⑤への流れ。" class="figure-img">
+</div>
+<figcaption class="quarto-float-caption-bottom quarto-float-caption quarto-float-fig" id="fig-cv-decomposition-flow-caption-0ceaefa1-69ba-4598-a22c-09a6ac19f8ca">
+図&nbsp;1: CVの標準形と5つの分解方法の関係。矢印は本ノートでの式変形。
+</figcaption>
+</figure>
+</div>
+<section id="標準形-①-②" class="level3">
+<h3 data-anchor-id="標準形-①-②">標準形 → ① → ②</h3>
+<p><span class="math inline">\(S=\sum_i\sigma_i\)</span>、<span class="math inline">\(\sqrt{\phi_T}=\sigma_T/S\)</span>、<span class="math inline">\(p_iCV_i=\sigma_i/\mu_T\)</span>による書き換え。<a href="#fn1" class="footnote-ref" id="fnref1" role="doc-noteref"><sup>1</sup></a></p>
+<p><span class="math display">\[
+\begin{aligned}
+CV_T
+&amp;=\frac{\sigma_T}{\mu_T}
+=\frac{\sigma_T}{S}\frac{S}{\mu_T}\\
+&amp;=\sqrt{\phi_T}\sum_i\frac{\sigma_i}{\mu_T}
+=\sqrt{\phi_T}\sum_i p_iCV_i
+&amp;&amp;\text{①}\\
+&amp;=\frac{\sqrt{\phi_T}}{\mu_T}
+\left(\sum_{i\in R}\sigma_i+\sum_{i\in N}\sigma_i\right)
+&amp;&amp;\text{②}
+\end{aligned}
+\]</span></p>
+</section>
+<section id="標準形-③-④" class="level3">
+<h3 data-anchor-id="標準形-③-④">標準形 → ③ → ④</h3>
+<p>両辺の二乗と、和の分散の展開。<a href="#fn2" class="footnote-ref" id="fnref2" role="doc-noteref"><sup>2</sup></a></p>
+<p><span class="math display">\[
+\begin{aligned}
+CV_T^2
+&amp;=\frac{\operatorname{Var}(X_R+X_N)}{\mu_T^2}\\
+&amp;=\frac{\sigma_R^2+\sigma_N^2+2\operatorname{Cov}(X_R,X_N)}{\mu_T^2}
+&amp;&amp;\text{③}
+\end{aligned}
+\]</span></p>
+<p>群分散の種別展開：</p>
+<p><span class="math display">\[
+\frac{\sigma_R^2}{\mu_T^2}=V_R+C_{RR},\qquad
+\frac{\sigma_N^2}{\mu_T^2}=V_N+C_{NN}.
+\]</span></p>
+<p><span class="math display">\[
+CV_T^2=V_R+V_N+C_{RR}+C_{NN}+C_{RN}
+\qquad\text{④}
+\]</span></p>
+</section>
+<section id="section" class="level3">
+<h3 data-anchor-id="section">③・④ → ⑤</h3>
+<p>共分散の線形性による展開と、<span class="math inline">\(\sigma_T\mu_T\)</span>による除算（<span class="math inline">\(\sigma_T&gt;0\)</span>）。<a href="#fn3" class="footnote-ref" id="fnref3" role="doc-noteref"><sup>3</sup></a></p>
+<p><span class="math display">\[
+\begin{aligned}
+\sigma_T^2
+&amp;=\operatorname{Cov}(X_R+X_N,X_T)\\
+&amp;=\operatorname{Cov}(X_R,X_T)+\operatorname{Cov}(X_N,X_T),\\[4pt]
+CV_T
+&amp;=\frac{\operatorname{Cov}(X_R,X_T)}{\sigma_T\mu_T}
++\frac{\operatorname{Cov}(X_N,X_T)}{\sigma_T\mu_T}
+\qquad\text{⑤}
+\end{aligned}
+\]</span></p>
+<p>④との対応：<strong>群間共分散の等分と、<span class="math inline">\(CV_T\)</span>による除算</strong>。</p>
+<p><span class="math display">\[
+\begin{aligned}
+E_R
+&amp;=\frac{\sigma_R^2+\operatorname{Cov}(X_R,X_N)}{\sigma_T\mu_T}
+=\frac{V_R+C_{RR}+C_{RN}/2}{CV_T},\\
+E_N
+&amp;=\frac{\sigma_N^2+\operatorname{Cov}(X_R,X_N)}{\sigma_T\mu_T}
+=\frac{V_N+C_{NN}+C_{RN}/2}{CV_T},\\
+CV_T&amp;=E_R+E_N.
+\end{aligned}
+\]</span></p>
+</section>
+</section>
+<section id="sec-amplification" class="level2">
+<h2 data-anchor-id="sec-amplification">増幅・相殺効果の評価指標</h2>
+<div class="table-responsive">
+<table class="caption-top table">
+<thead>
+<tr class="header">
+<th style="text-align: left;">指標</th>
+<th style="text-align: left;">計算式</th>
+<th style="text-align: left;">意味</th>
+</tr>
+</thead>
+<tbody>
+<tr class="odd">
+<td style="text-align: left;">共分散項</td>
+<td style="text-align: left;"><span class="math inline">\(\displaystyle\frac{2\operatorname{Cov}(X_R,X_N)}{\mu_T^2}\)</span></td>
+<td style="text-align: left;">二乗CVに対する増幅・相殺量</td>
+</tr>
+<tr class="even">
+<td style="text-align: left;"><a href="https://doi.org/10.2307/1938071" title="Schluter (1984)の分散比との関係：A = VR − 1（本ノートでの式変形）">相対的な増幅・相殺効果</a></td>
+<td style="text-align: left;"><span class="math inline">\(\displaystyle A_{RN}=\frac{2\operatorname{Cov}(X_R,X_N)}{\sigma_R^2+\sigma_N^2}\)</span></td>
+<td style="text-align: left;">無相関状態を基準とした二乗CVの増減率</td>
+</tr>
+<tr class="odd">
+<td style="text-align: left;">CVの増減率</td>
+<td style="text-align: left;"><span class="math inline">\(\displaystyle\sqrt{1+A_{RN}}-1\)</span></td>
+<td style="text-align: left;">無相関状態を基準としたCVの増減率</td>
+</tr>
+<tr class="even">
+<td style="text-align: left;">相関係数</td>
+<td style="text-align: left;"><span class="math inline">\(\displaystyle\rho_{RN}=\frac{\operatorname{Cov}(X_R,X_N)}{\sigma_R\sigma_N}\)</span></td>
+<td style="text-align: left;">変動パターンの同調性</td>
+</tr>
+</tbody>
+</table>
+</div>
+</section>
+<section id="sec-comparison" class="level2">
+<h2 data-anchor-id="sec-comparison">分解方法の比較</h2>
+<div class="table-responsive">
+<table class="caption-top table">
+<thead>
+<tr class="header">
+<th style="text-align: left;">評価対象</th>
+<th style="text-align: center;">①</th>
+<th style="text-align: center;">②</th>
+<th style="text-align: center;">③</th>
+<th style="text-align: center;">④</th>
+<th style="text-align: center;">⑤</th>
+</tr>
+</thead>
+<tbody>
+<tr class="odd">
+<td style="text-align: left;">各種の変動性の分離</td>
+<td style="text-align: center;">○</td>
+<td style="text-align: center;">○</td>
+<td style="text-align: center;">—</td>
+<td style="text-align: center;">○</td>
+<td style="text-align: center;">—</td>
+</tr>
+<tr class="even">
+<td style="text-align: left;">群集全体の同調性の分離</td>
+<td style="text-align: center;">○</td>
+<td style="text-align: center;">○</td>
+<td style="text-align: center;">—</td>
+<td style="text-align: center;">—</td>
+<td style="text-align: center;">—</td>
+</tr>
+<tr class="odd">
+<td style="text-align: left;"><span class="math inline">\(R\)</span>内の増幅・相殺の分離</td>
+<td style="text-align: center;">—</td>
+<td style="text-align: center;">—</td>
+<td style="text-align: center;">—</td>
+<td style="text-align: center;">○</td>
+<td style="text-align: center;">—</td>
+</tr>
+<tr class="even">
+<td style="text-align: left;"><span class="math inline">\(N\)</span>内の増幅・相殺の分離</td>
+<td style="text-align: center;">—</td>
+<td style="text-align: center;">—</td>
+<td style="text-align: center;">—</td>
+<td style="text-align: center;">○</td>
+<td style="text-align: center;">—</td>
+</tr>
+<tr class="odd">
+<td style="text-align: left;"><span class="math inline">\(R\)</span>・<span class="math inline">\(N\)</span>間の増幅・相殺の分離</td>
+<td style="text-align: center;">—</td>
+<td style="text-align: center;">—</td>
+<td style="text-align: center;">○</td>
+<td style="text-align: center;">○</td>
+<td style="text-align: center;">—</td>
+</tr>
+<tr class="even">
+<td style="text-align: left;"><span class="math inline">\(R\)</span>・<span class="math inline">\(N\)</span>の正味の寄与</td>
+<td style="text-align: center;">—</td>
+<td style="text-align: center;">—</td>
+<td style="text-align: center;">—</td>
+<td style="text-align: center;">—</td>
+<td style="text-align: center;">○</td>
+</tr>
+<tr class="odd">
+<td style="text-align: left;">CVの加法的分解</td>
+<td style="text-align: center;">—</td>
+<td style="text-align: center;">○</td>
+<td style="text-align: center;">—</td>
+<td style="text-align: center;">—</td>
+<td style="text-align: center;">○</td>
+</tr>
+<tr class="even">
+<td style="text-align: left;">二乗CVの加法的分解</td>
+<td style="text-align: center;">—</td>
+<td style="text-align: center;">—</td>
+<td style="text-align: center;">○</td>
+<td style="text-align: center;">○</td>
+<td style="text-align: center;">—</td>
+</tr>
+</tbody>
+</table>
+</div>
+</section>
+<section id="sec-euler" class="level2">
+<h2 data-anchor-id="sec-euler">研究目的に応じた選択</h2>
+<p>今回の研究目的に適した方法：<strong>④と⑤の併用</strong>。</p>
+<ul>
+<li><strong>④</strong>：変動の構成要素の分離。</li>
+<li><strong>⑤</strong>：<span class="math inline">\(R\)</span>・<span class="math inline">\(N\)</span>それぞれの正味の寄与の評価。</li>
+</ul>
+<p>⑤の位置づけ：標準偏差のオイラー分解を平均値で標準化した分解。</p>
+<p><span class="math inline">\(A_{RN}\)</span>の位置づけ：今回の記号による、<strong>2群の分散比から1を引いた指標</strong>。<a href="#fn4" class="footnote-ref" id="fnref4" role="doc-noteref"><sup>4</sup></a></p>
+</section>
+<section id="sec-references" class="level2">
+<h2 data-anchor-id="sec-references">出典と対応箇所</h2>
+<section id="sec-synchrony-references" class="level3">
+<h3 data-anchor-id="sec-synchrony-references">共同変動指数とCV</h3>
+<div class="table-responsive">
+<table class="caption-top table">
+<thead>
+<tr class="header">
+<th style="text-align: left;">出典</th>
+<th style="text-align: left;">数式・内容</th>
+<th style="text-align: left;">位置づけ・対応箇所</th>
+</tr>
+</thead>
+<tbody>
+<tr class="odd">
+<td style="text-align: left;"><a href="https://doi.org/10.1086/589746" title="Species Synchrony and Its Drivers: Neutral and Nonneutral Community Dynamics in Fluctuating Environments">Loreau &amp; de Mazancourt (2008)</a> — <em>The American Naturalist</em></td>
+<td style="text-align: left;"><span class="math inline">\(\displaystyle\phi_T=\frac{\sigma_T^2}{(\sum_i\sigma_i)^2}\)</span></td>
+<td style="text-align: left;">共同変動指数の提案。式(9)</td>
+</tr>
+<tr class="even">
+<td style="text-align: left;"><a href="https://doi.org/10.1111/ele.12019" title="Understanding diversity–stability relationships: towards a unified model of portfolio effects">Thibaut &amp; Connolly (2013)</a> — <em>Ecology Letters</em></td>
+<td style="text-align: left;"><span class="math inline">\(\displaystyle CV_T=\sqrt{\phi_T}\sum_i p_iCV_i\)</span></td>
+<td style="text-align: left;">共同変動指数を用いたCVの乗法的分解。式(3)・(4)</td>
+</tr>
+<tr class="odd">
+<td style="text-align: left;"><a href="https://doi.org/10.1111/ele.12073" title="Biodiversity and ecosystem stability: a synthesis of underlying mechanisms">Loreau &amp; de Mazancourt (2013)</a> — <em>Ecology Letters</em></td>
+<td style="text-align: left;"><span class="math inline">\(\displaystyle CV_T^2=\frac{\sigma_T^2}{\mu_T^2}\)</span>、分散・共分散と共同変動指数の関係</td>
+<td style="text-align: left;">安定化メカニズムの理論的検証。式(2)–(4)</td>
+</tr>
+</tbody>
+</table>
+</div>
+</section>
+<section id="sec-variance-references" class="level3">
+<h3 data-anchor-id="sec-variance-references">③・④の応用・関連例</h3>
+<div class="table-responsive">
+<table class="caption-top table">
+<thead>
+<tr class="header">
+<th style="text-align: left;">対応</th>
+<th style="text-align: left;">出典</th>
+<th style="text-align: left;">内容</th>
+<th style="text-align: left;">対応箇所</th>
+</tr>
+</thead>
+<tbody>
+<tr class="odd">
+<td style="text-align: left;">③ 3項分解</td>
+<td style="text-align: left;"><a href="https://doi.org/10.1111/j.1365-2745.2011.01875.x" title="Identifying population- and community-level mechanisms of diversity–stability relationships in experimental grasslands">Roscher et al.&nbsp;(2011)</a> — <em>Journal of Ecology</em></td>
+<td style="text-align: left;">7年間の草地実験における植物機能群間の補償的動態の評価</td>
+<td style="text-align: left;">式(3)–(6)、Fig. 4b</td>
+</tr>
+<tr class="even">
+<td style="text-align: left;">③の関連分解</td>
+<td style="text-align: left;"><a href="https://doi.org/10.1002/ecs2.3078" title="Disentangling local, metapopulation, and cross-community sources of stabilization and asynchrony in metacommunities">Hammond et al.&nbsp;(2020)</a> — <em>Ecosphere</em></td>
+<td style="text-align: left;">メタ群集における異なる階層の非同調性・安定化効果の分離</td>
+<td style="text-align: left;">式(2)、Fig. 1</td>
+</tr>
+<tr class="odd">
+<td style="text-align: left;">④ 5項分解</td>
+<td style="text-align: left;"><a href="https://doi.org/10.1111/j.1365-2745.2011.01875.x" title="Identifying population- and community-level mechanisms of diversity–stability relationships in experimental grasslands">Roscher et al.&nbsp;(2011)</a> — <em>Journal of Ecology</em></td>
+<td style="text-align: left;">植物の機能群内・機能群間の分散と共分散の評価</td>
+<td style="text-align: left;">Fig. 4a–f</td>
+</tr>
+<tr class="even">
+<td style="text-align: left;">④の関連分解</td>
+<td style="text-align: left;"><a href="https://doi.org/10.1111/1365-2745.13898" title="Towards a better ecological understanding of metacommunity stability: A multiscale framework to disentangle population variability and synchrony effects">Segrestin &amp; Lepš (2022)</a> — <em>Journal of Ecology</em></td>
+<td style="text-align: left;">16年間の草地データによる分散・共分散行列の階層的分解</td>
+<td style="text-align: left;">式(2)–(4)、Fig. 1・4</td>
+</tr>
+</tbody>
+</table>
+</div>
+
+
+</section>
+</section>
+
+
+<div id="quarto-appendix" class="default"><section id="footnotes" class="footnotes footnotes-end-of-document" role="doc-endnotes"><h2 class="anchored quarto-appendix-heading">脚注</h2>
+
+<ol>
+<li id="fn1"><p>共同変動指数<span class="math inline">\(\phi_T\)</span>の定義：<a href="https://doi.org/10.1086/589746">Loreau &amp; de Mazancourt (2008), 式(9)</a>。①のCVの乗法的分解：<a href="https://doi.org/10.1111/ele.12019">Thibaut &amp; Connolly (2013), 式(3)・(4)</a>。②は①の群別集計。<a href="#fnref1" class="footnote-back" role="doc-backlink">↩︎</a></p></li>
+<li id="fn2"><p>二乗CV、分散・共分散、共同変動指数の関係：<a href="https://doi.org/10.1111/ele.12073">Loreau &amp; de Mazancourt (2013), 式(2)–(4)</a>。③・④は、和の分散の恒等式の2群への整理。応用・関連例：<a href="#sec-variance-references">文献対応表</a>。<a href="#fnref2" class="footnote-back" role="doc-backlink">↩︎</a></p></li>
+<li id="fn3"><p>標準偏差のオイラー寄与<span class="math inline">\(\operatorname{Cov}(X_i,X_T)/\sigma_T\)</span>：<a href="https://arxiv.org/html/0708.2542#S3.SS1">Tasche (2008), <em>Capital Allocation to Business Units and Sub-Portfolios: the Euler Principle</em>, §3.1, 式(3.4a), <span class="math inline">\(c=1\)</span></a>。⑤は、各寄与を<span class="math inline">\(\mu_T\)</span>で標準化した形。④との対応は、本ノートでの式変形。<a href="#fnref3" class="footnote-back" role="doc-backlink">↩︎</a></p></li>
+<li id="fn4"><p>分散比の定義：<a href="https://doi.org/10.2307/1938071">Schluter (1984), <em>A Variance Test for Detecting Species Associations, with Some Example Applications</em></a>。2群への適用による<span class="math inline">\(\mathrm{VR}_{RN}=\sigma_T^2/(\sigma_R^2+\sigma_N^2)\)</span>、<span class="math inline">\(A_{RN}=\mathrm{VR}_{RN}-1\)</span>（本ノートでの式変形）。<a href="#fnref4" class="footnote-back" role="doc-backlink">↩︎</a></p></li>
+</ol>
+</section></div></main> <!-- /main -->
+</div> <!-- /content -->
+<footer class="footer">
+  <div class="nav-footer">
+    <div class="nav-footer-left">
+<p style="text-align: left; padding-left: 5%;">
+Copyright 2024, Hiroaki Fujita.<br> Graduate School of Biostudies,<br> Center for Living Systems Information Science (CeLiSIS),<br> Kyoto University.
+</p>
+</div>   
+    <div class="nav-footer-center">
+      &nbsp;
+    </div>
+    <div class="nav-footer-right">
+      <ul class="footer-items list-unstyled">
+    <li class="nav-item compact">
+    <a class="nav-link" href="https://github.com/hiroakif93">
+      <i class="bi bi-github" role="img">
+</i> 
+    </a>
+  </li>  
+    <li class="nav-item">
+    <a class="nav-link" href="https://scholar.google.com/citations?hl=ja&amp;user=YaIBsrwAAAAJ">
+<p>Google scholar</p>
+</a>
+  </li>  
+</ul>
+    </div>
+  </div>
+</footer>
+
+
+
+
+</body></html>

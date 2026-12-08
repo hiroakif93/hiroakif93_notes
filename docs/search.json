@@ -40,27 +40,6 @@
     ]
   },
   {
-    "objectID": "stat/glmm.html",
-    "href": "stat/glmm.html",
-    "title": "一般化線形モデル",
-    "section": "",
-    "text": "Generalized linear regression model."
-  },
-  {
-    "objectID": "stat/glmm.html#カテゴリ変数を用いた回帰1",
-    "href": "stat/glmm.html#カテゴリ変数を用いた回帰1",
-    "title": "一般化線形モデル",
-    "section": "カテゴリ変数を用いた回帰1",
-    "text": "カテゴリ変数を用いた回帰1\nカテゴリ変数を用いた回帰では、以下を行なっている.\n- 回帰係数は基準カテゴリとの差\n- 「あるカテゴリが基準カテゴリと平均的に差があるか」を検定\n\\(y = x_{p1}b_1 + x_{p2}b_2 + b_0\\)\n上式の内、\\(x_{p2}\\)が2つの要素(AとB)を持つカテゴリ変数とした時、カテゴリ変数をダミー変数にして,\n\\(A = 1\\)\n\\(B = 0\\)\nここで、それぞれの要素について考えた時、以下のようになる.\nAの時 \\(y = x_{p1}b_1 + b_2 + b_0\\)\nBの時 \\(y = x_{p1}b_1 + b_0\\)\nつまり、同じ\\(x_{p1}\\)の値を持っている時は、平均的に\\(b_2\\)だけ差があるのを意味する."
-  },
-  {
-    "objectID": "stat/glmm.html#footnotes",
-    "href": "stat/glmm.html#footnotes",
-    "title": "一般化線形モデル",
-    "section": "Footnotes",
-    "text": "Footnotes\n\n\nテキスト「統計的方法論特殊研究（多変量解析)」（分寺杏介, 神戸大学）↩︎"
-  },
-  {
     "objectID": "index.html",
     "href": "index.html",
     "title": "Documents",
@@ -403,13 +382,6 @@
     "text": "Phylum\nClass\nOrder\nFamily\nGenus\nSpecies\n\n\n\n\nPseudomonadati\nAcidobacteriota\nBlastocatellia\nBlastocatellales"
   },
   {
-    "objectID": "stat/lifemap.html",
-    "href": "stat/lifemap.html",
-    "title": "Lifemap",
-    "section": "",
-    "text": "Lifemap"
-  },
-  {
     "objectID": "systems/ricker.html",
     "href": "systems/ricker.html",
     "title": "Ricker model",
@@ -511,5 +483,601 @@
     "title": "安定性",
     "section": "",
     "text": "生態学界隈で使われる安定性の定義に関した総説.\nPimm, 1987\nIves and Carpenter, 2007\nMeerbeek et al., 2021\nChen et al., 2024\n評価したいことに対して、適切な安定性指標を用いる必要性がある."
+  },
+  {
+    "objectID": "stat/rda.html",
+    "href": "stat/rda.html",
+    "title": "RDA：多変量回帰から群集の序列化へ",
+    "section": "",
+    "text": "作成者：ChatGPT · 統計の入口 · PERMANOVA · 比較・数学的同等性",
+    "crumbs": [
+      "Statistics",
+      "群集構造解析",
+      "RDA：多変量回帰から群集の序列化へ"
+    ]
+  },
+  {
+    "objectID": "stat/rda.html#rdaは何を可視化するのか",
+    "href": "stat/rda.html#rdaは何を可視化するのか",
+    "title": "RDA：多変量回帰から群集の序列化へ",
+    "section": "RDAは何を可視化するのか",
+    "text": "RDAは何を可視化するのか\nRDA（redundancy analysis、冗長性分析）は、群集データのうち、指定した環境変数で線形に説明できる変動を取り出し、その大きな方向から順に図にする方法です。\n発想は「各種を環境変数に重回帰する」「その予測値の行列をPCAする」という2段階です。多変量回帰は環境との関係を取り出し、PCAに相当する特異値分解（SVD）はそれを少数の軸に整理します。veganでの仕様はrda公式ヘルプで確認できます。\n\n\n\n\n\n\n\n\n方法\n取り出す変動\n典型的な目的\n\n\n\n\nPCA\n応答データ全体の大きな変動\n環境を指定せず群集パターンを見る\n\n\nRDA\n指定した環境で説明される変動\n環境に対応する群集の変化方向を見る\n\n\nPERMANOVA\n距離で定義した変動をモデルで分解\n関連の効果量と置換検定を示す\n\n\n\n\n\n\n\n\n\nRDAの図と検定は異なる役割\n\n\n\n図は、モデルが説明する変動の方向を示します。環境との関連が置換の下で有意かどうかは、別に置換検定で調べます。同じデータ・Euclidean距離・モデル・置換方式なら、その全体検定はPERMANOVAと一致します。証明と数値例を参照してください。",
+    "crumbs": [
+      "Statistics",
+      "群集構造解析",
+      "RDA：多変量回帰から群集の序列化へ"
+    ]
+  },
+  {
+    "objectID": "stat/rda.html#データと中心化",
+    "href": "stat/rda.html#データと中心化",
+    "title": "RDA：多変量回帰から群集の序列化へ",
+    "section": "データと中心化",
+    "text": "データと中心化\n群集行列を\\(\\mathbf Y\\in\\mathbb R^{n\\times s}\\)、切片以外のモデル行列を\\(\\mathbf X\\in\\mathbb R^{n\\times k}\\)とします。行は同じ\\(n\\)サンプル、応答の列は\\(s\\)種、モデル行列の列は連続変数や因子のコントラストです。\n\\[\n\\mathbf J=\\mathbf I_n-\\frac1n\\mathbf1\\mathbf1^\\mathsf T,\n\\qquad \\mathbf Y_c=\\mathbf J\\mathbf Y,\n\\qquad \\mathbf X_c=\\mathbf J\\mathbf X.\n\\]\n中心化は列平均を引く操作です。切片は平均群集を表し、RDAでは平均からの変動を分解します。ここからの基本式は、切片あり、条件付けする共変量なし、観測への等しい重み、応答列の標準化なしを仮定します。\n水温が1変数なら\\(\\mathbf X_c\\)は中心化した水温の1列です。処理区などの因子は複数の列に展開されます。水温を℃から別の単位に線形変換してもモデルの部分空間は同じなので、理論上、予測値と全体の\\(R^2\\)は変わりません。一方、応答の種ごとの標準化は群集変動への重みを変えます。",
+    "crumbs": [
+      "Statistics",
+      "群集構造解析",
+      "RDA：多変量回帰から群集の序列化へ"
+    ]
+  },
+  {
+    "objectID": "stat/rda.html#第1段階多変量回帰で説明される部分を求める",
+    "href": "stat/rda.html#第1段階多変量回帰で説明される部分を求める",
+    "title": "RDA：多変量回帰から群集の序列化へ",
+    "section": "第1段階：多変量回帰で説明される部分を求める",
+    "text": "第1段階：多変量回帰で説明される部分を求める\n\n最小二乗回帰\n\\[\n\\mathbf Y_c=\\mathbf X_c\\mathbf B+\\mathbf E.\n\\]\n係数行列\\(\\mathbf B\\)は\\(k\\times s\\)です。各種の回帰を横に並べたものと考えられます。\\(\\mathbf X_c\\)の列が一次独立なら、最小二乗解は、\n\\[\n\\widehat{\\mathbf B}=\n(\\mathbf X_c^\\mathsf T\\mathbf X_c)^{-1}\n\\mathbf X_c^\\mathsf T\\mathbf Y_c.\n\\]\nここで\\(\\mathbf X_c\\)の列空間への直交射影を\n\\[\n\\boxed{\\mathbf H=\n\\mathbf X_c(\\mathbf X_c^\\mathsf T\\mathbf X_c)^{-1}\n\\mathbf X_c^\\mathsf T}\n\\]\nとおくと、\n\\[\n\\widehat{\\mathbf Y}_c=\\mathbf H\\mathbf Y_c,\\qquad\n\\mathbf E=(\\mathbf I_n-\\mathbf H)\\mathbf Y_c.\n\\]\n\\(\\mathbf H\\)は\\(s\\times s\\)の種の関係行列ではなく、\\(n\\times n\\)のサンプルに作用する行列です。各種の\\(n\\)観測を、環境モデルで表せるベクトルへ射影します。実装では不安定な逆行列の直接計算を避け、QR分解などを使います。共線性がある場合にも予測部分空間は定まりますが、個々の係数は一意とは限りません。\n\n\n平方和の直交分解\n\\(\\mathbf H^\\mathsf T=\\mathbf H\\)、\\(\\mathbf H^2=\\mathbf H\\)なので、予測部分と残差は直交します。Frobeniusノルム\\(\\|\\cdot\\|_F\\)は全要素の二乗和の平方根です。\n\\[\n\\underbrace{\\|\\mathbf Y_c\\|_F^2}_{SS_T}\n=\\underbrace{\\|\\widehat{\\mathbf Y}_c\\|_F^2}_{SS_M}\n+\\underbrace{\\|\\mathbf E\\|_F^2}_{SS_E},\n\\]\n\\[\n\\boxed{SS_M=\n\\operatorname{tr}(\\mathbf Y_c^\\mathsf T\\mathbf H\\mathbf Y_c)}.\n\\]\nこの最後の式がPERMANOVAの\\(\\operatorname{tr}(\\mathbf H\\mathbf G)\\)とつながります。",
+    "crumbs": [
+      "Statistics",
+      "群集構造解析",
+      "RDA：多変量回帰から群集の序列化へ"
+    ]
+  },
+  {
+    "objectID": "stat/rda.html#sec-svd",
+    "href": "stat/rda.html#sec-svd",
+    "title": "RDA：多変量回帰から群集の序列化へ",
+    "section": "第2段階：SVDでRDA軸を求める",
+    "text": "第2段階：SVDでRDA軸を求める\n予測行列を特異値分解します。\n\\[\n\\widehat{\\mathbf Y}_c=\\mathbf U\\boldsymbol\\Sigma\\mathbf V^\\mathsf T,\n\\qquad \\mathbf U^\\mathsf T\\mathbf U=\\mathbf I,\n\\qquad \\mathbf V^\\mathsf T\\mathbf V=\\mathbf I.\n\\]\n\\(\\boldsymbol\\Sigma=\\operatorname{diag}(\\sigma_1,\\ldots,\\sigma_q)\\)、\\(\\sigma_1\\ge\\cdots\\ge\\sigma_q&gt;0\\)とします。\\(q\\)は予測行列のランクで、\n\\[q\\le\\min\\{\\operatorname{rank}(\\mathbf X_c),s,n-1\\}\\]\nです。第\\(a\\)軸の種方向は\\(\\mathbf v_a\\)、その方向への予測サンプル座標は\\(\\sigma_a\\mathbf u_a\\)です。第1軸は予測行列の変動を最大に捉える方向、第2軸は第1軸と直交する中で次に大きい方向です。\n\\[\nSS_M=\\sum_{a=1}^q\\sigma_a^2,\n\\qquad \\lambda_a=\\frac{\\sigma_a^2}{n-1}.\n\\]\n通常の共分散型RDAでは\\(\\lambda_a\\)が固有値です。veganのRDAのinertia（慣性）は、このように平方和を\\(n-1\\)で割った尺度です。PERMANOVAの平方和と直接比較するときは、同じ尺度にそろえます。\n\n軸の寄与率には分母が2種類ある\n\\[\n\\text{説明部分内の寄与率}=\\frac{\\sigma_a^2}{SS_M},\\qquad\n\\text{全変動に対する寄与率}=\\frac{\\sigma_a^2}{SS_T}.\n\\]\n例えばモデルが全変動の40%を説明し、RDA1が説明部分の75%を表すなら、RDA1は全変動の30%を表します。図に「75%」と書くなら、分母が説明部分であることを明記します。環境1変数の線形モデルでは制約軸は最大1本です。残差のPC軸をRDA2と読み替えてはいけません。",
+    "crumbs": [
+      "Statistics",
+      "群集構造解析",
+      "RDA：多変量回帰から群集の序列化へ"
+    ]
+  },
+  {
+    "objectID": "stat/rda.html#手計算できる例",
+    "href": "stat/rda.html#手計算できる例",
+    "title": "RDA：多変量回帰から群集の序列化へ",
+    "section": "手計算できる例",
+    "text": "手計算できる例\n比較ページと共通の人工例を使います。\n\\[\n\\mathbf Y=\\begin{pmatrix}1&4\\\\2&3\\\\2&2\\\\4&2\\end{pmatrix},\n\\qquad\\mathbf x=\\begin{pmatrix}1\\\\2\\\\3\\\\4\\end{pmatrix}.\n\\]\n種平均は\\((2.25,2.75)\\)、\\(\\mathbf x_c=(-1.5,-0.5,0.5,1.5)^\\mathsf T\\)です。\n\\[\n\\mathbf x_c^\\mathsf T\\mathbf x_c=5,\\quad\n\\mathbf x_c^\\mathsf T\\mathbf Y_c=(4.5,-3.5),\\quad\n\\widehat{\\mathbf B}=(0.9,-0.7).\n\\]\n元の尺度の回帰式は\\(\\widehat Y_{i1}=0.9x_i\\)、\\(\\widehat Y_{i2}=4.5-0.7x_i\\)です。水温の増加に沿って種1は増え、種2は減ります。\n\\[\n\\widehat{\\mathbf Y}_c=\n\\begin{pmatrix}-1.35&1.05\\\\-0.45&0.35\\\\0.45&-0.35\\\\1.35&-1.05\\end{pmatrix},\n\\qquad SS_M=6.5.\n\\]\n予測値はすべて1本の直線上にあり、RDA軸は1本です。その特異値は\\(\\sqrt{6.5}\\)、種方向の単位ベクトルの1つは\\((0.9,-0.7)^\\mathsf T/\\sqrt{1.3}\\)です。軸の符号は反転しても同じ解です。",
+    "crumbs": [
+      "Statistics",
+      "群集構造解析",
+      "RDA：多変量回帰から群集の序列化へ"
+    ]
+  },
+  {
+    "objectID": "stat/rda.html#sec-hellinger",
+    "href": "stat/rda.html#sec-hellinger",
+    "title": "RDA：多変量回帰から群集の序列化へ",
+    "section": "群集データの前処理：Hellinger変換",
+    "text": "群集データの前処理：Hellinger変換\n生の存在量をそのまま使うRDAは、変動の大きい種や総存在量の差に強く影響されます。相対組成を重視する場合には、目的に応じてHellinger変換を検討できます。\n\\[\nZ_{ij}=\\sqrt{\\frac{Y_{ij}}{\\sum_{k=1}^sY_{ik}}}.\n\\]\nこれは「サンプルごとに相対存在量にする」「平方根を取る」の2段階です。変換後の\\(\\mathbf Z\\)でRDAを行うと、Hellinger距離に基づく解析になります。この距離には、定義によって定数\\(1/\\sqrt2\\)を付ける流儀もあります。全距離への共通の定数倍は\\(R^2\\)やpseudo-\\(F\\)を変えません。\n全ゼロ行では式の分母が0になります。解析前に検出し、そのサンプルが空の群集なのか欠測・失敗なのかを確認して扱いを決めます。Hellinger変換は総存在量の情報を取り除き、組成を解析する選択です。単なる数値安定化ではありません。Legendre & Gallagher (2001)とdecostand公式ヘルプを参照してください。\n種ごとに分散をそろえる標準化は、Hellinger変換とは別の操作です。変換の後に標準化を加えると、さらに応答の幾何学が変わります。RDAと比較するPERMANOVAにも、同じ前処理を施した行列のEuclidean距離を使う必要があります。",
+    "crumbs": [
+      "Statistics",
+      "群集構造解析",
+      "RDA：多変量回帰から群集の序列化へ"
+    ]
+  },
+  {
+    "objectID": "stat/rda.html#sec-ordination",
+    "href": "stat/rda.html#sec-ordination",
+    "title": "RDA：多変量回帰から群集の序列化へ",
+    "section": "序列化図の例",
+    "text": "序列化図の例\n砂丘植生の20サンプルを例に、Hellinger変換した種組成と環境の関係を示します。土壌A1層の厚さを連続変数、管理区分を因子として用います。植生データはveganの付属データに基づきます。\n全体検定とは別に、項ごとの逐次検定・周辺検定、軸ごとの検定もできます。目的に合うものを事前に選びます。置換検定の解説に検定対象と置換方式が整理されています。\n\n予測サンプルの配置を描く\n以下では予測されたサンプル（LC scores）を示します。生のサンプル座標とは異なり、環境で説明された成分だけの配置です。\n\n\n\n\n\n\n図 1: Hellinger変換後の砂丘植生のRDA。点は環境から予測されたサンプル座標（LC）、色は管理区分、矢印は連続環境変数A1、文字は管理区分の重心。最初の2制約軸を表示し、サンプル間の距離を重視する規格化を用いた。\n\n\n\n\n\n図を読むときの区別\n\n\n\n\n\n\n\n\n要素\n読み方\n限界\n\n\n\n\nサンプル点\n似た座標は、表示された軸上で似た説明成分を持つ\n2軸に捨てた変動と残差がある\n\n\n環境矢印\nその変数が増える方向の目安\n長さはスコアの規格化にも依存し、p値や因果効果を示さない\n\n\n因子の重心\n各水準に対応する位置\n因子を連続勾配の矢印のように解釈しない\n\n\n種スコア\n種が序列化軸のどの方向に対応するか\n大きな種別の効果や有意性を単独で証明しない\n\n\n\nスコアの規格化には、サンプル間の距離を重視するものと、種側の関係を読み取ることを重視するものがあります。軸数と規格化によって近似の意味が変わるため、種とサンプルの点同士の単純な距離を存在量と同一視せず、軸の表す割合とスコアの定義を確認します。\n観測した応答から得るサンプルスコア（WA scores）と、環境の線形結合による予測サンプルスコア（LC scores）は異なります。最初に、どちらを図示したかを記録します。スコアの定義は序列化スコアの解説も参照してください。",
+    "crumbs": [
+      "Statistics",
+      "群集構造解析",
+      "RDA：多変量回帰から群集の序列化へ"
+    ]
+  },
+  {
+    "objectID": "stat/rda.html#r2調整済みr2partial-rda",
+    "href": "stat/rda.html#r2調整済みr2partial-rda",
+    "title": "RDA：多変量回帰から群集の序列化へ",
+    "section": "\\(R^2\\)、調整済み\\(R^2\\)、partial RDA",
+    "text": "\\(R^2\\)、調整済み\\(R^2\\)、partial RDA\n\n説明率と過剰適合\n\\[\nR^2=\\frac{SS_M}{SS_T},\\qquad\nR_{\\mathrm{adj}}^2=1-(1-R^2)\\frac{n-1}{n-1-r}.\n\\]\nこれは通常の、条件付けを伴わないRDAでの式です。説明変数を増やすと標本内の\\(R^2\\)は下がりませんが、調整済み\\(R^2\\)は自由度を考慮し、負になることもあります。予測性能の保証ではなく、検証データに対する予測とは区別します。\n\n\n共変量を取り除くpartial RDA\n例えば地点間の平均差を取り除き、水温との地点内の関連を調べる場合、地点を共変量として条件付けるpartial RDAを用います。\n中心化した共変量の列空間への射影を\\(\\mathbf H_Z\\)、\\(\\mathbf M_Z=\\mathbf I-\\mathbf H_Z\\)とおくと、応答と説明変数の両方から共変量の成分を取り除きます。\n\\[\\mathbf Y_*=\\mathbf M_Z\\mathbf Y_c,\\qquad\n\\mathbf X_*=\\mathbf M_Z\\mathbf X_c.\\]\nこの\\(\\mathbf Y_*\\)を\\(\\mathbf X_*\\)に回帰します。地点の平均差を共変量で除く操作と、置換を地点内に制限する操作は役割が異なります。条件付けだけで自己相関や反復測定の依存がなくなるとは限りません。自由度、置換対象、\\(R^2\\)の分母も、通常の全体モデルと区別して記載します。",
+    "crumbs": [
+      "Statistics",
+      "群集構造解析",
+      "RDA：多変量回帰から群集の序列化へ"
+    ]
+  },
+  {
+    "objectID": "stat/rda.html#braycurtisを使うならdb-rda",
+    "href": "stat/rda.html#braycurtisを使うならdb-rda",
+    "title": "RDA：多変量回帰から群集の序列化へ",
+    "section": "Bray–Curtisを使うならdb-RDA",
+    "text": "Bray–Curtisを使うならdb-RDA\n通常のRDAは、解析に使った応答行列のEuclidean幾何に基づきます。Bray–Curtis距離での序列化・モデル検定が目的なら、distance-based RDA（db-RDA）を使います。\n非Euclidean距離のGower中心化行列には、負の固有値が生じることがあります。負の成分も含む距離分解と、正の主座標だけを用いる近似では、結果が同じとは限りません。PERMANOVAとの同等性を比較する際は、同じ距離分解を用います。平方根変換やLingoes補正を使う場合も、両手法の設定をそろえます。補正後は解析対象の距離が変わります。db-RDAの解説を参照してください。",
+    "crumbs": [
+      "Statistics",
+      "群集構造解析",
+      "RDA：多変量回帰から群集の序列化へ"
+    ]
+  },
+  {
+    "objectID": "stat/rda.html#解釈と報告",
+    "href": "stat/rda.html#解釈と報告",
+    "title": "RDA：多変量回帰から群集の序列化へ",
+    "section": "解釈と報告",
+    "text": "解釈と報告\nRDAの線形性は、前処理した応答とモデル行列の間の線形性です。Hellinger変換や多項式を使えば、元の存在量と水温の直線関係を仮定しているわけではありません。それでも、応答曲線の取り違え、共線性、外れ値、季節性・空間構造による交絡を検討する必要があります。\n結果には、応答の前処理、説明式、条件付け、応答列の標準化の有無、全体の\\(R^2\\)と調整済み\\(R^2\\)、置換の設計・回数・p値、図のスコアの種類・規格化・軸寄与率の分母を記載します。軸の見やすい分離だけで関連や因果を判断しません。",
+    "crumbs": [
+      "Statistics",
+      "群集構造解析",
+      "RDA：多変量回帰から群集の序列化へ"
+    ]
+  },
+  {
+    "objectID": "stat/rda.html#次に読む参考文献",
+    "href": "stat/rda.html#次に読む参考文献",
+    "title": "RDA：多変量回帰から群集の序列化へ",
+    "section": "次に読む・参考文献",
+    "text": "次に読む・参考文献\n\nPERMANOVA：距離の平方和と置換検定\n比較・数学的同等性：RDAとPERMANOVAの検定が一致する条件\nLegendre, P. & Gallagher, E. D. (2001). Ecologically meaningful transformations for ordination of species data. Oecologia, 129, 271–280. DOI\nLegendre, P. & Anderson, M. J. (1999). Distance-based redundancy analysis: testing multispecies responses in multifactorial ecological experiments. Ecological Monographs, 69, 1–24. DOI\n実装の参考資料：RDA、置換検定、序列化図とスコア、調整済み説明率、db-RDA。",
+    "crumbs": [
+      "Statistics",
+      "群集構造解析",
+      "RDA：多変量回帰から群集の序列化へ"
+    ]
+  },
+  {
+    "objectID": "stat/cv-decomposition.html",
+    "href": "stat/cv-decomposition.html",
+    "title": "CVの分解と群間の増幅・相殺",
+    "section": "",
+    "text": "作成者：ChatGPT · 統計の入口\n群集全体の総存在量：\\(X_T=X_R+X_N\\)。時間平均：\\(\\mu_T\\)。標準偏差：\\(\\sigma_T\\)。\n\\[\nCV_T=\\frac{\\sigma_T}{\\mu_T}\n\\]",
+    "crumbs": [
+      "Statistics",
+      "群集の時間変動",
+      "CVの分解と群間の増幅・相殺"
+    ]
+  },
+  {
+    "objectID": "stat/cv-decomposition.html#sec-methods",
+    "href": "stat/cv-decomposition.html#sec-methods",
+    "title": "CVの分解と群間の増幅・相殺",
+    "section": "CVの分解方法一覧",
+    "text": "CVの分解方法一覧\n\n\n\n\n分解方法\n分解式\n評価対象\n\n\n\n\n① 共同変動指数\n\\(\\displaystyle CV_T=\\sqrt{\\phi_T}\\sum_i p_iCV_i\\)\n個体群の変動性と種間の同調性\n\n\n② 標準偏差による配分\n\\(\\displaystyle CV_T=\\frac{\\sqrt{\\phi_T}}{\\mu_T}\\left(\\sum_{i\\in R}\\sigma_i+\\sum_{i\\in N}\\sigma_i\\right)\\)\n\\(R\\)・\\(N\\)の個体群変動量に基づく配分\n\n\n③ 分散・共分散分解（3項）\n\\(\\displaystyle CV_T^2=\\frac{\\sigma_R^2+\\sigma_N^2+2\\operatorname{Cov}(X_R,X_N)}{\\mu_T^2}\\)\n\\(R\\)・\\(N\\)の集約された変動性と群間の増幅・相殺\n\n\n④ 分散・共分散分解（5項）\n\\(\\displaystyle CV_T^2=V_R+V_N+C_{RR}+C_{NN}+C_{RN}\\)\n各種の変動性、群内・群間の増幅・相殺\n\n\n⑤ オイラーリスク分解\n\\(\\displaystyle CV_T=\\frac{\\operatorname{Cov}(X_R,X_T)}{\\sigma_T\\mu_T}+\\frac{\\operatorname{Cov}(X_N,X_T)}{\\sigma_T\\mu_T}\\)\n\\(R\\)・\\(N\\)の総存在量の変動への正味の寄与",
+    "crumbs": [
+      "Statistics",
+      "群集の時間変動",
+      "CVの分解と群間の増幅・相殺"
+    ]
+  },
+  {
+    "objectID": "stat/cv-decomposition.html#sec-terms",
+    "href": "stat/cv-decomposition.html#sec-terms",
+    "title": "CVの分解と群間の増幅・相殺",
+    "section": "各分解項の定義",
+    "text": "各分解項の定義\n\n\n\n\n分解項\n計算式\n意味\n\n\n\n\n\\(\\phi_T\\)\n\\(\\displaystyle\\frac{\\sigma_T^2}{\\left(\\sum_i\\sigma_i\\right)^2}\\)\n群集全体の共同変動指数\n\n\n\\(p_i\\)\n\\(\\displaystyle\\frac{\\mu_i}{\\mu_T}\\)\n平均存在量による重み\n\n\n\\(V_R\\)\n\\(\\displaystyle\\frac{\\sum_{i\\in R}\\sigma_i^2}{\\mu_T^2}\\)\n\\(R\\)に属する各種の変動\n\n\n\\(V_N\\)\n\\(\\displaystyle\\frac{\\sum_{i\\in N}\\sigma_i^2}{\\mu_T^2}\\)\n\\(N\\)に属する各種の変動\n\n\n\\(C_{RR}\\)\n\\(\\displaystyle\\frac{2\\sum_{\\substack{i&lt;j\\\\i,j\\in R}}\\operatorname{Cov}(X_i,X_j)}{\\mu_T^2}\\)\n\\(R\\)内の増幅・相殺\n\n\n\\(C_{NN}\\)\n\\(\\displaystyle\\frac{2\\sum_{\\substack{i&lt;j\\\\i,j\\in N}}\\operatorname{Cov}(X_i,X_j)}{\\mu_T^2}\\)\n\\(N\\)内の増幅・相殺\n\n\n\\(C_{RN}\\)\n\\(\\displaystyle\\frac{2\\operatorname{Cov}(X_R,X_N)}{\\mu_T^2}\\)\n\\(R\\)・\\(N\\)間の増幅・相殺",
+    "crumbs": [
+      "Statistics",
+      "群集の時間変動",
+      "CVの分解と群間の増幅・相殺"
+    ]
+  },
+  {
+    "objectID": "stat/cv-decomposition.html#sec-derivation",
+    "href": "stat/cv-decomposition.html#sec-derivation",
+    "title": "CVの分解と群間の増幅・相殺",
+    "section": "標準形からの式変形",
+    "text": "標準形からの式変形\n\n\n\n\n\n\n図 1: CVの標準形と5つの分解方法の関係。矢印は本ノートでの式変形。\n\n\n\n\n標準形 → ① → ②\n\\(S=\\sum_i\\sigma_i\\)、\\(\\sqrt{\\phi_T}=\\sigma_T/S\\)、\\(p_iCV_i=\\sigma_i/\\mu_T\\)による書き換え。1\n\\[\n\\begin{aligned}\nCV_T\n&=\\frac{\\sigma_T}{\\mu_T}\n=\\frac{\\sigma_T}{S}\\frac{S}{\\mu_T}\\\\\n&=\\sqrt{\\phi_T}\\sum_i\\frac{\\sigma_i}{\\mu_T}\n=\\sqrt{\\phi_T}\\sum_i p_iCV_i\n&&\\text{①}\\\\\n&=\\frac{\\sqrt{\\phi_T}}{\\mu_T}\n\\left(\\sum_{i\\in R}\\sigma_i+\\sum_{i\\in N}\\sigma_i\\right)\n&&\\text{②}\n\\end{aligned}\n\\]\n\n\n標準形 → ③ → ④\n両辺の二乗と、和の分散の展開。2\n\\[\n\\begin{aligned}\nCV_T^2\n&=\\frac{\\operatorname{Var}(X_R+X_N)}{\\mu_T^2}\\\\\n&=\\frac{\\sigma_R^2+\\sigma_N^2+2\\operatorname{Cov}(X_R,X_N)}{\\mu_T^2}\n&&\\text{③}\n\\end{aligned}\n\\]\n群分散の種別展開：\n\\[\n\\frac{\\sigma_R^2}{\\mu_T^2}=V_R+C_{RR},\\qquad\n\\frac{\\sigma_N^2}{\\mu_T^2}=V_N+C_{NN}.\n\\]\n\\[\nCV_T^2=V_R+V_N+C_{RR}+C_{NN}+C_{RN}\n\\qquad\\text{④}\n\\]\n\n\n③・④ → ⑤\n共分散の線形性による展開と、\\(\\sigma_T\\mu_T\\)による除算（\\(\\sigma_T&gt;0\\)）。3\n\\[\n\\begin{aligned}\n\\sigma_T^2\n&=\\operatorname{Cov}(X_R+X_N,X_T)\\\\\n&=\\operatorname{Cov}(X_R,X_T)+\\operatorname{Cov}(X_N,X_T),\\\\[4pt]\nCV_T\n&=\\frac{\\operatorname{Cov}(X_R,X_T)}{\\sigma_T\\mu_T}\n+\\frac{\\operatorname{Cov}(X_N,X_T)}{\\sigma_T\\mu_T}\n\\qquad\\text{⑤}\n\\end{aligned}\n\\]\n④との対応：群間共分散の等分と、\\(CV_T\\)による除算。\n\\[\n\\begin{aligned}\nE_R\n&=\\frac{\\sigma_R^2+\\operatorname{Cov}(X_R,X_N)}{\\sigma_T\\mu_T}\n=\\frac{V_R+C_{RR}+C_{RN}/2}{CV_T},\\\\\nE_N\n&=\\frac{\\sigma_N^2+\\operatorname{Cov}(X_R,X_N)}{\\sigma_T\\mu_T}\n=\\frac{V_N+C_{NN}+C_{RN}/2}{CV_T},\\\\\nCV_T&=E_R+E_N.\n\\end{aligned}\n\\]",
+    "crumbs": [
+      "Statistics",
+      "群集の時間変動",
+      "CVの分解と群間の増幅・相殺"
+    ]
+  },
+  {
+    "objectID": "stat/cv-decomposition.html#sec-amplification",
+    "href": "stat/cv-decomposition.html#sec-amplification",
+    "title": "CVの分解と群間の増幅・相殺",
+    "section": "増幅・相殺効果の評価指標",
+    "text": "増幅・相殺効果の評価指標\n\n\n\n\n指標\n計算式\n意味\n\n\n\n\n共分散項\n\\(\\displaystyle\\frac{2\\operatorname{Cov}(X_R,X_N)}{\\mu_T^2}\\)\n二乗CVに対する増幅・相殺量\n\n\n相対的な増幅・相殺効果\n\\(\\displaystyle A_{RN}=\\frac{2\\operatorname{Cov}(X_R,X_N)}{\\sigma_R^2+\\sigma_N^2}\\)\n無相関状態を基準とした二乗CVの増減率\n\n\nCVの増減率\n\\(\\displaystyle\\sqrt{1+A_{RN}}-1\\)\n無相関状態を基準としたCVの増減率\n\n\n相関係数\n\\(\\displaystyle\\rho_{RN}=\\frac{\\operatorname{Cov}(X_R,X_N)}{\\sigma_R\\sigma_N}\\)\n変動パターンの同調性",
+    "crumbs": [
+      "Statistics",
+      "群集の時間変動",
+      "CVの分解と群間の増幅・相殺"
+    ]
+  },
+  {
+    "objectID": "stat/cv-decomposition.html#sec-comparison",
+    "href": "stat/cv-decomposition.html#sec-comparison",
+    "title": "CVの分解と群間の増幅・相殺",
+    "section": "分解方法の比較",
+    "text": "分解方法の比較\n\n\n\n\n評価対象\n①\n②\n③\n④\n⑤\n\n\n\n\n各種の変動性の分離\n○\n○\n—\n○\n—\n\n\n群集全体の同調性の分離\n○\n○\n—\n—\n—\n\n\n\\(R\\)内の増幅・相殺の分離\n—\n—\n—\n○\n—\n\n\n\\(N\\)内の増幅・相殺の分離\n—\n—\n—\n○\n—\n\n\n\\(R\\)・\\(N\\)間の増幅・相殺の分離\n—\n—\n○\n○\n—\n\n\n\\(R\\)・\\(N\\)の正味の寄与\n—\n—\n—\n—\n○\n\n\nCVの加法的分解\n—\n○\n—\n—\n○\n\n\n二乗CVの加法的分解\n—\n—\n○\n○\n—",
+    "crumbs": [
+      "Statistics",
+      "群集の時間変動",
+      "CVの分解と群間の増幅・相殺"
+    ]
+  },
+  {
+    "objectID": "stat/cv-decomposition.html#sec-euler",
+    "href": "stat/cv-decomposition.html#sec-euler",
+    "title": "CVの分解と群間の増幅・相殺",
+    "section": "研究目的に応じた選択",
+    "text": "研究目的に応じた選択\n今回の研究目的に適した方法：④と⑤の併用。\n\n④：変動の構成要素の分離。\n⑤：\\(R\\)・\\(N\\)それぞれの正味の寄与の評価。\n\n⑤の位置づけ：標準偏差のオイラー分解を平均値で標準化した分解。\n\\(A_{RN}\\)の位置づけ：今回の記号による、2群の分散比から1を引いた指標。4",
+    "crumbs": [
+      "Statistics",
+      "群集の時間変動",
+      "CVの分解と群間の増幅・相殺"
+    ]
+  },
+  {
+    "objectID": "stat/cv-decomposition.html#sec-references",
+    "href": "stat/cv-decomposition.html#sec-references",
+    "title": "CVの分解と群間の増幅・相殺",
+    "section": "出典と対応箇所",
+    "text": "出典と対応箇所\n\n共同変動指数とCV\n\n\n\n\n出典\n数式・内容\n位置づけ・対応箇所\n\n\n\n\nLoreau & de Mazancourt (2008) — The American Naturalist\n\\(\\displaystyle\\phi_T=\\frac{\\sigma_T^2}{(\\sum_i\\sigma_i)^2}\\)\n共同変動指数の提案。式(9)\n\n\nThibaut & Connolly (2013) — Ecology Letters\n\\(\\displaystyle CV_T=\\sqrt{\\phi_T}\\sum_i p_iCV_i\\)\n共同変動指数を用いたCVの乗法的分解。式(3)・(4)\n\n\nLoreau & de Mazancourt (2013) — Ecology Letters\n\\(\\displaystyle CV_T^2=\\frac{\\sigma_T^2}{\\mu_T^2}\\)、分散・共分散と共同変動指数の関係\n安定化メカニズムの理論的検証。式(2)–(4)\n\n\n\n\n\n\n③・④の応用・関連例\n\n\n\n\n対応\n出典\n内容\n対応箇所\n\n\n\n\n③ 3項分解\nRoscher et al. (2011) — Journal of Ecology\n7年間の草地実験における植物機能群間の補償的動態の評価\n式(3)–(6)、Fig. 4b\n\n\n③の関連分解\nHammond et al. (2020) — Ecosphere\nメタ群集における異なる階層の非同調性・安定化効果の分離\n式(2)、Fig. 1\n\n\n④ 5項分解\nRoscher et al. (2011) — Journal of Ecology\n植物の機能群内・機能群間の分散と共分散の評価\nFig. 4a–f\n\n\n④の関連分解\nSegrestin & Lepš (2022) — Journal of Ecology\n16年間の草地データによる分散・共分散行列の階層的分解\n式(2)–(4)、Fig. 1・4",
+    "crumbs": [
+      "Statistics",
+      "群集の時間変動",
+      "CVの分解と群間の増幅・相殺"
+    ]
+  },
+  {
+    "objectID": "stat/cv-decomposition.html#footnotes",
+    "href": "stat/cv-decomposition.html#footnotes",
+    "title": "CVの分解と群間の増幅・相殺",
+    "section": "脚注",
+    "text": "脚注\n\n\n共同変動指数\\(\\phi_T\\)の定義：Loreau & de Mazancourt (2008), 式(9)。①のCVの乗法的分解：Thibaut & Connolly (2013), 式(3)・(4)。②は①の群別集計。↩︎\n二乗CV、分散・共分散、共同変動指数の関係：Loreau & de Mazancourt (2013), 式(2)–(4)。③・④は、和の分散の恒等式の2群への整理。応用・関連例：文献対応表。↩︎\n標準偏差のオイラー寄与\\(\\operatorname{Cov}(X_i,X_T)/\\sigma_T\\)：Tasche (2008), Capital Allocation to Business Units and Sub-Portfolios: the Euler Principle, §3.1, 式(3.4a), \\(c=1\\)。⑤は、各寄与を\\(\\mu_T\\)で標準化した形。④との対応は、本ノートでの式変形。↩︎\n分散比の定義：Schluter (1984), A Variance Test for Detecting Species Associations, with Some Example Applications。2群への適用による\\(\\mathrm{VR}_{RN}=\\sigma_T^2/(\\sigma_R^2+\\sigma_N^2)\\)、\\(A_{RN}=\\mathrm{VR}_{RN}-1\\)（本ノートでの式変形）。↩︎",
+    "crumbs": [
+      "Statistics",
+      "群集の時間変動",
+      "CVの分解と群間の増幅・相殺"
+    ]
+  },
+  {
+    "objectID": "stat/permanova.html",
+    "href": "stat/permanova.html",
+    "title": "PERMANOVA：距離に基づく群集構造の検定",
+    "section": "",
+    "text": "作成者：ChatGPT · 統計の入口 · RDA · 比較・数学的同等性",
+    "crumbs": [
+      "Statistics",
+      "群集構造解析",
+      "PERMANOVA：距離に基づく群集構造の検定"
+    ]
+  },
+  {
+    "objectID": "stat/permanova.html#何を知るための方法か",
+    "href": "stat/permanova.html#何を知るための方法か",
+    "title": "PERMANOVA：距離に基づく群集構造の検定",
+    "section": "何を知るための方法か",
+    "text": "何を知るための方法か\nある湖で群集組成と水温を繰り返し測ったとします。種ごとに検定するだけでは、「群集全体として水温と関係しているか」という問いに直接答えられません。PERMANOVA（permutational multivariate analysis of variance）は、サンプル間の非類似度を使い、群集変動のうち説明モデルに対応する部分を置換検定で評価する方法です。\n典型的な説明変数は処理区などのカテゴリ変数ですが、水温、pH、栄養塩濃度のような連続変数も、そのまま使えます。群を作ることは必須ではありません。距離の平方和に基づく考え方はAnderson (2001)、一般線形モデルとしての扱いはMcArdle & Anderson (2001)を参照してください。\n\n\n\n\n\n\n最初に押さえる3点\n\n\n\n\n入力は、群集データから定めた距離と、サンプルごとの説明変数です。\n\\(R^2\\)はモデルに対応する変動の割合、pseudo-\\(F\\)は説明変動と残差変動の比です。\np値の妥当性は、帰無仮説の下で許される置換を使ったかどうかに依存します。",
+    "crumbs": [
+      "Statistics",
+      "群集構造解析",
+      "PERMANOVA：距離に基づく群集構造の検定"
+    ]
+  },
+  {
+    "objectID": "stat/permanova.html#データとモデル",
+    "href": "stat/permanova.html#データとモデル",
+    "title": "PERMANOVA：距離に基づく群集構造の検定",
+    "section": "データとモデル",
+    "text": "データとモデル\n\n行はサンプル、列は種\n\\(n\\)サンプル、\\(s\\)種の応答行列を\\(\\mathbf Y\\in\\mathbb R^{n\\times s}\\)とします。\\(Y_{ij}\\)はサンプル\\(i\\)の種\\(j\\)の存在量です。説明変数は、同じ行順のデータ表に用意します。\n\n\n\nサンプル\n水温 \\(x_i\\)\n種1\n種2\n\n\n\n\n1\n1\n1\n4\n\n\n2\n2\n2\n3\n\n\n3\n3\n2\n2\n\n\n4\n4\n4\n2\n\n\n\nこれは計算用の小さな人工例です。4サンプルの検定にはp値の解像度に限界があります。実際の調査設計を推奨する例ではありません。\n\n\n連続変数を使うと何を検定するか\nEuclidean距離で水温を1変数だけ使うと、各種の存在量を水温に線形回帰し、その説明平方和を種間で合計する検定に対応します。「低温群と高温群に差があるか」ではなく、水温に沿った線形の群集変化があるかを調べます。\n非Euclidean距離でも説明変数のモデル行列への射影を使いますが、回帰を行う空間は元の種存在量の空間と同じとは限りません。単純な直線では捉えられない応答には、事前に根拠をもって多項式や交互作用などを検討します。連続値を恣意的に二分すると、情報と検定対象が変わります。",
+    "crumbs": [
+      "Statistics",
+      "群集構造解析",
+      "PERMANOVA：距離に基づく群集構造の検定"
+    ]
+  },
+  {
+    "objectID": "stat/permanova.html#距離から変動の大きさを求める",
+    "href": "stat/permanova.html#距離から変動の大きさを求める",
+    "title": "PERMANOVA：距離に基づく群集構造の検定",
+    "section": "距離から変動の大きさを求める",
+    "text": "距離から変動の大きさを求める\n\n距離の選択は解析する違いの定義\nサンプル\\(i\\)と\\(j\\)の距離を\\(d_{ij}\\)とします。\n\n\n\n\n\n\n\n\n選択\n定義・意味\n注意\n\n\n\n\n生データのEuclidean\n\\(d_{ij}^2=\\sum_k(Y_{ik}-Y_{jk})^2\\)\n絶対量の差や変動の大きい種の寄与が大きい\n\n\nHellinger変換後のEuclidean\n相対存在量の平方根の差\n相対組成を対象とする。全ゼロ行の扱いを決める\n\n\nBray–Curtis\n\\(d_{ij}=\\sum_k|Y_{ik}-Y_{jk}|/\\sum_k(Y_{ik}+Y_{jk})\\)\n非負データに使う。一般にEuclideanではない\n\n\n\n距離や前処理を変えると、何を「群集構造の違い」とするかが変わります。Hellinger変換とRDAの関係はRDAページで詳しく説明します。\n\n\nGower二重中心化はなぜ必要か\n通常の回帰は内積を使います。一方、PERMANOVAの出発点は距離です。そこで、距離の情報を、中心化した内積に相当する行列へ変換します。\n\\[\n\\mathbf D^{(2)}=(d_{ij}^{\\,2}),\\qquad\n\\mathbf J=\\mathbf I_n-\\frac1n\\mathbf1\\mathbf1^\\mathsf T,\n\\qquad\n\\boxed{\\mathbf G=-\\frac12\\mathbf J\\mathbf D^{(2)}\\mathbf J}.\n\\]\n\\(\\mathbf D^{(2)}\\)は各要素を二乗した行列であり、行列積\\(\\mathbf D\\mathbf D\\)ではありません。\\(\\mathbf J\\)は平均を引く中心化行列です。\\(\\mathbf G\\)はGowerの中心化行列で、Euclidean距離なら中心化した座標のGram行列になります。「Gower距離」という別の非類似度指標とは区別します。\n要素ごとには、\n\\[\nG_{ij}=-\\frac12\\left(d_{ij}^2-\n\\overline{d_{i\\cdot}^2}-\\overline{d_{\\cdot j}^2}\n+\\overline{d_{\\cdot\\cdot}^2}\\right).\n\\]\nバーは、二乗距離行列の行平均・列平均・全要素平均です。中心化によって\\(\\mathbf G\\mathbf1=\\mathbf0\\)となり、全体平均を原点にしたサンプル配置を扱えます。\nEuclidean距離の場合、\\(\\mathbf Y_c=\\mathbf J\\mathbf Y\\)とすると、\n\\[\n\\boxed{\\mathbf G=\\mathbf Y_c\\mathbf Y_c^\\mathsf T}.\n\\]\nしたがって、種データを直接使うRDAと、距離から出発するPERMANOVAを結び付けられます。導出は比較ページに示します。この距離と内積の対応はGower (1966)による主座標分析の基礎です。\n\n\n環境への射影と平方和\n切片を含むモデルを考えます。切片以外のモデル行列を中心化したものを\\(\\mathbf X_c\\)、そのランクを\\(r\\)とすると、環境で説明される部分空間への射影は、列が一次独立な場合、\n\\[\n\\mathbf H=\\mathbf X_c\n(\\mathbf X_c^\\mathsf T\\mathbf X_c)^{-1}\\mathbf X_c^\\mathsf T\n\\]\nです。カテゴリ変数もコントラストで数値列に展開します。共線性で逆行列が存在しない場合は一般化逆行列やQR分解を使い、自由度には列数ではなくランクを使います。\n共変量を条件付けていない全体モデルでは、\n\\[\nSS_T=\\operatorname{tr}(\\mathbf G)\n=\\frac1n\\sum_{i&lt;j}d_{ij}^2,\n\\]\n\\[\nSS_M=\\operatorname{tr}(\\mathbf H\\mathbf G),\\qquad\nSS_E=\\operatorname{tr}[(\\mathbf I_n-\\mathbf H)\\mathbf G]\n=SS_T-SS_M.\n\\]\ntrace（跡）は対角要素の和です。Euclideanの場合、これらはそれぞれ全変動、予測値の変動、残差の二乗和です。非Euclideanの場合にも同じtrace分解を使いますが、\\(\\mathbf G\\)が半正定値とは限らず、通常の非負の分散としての直感には注意が必要です。",
+    "crumbs": [
+      "Statistics",
+      "群集構造解析",
+      "PERMANOVA：距離に基づく群集構造の検定"
+    ]
+  },
+  {
+    "objectID": "stat/permanova.html#r2とpseudo-fを読む",
+    "href": "stat/permanova.html#r2とpseudo-fを読む",
+    "title": "PERMANOVA：距離に基づく群集構造の検定",
+    "section": "\\(R^2\\)とpseudo-\\(F\\)を読む",
+    "text": "\\(R^2\\)とpseudo-\\(F\\)を読む\n\\[\nR^2=\\frac{SS_M}{SS_T},\\qquad\nF_{\\mathrm{pseudo}}=\n\\frac{SS_M/r}{SS_E/(n-1-r)}.\n\\]\nここでは\\(SS_T&gt;0\\)、\\(0&lt;r&lt;n-1\\)を仮定します。サンプル間距離は\\(n(n-1)/2\\)個ありますが、独立した観測数として数えることはできません。自由度の基礎はサンプル数\\(n\\)です。\n人工例では\\(SS_T=7.5\\)、\\(SS_M=6.5\\)、\\(SS_E=1\\)、\\(r=1\\)なので、\n\\[\nR^2=\\frac{6.5}{7.5}=0.8667,\\qquad\nF_{\\mathrm{pseudo}}=\\frac{6.5/1}{1/2}=13.\n\\]\n\\(R^2\\)が大きいこととp値が小さいことは別の性質です。前者は効果量、後者は帰無仮説と置換設計に照らした観測値の極端さを表します。pseudo-\\(F\\)は、一般の多変量・距離の状況で理論上の\\(F\\)分布をそのまま使う統計量ではありません。",
+    "crumbs": [
+      "Statistics",
+      "群集構造解析",
+      "PERMANOVA：距離に基づく群集構造の検定"
+    ]
+  },
+  {
+    "objectID": "stat/permanova.html#置換検定でp値を求める",
+    "href": "stat/permanova.html#置換検定でp値を求める",
+    "title": "PERMANOVA：距離に基づく群集構造の検定",
+    "section": "置換検定でp値を求める",
+    "text": "置換検定でp値を求める\n\n何を入れ替えるのか\n単純な全体検定では、環境表を固定して群集行列の行を入れ替えます。距離行列では行と列を同じ順序で同時に入れ替えます。距離行列の各要素をばらばらに並べ替えてはいけません。\n各置換でpseudo-\\(F\\)を再計算します。ランダム置換を\\(B\\)回行い、観測値以上の統計量が\\(b\\)回得られた場合の一般的なMonte Carlo p値は、\n\\[p=\\frac{1+b}{B+1}\\]\nです。観測配置を1つ加えるのでp値は0になりません。全許容配置を列挙した正確検定では、観測配置を含む全配置中の超過割合を使います。共変量を条件付ける検定では、応答そのものではなく帰無モデルの残差を置換するなど、検定対象に応じた方式が必要です。\n\n\n時系列・反復測定：交換可能性が先\n「帰無仮説が正しいなら、どの観測を入れ替えても同じ分布とみなせるか」を交換可能性（exchangeability）と呼びます。正規分布を仮定しない検定でも、この条件は必要です。\n\n\n\n\n\n\n\n観測・実験の構造\n設計で考えること\n\n\n\n\n独立した調査地点\n帰無仮説の下で全地点が交換可能なら自由置換\n\n\n個体内・地点内の反復\n個体・地点をまたぐ置換を制限する。内部の残差も交換可能か確認\n\n\n等間隔の定常的な時系列\n系列を保った巡回シフトなどを検討。端と端をつなぐ仮定も必要\n\n\n地点単位で処理を割付\n地点全体を実験単位として置換。地点内だけの置換では地点間処理を検定できない\n\n\n\n同じ地点内に制限するだけでは、残る自己相関は解決しません。季節性やトレンドのある水温と群集を自由に並べ替えると、共通の季節変化だけで小さいp値を得ることがあります。巡回シフトも、非定常性や不等間隔観測に対する万能な解決ではありません。\n複数の手法を比較するときは、許される置換の設計だけでなく、実際に用いる置換の順序も共通にします。制限付き置換の考え方は置換設計の解説資料を参照してください。\n\n\n数値例で置換p値を確かめる\n冒頭の4サンプルには、観測された配置を含めて\\(4!=24\\)通りの対応関係があります。すべての配置でpseudo-\\(F\\)を計算すると、観測値の\\(F=13\\)以上になるのは2通りです。したがって、正確なp値は、\n\\[p=\\frac{2}{24}=0.08333\\]\nとなります。ランダム置換を使う場合も、許される配置の総数と、実際に用いた置換数を確認して報告します。\n\n\n全体・逐次・周辺効果を区別する\n\n\n\n\n\n\n\n\n検定対象\n問い\n注意\n\n\n\n\n全体効果\n説明変数を合わせたモデル全体に関連があるか\n本ページの数式・数値例の対象\n\n\n逐次効果\n式の前の項を入れた後、次の項が何を追加するか\n項の順番に依存\n\n\n周辺効果\n他の項を含むモデルから、その項を除くと何を失うか\n交互作用を含む場合は検定できる項の階層にも注意\n\n\n\n各項の説明平方和を全平方和で割った割合は、通常の意味でのpartial \\(R^2=SS_{\\mathrm{term}}/(SS_{\\mathrm{term}}+SS_E)\\)とは区別します。また、周辺効果の説明割合の合計は、モデル全体の\\(R^2\\)になるとは限りません。検定対象の公式解説も参照してください。",
+    "crumbs": [
+      "Statistics",
+      "群集構造解析",
+      "PERMANOVA：距離に基づく群集構造の検定"
+    ]
+  },
+  {
+    "objectID": "stat/permanova.html#解釈で間違えやすい点",
+    "href": "stat/permanova.html#解釈で間違えやすい点",
+    "title": "PERMANOVA：距離に基づく群集構造の検定",
+    "section": "解釈で間違えやすい点",
+    "text": "解釈で間違えやすい点\n\n群の分散差と重心の差\n群比較では、群内の散らばりの違いが検定結果に影響することがあり、特に群サイズが不均衡な場合は注意します。カテゴリ変数については、同じ距離に基づく群内分散の置換検定（PERMDISP）で、散らばりも調べます。これは検定前の機械的な合否判定ではなく、群集図や標本数と併せた解釈の材料です。\nPERMDISPは群間の散らばりを対象とし、PERMANOVAとは帰無仮説が異なります。その残差の交換可能性も別途考えます。連続水温を二分してこの検査を行っても、連続変数モデルの不均一分散を直接診断したことにはなりません。群内分散の検定の解説も参照してください。\n\n\n有意性・因果・種別の応答\n有意な結果は、指定した距離・モデル・置換設計における関連を示します。水温の因果効果、すべての種の応答、説明変数間の独立性までは示しません。Euclideanで水温1変数の場合は、\\(R^2\\)が各種の相関係数の二乗の分散加重平均になることを比較ページで導出します。\n多くの変数や距離を試して小さいp値だけを選ぶと、選択の影響が生じます。解析目的、前処理、距離、説明式、検定する効果、置換単位と制約、実行した置換数を結果とともに記録します。",
+    "crumbs": [
+      "Statistics",
+      "群集構造解析",
+      "PERMANOVA：距離に基づく群集構造の検定"
+    ]
+  },
+  {
+    "objectID": "stat/permanova.html#次に読む参考文献",
+    "href": "stat/permanova.html#次に読む参考文献",
+    "title": "PERMANOVA：距離に基づく群集構造の検定",
+    "section": "次に読む・参考文献",
+    "text": "次に読む・参考文献\n\nRDA：回帰とSVDで説明された群集変動を図にする\nPERMANOVAとRDA：Gower中心化から同じ検定を導く\nAnderson, M. J. (2001). A new method for non-parametric multivariate analysis of variance. Austral Ecology, 26, 32–46. DOI\nMcArdle, B. H. & Anderson, M. J. (2001). Fitting multivariate models to community data: a comment on distance-based redundancy analysis. Ecology, 82, 290–297. DOI\nGower, J. C. (1966). Some distance properties of latent root and vector methods used in multivariate analysis. Biometrika, 53, 325–338. DOI\n実装と設計の参考資料：PERMANOVA、置換検定のモデル、制限付き置換。",
+    "crumbs": [
+      "Statistics",
+      "群集構造解析",
+      "PERMANOVA：距離に基づく群集構造の検定"
+    ]
+  },
+  {
+    "objectID": "stat/lifemap.html",
+    "href": "stat/lifemap.html",
+    "title": "Lifemap",
+    "section": "",
+    "text": "Lifemap",
+    "crumbs": [
+      "Statistics",
+      "その他のメモ",
+      "Lifemap"
+    ]
+  },
+  {
+    "objectID": "stat/glmm.html",
+    "href": "stat/glmm.html",
+    "title": "一般化線形モデル",
+    "section": "",
+    "text": "Generalized linear regression model.",
+    "crumbs": [
+      "Statistics",
+      "その他のメモ",
+      "一般化線形モデル"
+    ]
+  },
+  {
+    "objectID": "stat/glmm.html#カテゴリ変数を用いた回帰1",
+    "href": "stat/glmm.html#カテゴリ変数を用いた回帰1",
+    "title": "一般化線形モデル",
+    "section": "カテゴリ変数を用いた回帰1",
+    "text": "カテゴリ変数を用いた回帰1\nカテゴリ変数を用いた回帰では、以下を行なっている.\n- 回帰係数は基準カテゴリとの差\n- 「あるカテゴリが基準カテゴリと平均的に差があるか」を検定\n\\(y = x_{p1}b_1 + x_{p2}b_2 + b_0\\)\n上式の内、\\(x_{p2}\\)が2つの要素(AとB)を持つカテゴリ変数とした時、カテゴリ変数をダミー変数にして,\n\\(A = 1\\)\n\\(B = 0\\)\nここで、それぞれの要素について考えた時、以下のようになる.\nAの時 \\(y = x_{p1}b_1 + b_2 + b_0\\)\nBの時 \\(y = x_{p1}b_1 + b_0\\)\nつまり、同じ\\(x_{p1}\\)の値を持っている時は、平均的に\\(b_2\\)だけ差があるのを意味する.",
+    "crumbs": [
+      "Statistics",
+      "その他のメモ",
+      "一般化線形モデル"
+    ]
+  },
+  {
+    "objectID": "stat/glmm.html#footnotes",
+    "href": "stat/glmm.html#footnotes",
+    "title": "一般化線形モデル",
+    "section": "Footnotes",
+    "text": "Footnotes\n\n\nテキスト「統計的方法論特殊研究（多変量解析)」（分寺杏介, 神戸大学）↩︎",
+    "crumbs": [
+      "Statistics",
+      "その他のメモ",
+      "一般化線形モデル"
+    ]
+  },
+  {
+    "objectID": "stat/permanova-rda.html",
+    "href": "stat/permanova-rda.html",
+    "title": "PERMANOVAとRDA：比較と数学的同等性",
+    "section": "",
+    "text": "作成者：ChatGPT · 統計の入口 · PERMANOVAの解説 · RDAの解説",
+    "crumbs": [
+      "Statistics",
+      "群集構造解析",
+      "PERMANOVAとRDA：比較と数学的同等性"
+    ]
+  },
+  {
+    "objectID": "stat/permanova-rda.html#結論平方和の分解に使う内積構造が同じ",
+    "href": "stat/permanova-rda.html#結論平方和の分解に使う内積構造が同じ",
+    "title": "PERMANOVAとRDA：比較と数学的同等性",
+    "section": "結論：平方和の分解に使う内積構造が同じ",
+    "text": "結論：平方和の分解に使う内積構造が同じ\nPERMANOVAとRDAが同じ検定結果を与える理由は、平方和を分解するために使う内積構造が、Euclidean距離では同じになることです。\n平方和は、ベクトルの長さの二乗を合計したものです。長さの二乗は、自分自身との内積で表せます。さらに、環境への射影を通して説明平方和を求めるには、サンプル間の内積に相当する情報が必要になります。\nRDAは元の群集行列を中心化し、その内積構造\\(\\mathbf Y_c\\mathbf Y_c^\\mathsf T\\)を使います。PERMANOVAは距離から出発するため、距離二乗行列をGower二重中心化して、内積に相当する行列\\(\\mathbf G\\)を求めます。Euclidean距離なら、\n\\[\\boxed{\\mathbf G=-\\frac12\\mathbf J\\mathbf D^{(2)}\\mathbf J\n=\\mathbf Y_c\\mathbf Y_c^\\mathsf T}\\]\nとなります。したがって、同じ環境モデルへの射影\\(\\mathbf H\\)を使えば、説明平方和も、\n\\[\\boxed{\\operatorname{tr}(\\mathbf H\\mathbf G)\n=\\operatorname{tr}(\\mathbf Y_c^\\mathsf T\\mathbf H\\mathbf Y_c)}\\]\nと一致します。「平方和を求めるための内積の情報を、異なる出発点から取り出しているが、その情報が同じ」というのが、両手法の同等性の核心です。\n同じ応答データ、Euclidean距離、説明モデル、検定・置換設定をそろえると、この共通の平方和から\\(R^2\\)、pseudo-\\(F\\)、p値も一致します。RDAは、さらに説明された変動を序列化軸に分けて図示します。両者の検定結果の一致を、独立した2つの証拠として数えることはできません。この対応はveganの公式解説にも記載されています。\n\n方法の比較\n\n\n\n\n\n\n\n\n観点\nPERMANOVA\n通常のRDA\n\n\n\n\n出発点\nサンプル間の距離・非類似度\nサンプル×応答変数の行列\n\n\n説明変数\n連続変数・因子・交互作用など\n同左\n\n\n幾何学\n選んだ距離で決まる\n解析した応答行列のEuclidean幾何\n\n\n中核の計算\n距離から作った\\(\\mathbf G\\)をモデルで分解\n多変量回帰し、予測値をSVD\n\n\n主な出力\n平方和、\\(R^2\\)、pseudo-\\(F\\)、置換p値\n同じ変動の検定に加え、制約軸・種やサンプルのスコア\n\n\nBray–Curtisとの対応\nそのまま距離を指定できる\n通常のRDAの代わりにdb-RDAを使う",
+    "crumbs": [
+      "Statistics",
+      "群集構造解析",
+      "PERMANOVAとRDA：比較と数学的同等性"
+    ]
+  },
+  {
+    "objectID": "stat/permanova-rda.html#sec-conditions",
+    "href": "stat/permanova-rda.html#sec-conditions",
+    "title": "PERMANOVAとRDA：比較と数学的同等性",
+    "section": "同等性を述べるための条件",
+    "text": "同等性を述べるための条件\n以下では、観測に等しい重みを与え、切片を含み、条件付けする共変量のないモデル全体の検定をまず扱います。\n\n同じサンプルを同じ行順で使う。欠測や全ゼロ行の扱いもそろえる。\n同じ応答行列を使う。変換・種ごとの標準化まで含めてそろえる。\nPERMANOVAにはその行列のEuclidean距離を使う。\n同じモデル行列、ランク、自由度、検定対象を使う。\np値の比較では、同じ許容置換、実際の置換行列、残差を含む置換方式、超過の数え方を使う。\n\nこの条件の下で、同じ尺度に換算した平方和、\\(R^2\\)、pseudo-\\(F\\)が一致します。同一Permutationで各回の統計量も一致するのでp値も一致します。実際の数値計算では丸め誤差の範囲での一致です。",
+    "crumbs": [
+      "Statistics",
+      "群集構造解析",
+      "PERMANOVAとRDA：比較と数学的同等性"
+    ]
+  },
+  {
+    "objectID": "stat/permanova-rda.html#記号をそろえる",
+    "href": "stat/permanova-rda.html#記号をそろえる",
+    "title": "PERMANOVAとRDA：比較と数学的同等性",
+    "section": "記号をそろえる",
+    "text": "記号をそろえる\n\n\n\n\n\n\n\n記号\n次元・意味\n\n\n\n\n\\(\\mathbf Y\\)\n\\(n\\times s\\)。\\(n\\)サンプル、\\(s\\)種の応答行列\n\n\n\\(\\mathbf X\\)\n\\(n\\times k\\)。切片以外の説明モデル行列\n\n\n\\(\\mathbf J=\\mathbf I_n-\\mathbf1\\mathbf1^\\mathsf T/n\\)\n\\(n\\times n\\)。列平均を引く中心化行列\n\n\n\\(\\mathbf Y_c=\\mathbf J\\mathbf Y\\), \\(\\mathbf X_c=\\mathbf J\\mathbf X\\)\n列ごとに中心化した行列\n\n\n\\(r=\\operatorname{rank}(\\mathbf X_c)\\)\n説明部分の自由度\n\n\n\\(\\mathbf H=\\mathbf X_c(\\mathbf X_c^\\mathsf T\\mathbf X_c)^{-1}\\mathbf X_c^\\mathsf T\\)\n\\(n\\times n\\)。環境モデルの部分空間への直交射影\n\n\n\\(\\mathbf D^{(2)}=(d_{ij}^{\\,2})\\)\n距離の要素ごとの二乗。行列積ではない\n\n\n\\(\\mathbf G=-\\mathbf J\\mathbf D^{(2)}\\mathbf J/2\\)\n\\(n\\times n\\)。Gower二重中心化行列\n\n\n\n\\(\\mathbf H\\)の逆行列の式は、\\(\\mathbf X_c\\)が列フルランクの場合です。一般には一般化逆行列やQR分解で同じ列空間への射影を作ります。以下では\\(SS_T&gt;0\\)かつ\\(0&lt;r&lt;n-1\\)を仮定します。",
+    "crumbs": [
+      "Statistics",
+      "群集構造解析",
+      "PERMANOVAとRDA：比較と数学的同等性"
+    ]
+  },
+  {
+    "objectID": "stat/permanova-rda.html#sec-proof",
+    "href": "stat/permanova-rda.html#sec-proof",
+    "title": "PERMANOVAとRDA：比較と数学的同等性",
+    "section": "距離から内積へ：なぜGower中心化をするのか",
+    "text": "距離から内積へ：なぜGower中心化をするのか\n\nEuclidean距離を展開する\n\\(\\mathbf Y\\)の第\\(i\\)行を列ベクトル\\(\\mathbf y_i\\)として表すと、\n\\[\nd_{ij}^{\\,2}=\\|\\mathbf y_i-\\mathbf y_j\\|^2\n=\\mathbf y_i^\\mathsf T\\mathbf y_i\n+\\mathbf y_j^\\mathsf T\\mathbf y_j\n-2\\mathbf y_i^\\mathsf T\\mathbf y_j.\n\\]\n\\(a_i=\\|\\mathbf y_i\\|^2\\)を並べたベクトルを\\(\\mathbf a\\)とすると、行列では\n\\[\n\\mathbf D^{(2)}=\n\\mathbf a\\mathbf1^\\mathsf T+\\mathbf1\\mathbf a^\\mathsf T\n-2\\mathbf Y\\mathbf Y^\\mathsf T.\n\\]\n左右から\\(\\mathbf J\\)を掛けると、\\(\\mathbf J\\mathbf1=\\mathbf0\\)により最初の2項が消えます。\n\\[\n\\begin{aligned}\n\\mathbf G&=-\\frac12\\mathbf J\\mathbf D^{(2)}\\mathbf J\\\\\n&=\\mathbf J\\mathbf Y\\mathbf Y^\\mathsf T\\mathbf J\\\\\n&=\\boxed{\\mathbf Y_c\\mathbf Y_c^\\mathsf T}.\n\\end{aligned}\n\\]\n距離だけから、重心を原点としたサンプル間の内積を復元できました。 \\(\\mathbf G\\)は群集を説明変数へ射影するための、距離と回帰をつなぐ橋です。元の種座標そのものは一意には復元できません。座標を回転・反転しても内積と距離は同じです。この対応はGower (1966)の主座標分析の基礎です。\n\n\n\\(\\mathbf G\\)と主座標分析（PCoA）\nEuclidean距離なら\\(\\mathbf G\\)は半正定値です。正の固有値を並べた\\(\\boldsymbol\\Lambda\\)と対応する固有ベクトル\\(\\mathbf Q\\)を使い、\n\\[\\mathbf G=\\mathbf Q\\boldsymbol\\Lambda\\mathbf Q^\\mathsf T,\n\\qquad \\mathbf Z=\\mathbf Q\\boldsymbol\\Lambda^{1/2}\\]\nとすれば、\\(\\mathbf Z\\)は元と同じ距離を持つ座標です。PERMANOVAの全体検定は\\(\\mathbf G\\)から計算できるので、全座標を明示的に復元してから回帰する必要はありません。\n非Euclidean距離でも二重中心化自体はできますが、負の固有値が生じると、\\(\\mathbf G\\)は実数のEuclidean座標のGram行列ではありません。したがって、その場合に未変換の種行列\\(\\mathbf Y\\)との等式を使ってはいけません。",
+    "crumbs": [
+      "Statistics",
+      "群集構造解析",
+      "PERMANOVAとRDA：比較と数学的同等性"
+    ]
+  },
+  {
+    "objectID": "stat/permanova-rda.html#平方和r2pseudo-fの一致",
+    "href": "stat/permanova-rda.html#平方和r2pseudo-fの一致",
+    "title": "PERMANOVAとRDA：比較と数学的同等性",
+    "section": "平方和・\\(R^2\\)・pseudo-\\(F\\)の一致",
+    "text": "平方和・\\(R^2\\)・pseudo-\\(F\\)の一致\n\n説明平方和\nRDAの予測行列は\\(\\widehat{\\mathbf Y}_c=\\mathbf H\\mathbf Y_c\\)です。\\(\\mathbf H\\)の対称性と冪等性から、\n\\[\n\\begin{aligned}\nSS_M^{\\mathrm{RDA}}\n&=\\|\\mathbf H\\mathbf Y_c\\|_F^2\\\\\n&=\\operatorname{tr}(\\mathbf Y_c^\\mathsf T\\mathbf H^\\mathsf T\\mathbf H\\mathbf Y_c)\\\\\n&=\\operatorname{tr}(\\mathbf Y_c^\\mathsf T\\mathbf H\\mathbf Y_c).\n\\end{aligned}\n\\]\nPERMANOVAの説明平方和は\\(\\operatorname{tr}(\\mathbf H\\mathbf G)\\)です。Euclideanの場合の等式とtraceの巡回性を使うと、\n\\[\n\\begin{aligned}\nSS_M^{\\mathrm{PERMANOVA}}\n&=\\operatorname{tr}(\\mathbf H\\mathbf G)\\\\\n&=\\operatorname{tr}(\\mathbf H\\mathbf Y_c\\mathbf Y_c^\\mathsf T)\\\\\n&=\\boxed{\\operatorname{tr}(\\mathbf Y_c^\\mathsf T\\mathbf H\\mathbf Y_c)}\n=SS_M^{\\mathrm{RDA}}.\n\\end{aligned}\n\\]\nなお、予測行列のGram行列そのものは\\(\\mathbf H\\mathbf G\\mathbf H\\)です。そのtraceが\\(\\operatorname{tr}(\\mathbf H\\mathbf G)\\)に等しくなるのであって、行列として\\(\\mathbf H\\mathbf G\\mathbf H=\\mathbf H\\mathbf G\\)と一般に言えるわけではありません。\n\n\n全平方和と残差平方和\n\\[\nSS_T=\\operatorname{tr}(\\mathbf G)\n=\\operatorname{tr}(\\mathbf Y_c^\\mathsf T\\mathbf Y_c)\n=\\|\\mathbf Y_c\\|_F^2,\n\\]\n\\[\nSS_E=SS_T-SS_M\n=\\| (\\mathbf I_n-\\mathbf H)\\mathbf Y_c\\|_F^2.\n\\]\n従って、\n\\[\n\\boxed{R^2=\\frac{SS_M}{SS_T}},\\qquad\n\\boxed{F_{\\mathrm{pseudo}}=\n\\frac{SS_M/r}{SS_E/(n-1-r)}}\n\\]\nも一致します。veganの通常のRDAは分散尺度\\(SS/(n-1)\\)を表示しますが、分子・分母への共通の定数倍は\\(R^2\\)と\\(F\\)では相殺されます。\n\n\n逐次・周辺効果と条件付けのあるモデル\n上の証明は全体検定ですが、入れ子モデルの追加平方和は\n\\[SS_{\\mathrm{extra}}=\n\\operatorname{tr}[(\\mathbf H_{\\mathrm{full}}-\\mathbf H_{\\mathrm{reduced}})\\mathbf G]\\]\nと表せます。これに同じtraceの変形を適用できます。ただし、逐次効果の検定と周辺効果の検定は異なる縮小モデルを使います。同じ項名でも、検定対象をそろえなければ比較できません。\n共変量\\(Z\\)を条件付けて取り除く場合も、両手法の条件付け、ランク、検定に使う残差・置換方式を一致させる必要があります。全体モデルの簡単な自由度式をそのまま流用しません。RDAの軸ごとの検定も、PERMANOVAの全体検定とは異なる問いです。",
+    "crumbs": [
+      "Statistics",
+      "群集構造解析",
+      "PERMANOVAとRDA：比較と数学的同等性"
+    ]
+  },
+  {
+    "objectID": "stat/permanova-rda.html#同じpermutationならp値まで一致する",
+    "href": "stat/permanova-rda.html#同じpermutationならp値まで一致する",
+    "title": "PERMANOVAとRDA：比較と数学的同等性",
+    "section": "同じPermutationならp値まで一致する",
+    "text": "同じPermutationならp値まで一致する\n行の置換を表す行列を\\(\\mathbf P_b\\)とします。条件付けのない単純な全体検定では、応答の行を置換したときの中心化Gram行列は、\n\\[\\mathbf G_b=\n\\mathbf P_b\\mathbf G\\mathbf P_b^\\mathsf T\n=(\\mathbf P_b\\mathbf Y_c)(\\mathbf P_b\\mathbf Y_c)^\\mathsf T\\]\nです。\\(\\mathbf J\\)は行置換と可換なので、この式が成立します。各置換後にも同じ平方和の等式が成り立つため、観測値だけでなく、置換による\\(F\\)の分布全体が同じになります。\n同じ超過の数え方を使えばp値も一致します。乱数のseedを同じにするだけでは、関数内部での乱数の消費が同じとは限りません。確実な比較には、共通の置換インデックス行列を事前に生成して渡します。\nこれは数値的一致の話です。時系列や反復測定の交換可能性に反する置換を両手法で共有しても、p値が妥当になるわけではありません。",
+    "crumbs": [
+      "Statistics",
+      "群集構造解析",
+      "PERMANOVAとRDA：比較と数学的同等性"
+    ]
+  },
+  {
+    "objectID": "stat/permanova-rda.html#sec-example",
+    "href": "stat/permanova-rda.html#sec-example",
+    "title": "PERMANOVAとRDA：比較と数学的同等性",
+    "section": "4サンプルの数値例",
+    "text": "4サンプルの数値例\n\n元データと回帰\n\n\n\nサンプル\n水温 \\(x_i\\)\n種1\n種2\n\n\n\n\n1\n1\n1\n4\n\n\n2\n2\n2\n3\n\n\n3\n3\n2\n2\n\n\n4\n4\n4\n2\n\n\n\n\\[\n\\mathbf Y_c=\n\\begin{pmatrix}-1.25&1.25\\\\-0.25&0.25\\\\-0.25&-0.75\\\\1.75&-0.75\\end{pmatrix},\n\\qquad\\mathbf x_c=\n\\begin{pmatrix}-1.5\\\\-0.5\\\\0.5\\\\1.5\\end{pmatrix}.\n\\]\n\\[\n\\mathbf x_c^\\mathsf T\\mathbf x_c=5,\\qquad\n\\mathbf x_c^\\mathsf T\\mathbf Y_c=(4.5,-3.5),\\qquad\n\\widehat{\\mathbf B}=(0.9,-0.7).\n\\]\nRDAの説明平方和は、\n\\[SS_M=\\frac{4.5^2+(-3.5)^2}{5}=6.5.\\]\n\n\n距離から計算しても同じ\n\\[\n\\mathbf D^{(2)}=\n\\begin{pmatrix}0&2&5&13\\\\2&0&1&5\\\\5&1&0&4\\\\13&5&4&0\\end{pmatrix},\n\\qquad\n\\mathbf G=\\frac18\n\\begin{pmatrix}25&5&-5&-25\\\\5&1&-1&-5\\\\-5&-1&5&1\\\\-25&-5&1&29\\end{pmatrix}.\n\\]\n\\[\nSS_T=\\frac{2+5+13+1+5+4}{4}=7.5,\n\\qquad\nSS_M=\\frac{\\mathbf x_c^\\mathsf T\\mathbf G\\mathbf x_c}{5}=6.5.\n\\]\n\n\n\n同じ平方和尺度での値\nRDA\nEuclidean PERMANOVA\n\n\n\n\n全平方和 \\(SS_T\\)\n7.5\n7.5\n\n\n説明平方和 \\(SS_M\\)\n6.5\n6.5\n\n\n残差平方和 \\(SS_E\\)\n1.0\n1.0\n\n\n\\(R^2\\)\n0.86667\n0.86667\n\n\n説明・残差自由度\n1, 2\n1, 2\n\n\npseudo-\\(F\\)\n13\n13\n\n\n全24配置による正確なp値\n0.08333\n0.08333\n\n\n\n\n\n予測と残差を種空間で見る\n\n\n\n\n\n\n図 1: 同じ数値例を種1・種2の平面に描いたもの。緑の線は水温から予測された群集の軌跡、白丸は各サンプルの予測値、破線は観測値と予測値の差。破線は環境モデルへの回帰残差であり、この種空間の線への垂線とは限らない。",
+    "crumbs": [
+      "Statistics",
+      "群集構造解析",
+      "PERMANOVAとRDA：比較と数学的同等性"
+    ]
+  },
+  {
+    "objectID": "stat/permanova-rda.html#sec-permutation-example",
+    "href": "stat/permanova-rda.html#sec-permutation-example",
+    "title": "PERMANOVAとRDA：比較と数学的同等性",
+    "section": "共通の置換でp値を比較する",
+    "text": "共通の置換でp値を比較する\nこの数値例では、観測された配置を含めて\\(4!=24\\)通りの対応関係があります。観測配置以外の23通りを両手法で共通に使うと、それぞれの配置で\\(F\\)が一致します。そのうち観測値\\(F=13\\)以上になるのは1通りです。観測配置自身を加えると、\n\\[p=\\frac{1+1}{23+1}=\\frac{2}{24}=0.08333\\]\nとなり、両手法のp値も同じです。ランダム置換を使う場合も、実際に同じ対応関係を入れ替えることで、この一致を比較できます。",
+    "crumbs": [
+      "Statistics",
+      "群集構造解析",
+      "PERMANOVAとRDA：比較と数学的同等性"
+    ]
+  },
+  {
+    "objectID": "stat/permanova-rda.html#sec-distances",
+    "href": "stat/permanova-rda.html#sec-distances",
+    "title": "PERMANOVAとRDA：比較と数学的同等性",
+    "section": "Hellinger・Bray–Curtis・db-RDAの整理",
+    "text": "Hellinger・Bray–Curtis・db-RDAの整理\n\n\n\n\n\n\n\n\n前処理と距離\n対応する序列化\nPERMANOVAと一致させる条件\n\n\n\n\n元の\\(\\mathbf Y\\)のEuclidean\n種ごとの標準化を加えないRDA\n同じ\\(\\mathbf Y\\)のEuclidean距離\n\n\nHellinger変換\\(\\mathbf Z\\)のEuclidean\n同じ\\(\\mathbf Z\\)のRDA\n同じ\\(\\mathbf Z\\)のEuclidean距離\n\n\nBray–Curtis\nBray–Curtisに基づくdb-RDA\n同じ入力行列・距離分解・距離補正\n\n\n平方根距離・Lingoes等で補正した距離\n同じ補正を用いたdb-RDA\n平方根変換や加法定数もそろえる\n\n\n\nHellinger変換した行列にBray–Curtisを使うことは、Hellinger距離を使うこととは違います。通常のRDAとBray–CurtisのPERMANOVAが一致しないことは、計算の失敗ではなく、解析する幾何学が違うためです。\n\nBray–Curtisではdb-RDAと比較する\n同じ4サンプルをBray–Curtisで解析すると、次のようになります。両手法で同じ23通りの置換を使っています。\n\n\n\n統計量\nBray–Curtisのdb-RDA\nBray–CurtisのPERMANOVA\n\n\n\n\n\\(R^2\\)\n0.90343\n0.90343\n\n\npseudo-\\(F\\)\n18.71010\n18.71010\n\n\n正確なp値\n0.08333\n0.08333\n\n\n\nこの例では\\(R^2\\approx0.90343\\)、\\(F\\approx18.71010\\)です。Euclideanの値とは異なりますが、同じBray–Curtisを使う2手法同士では一致します。p値がEuclideanの例と同じになるのはこの小さな例の結果であり、距離を変えても一般にp値が不変という意味ではありません。\n\n\n非Euclidean距離と負の固有値\ndb-RDAには、負の固有値に対応する成分も含む距離分解と、正の主座標だけを使う近似があります。PERMANOVAと比較するときは、負の成分も含めて同じ距離の平方和を分解する方法を使います。通常のEuclidean分散と同じ解釈を機械的に当てはめず、固有値と距離の性質を確認します。db-RDAの解説も参照してください。\n平方根変換やLingoes・Cailliez補正を使うなら、両手法で同じ補正を用います。「負の固有値を消した」という計算上の操作だけでなく、解析する非類似度を変更したことを報告します。db-RDAの発展の背景はLegendre & Anderson (1999)を参照してください。",
+    "crumbs": [
+      "Statistics",
+      "群集構造解析",
+      "PERMANOVAとRDA：比較と数学的同等性"
+    ]
+  },
+  {
+    "objectID": "stat/permanova-rda.html#sec-species",
+    "href": "stat/permanova-rda.html#sec-species",
+    "title": "PERMANOVAとRDA：比較と数学的同等性",
+    "section": "「水温と相関する種が多いと説明力が上がる？」",
+    "text": "「水温と相関する種が多いと説明力が上がる？」\nEuclidean距離、水温1変数、切片ありの場合、種\\(j\\)の全平方和を\\(SS_j=\\|\\mathbf y_{c,j}\\|^2\\)、水温とのPearson相関を\\(\\rho_j\\)とすると、\n\\[\nSS_{M,j}=\\frac{(\\mathbf x_c^\\mathsf T\\mathbf y_{c,j})^2}\n{\\mathbf x_c^\\mathsf T\\mathbf x_c}=SS_j\\rho_j^2.\n\\]\n従って、\n\\[\\boxed{R^2=\\frac{\\sum_j SS_j\\rho_j^2}{\\sum_j SS_j}}.\\]\nこれはRDAにもEuclidean PERMANOVAにも成立します。定数の種は\\(SS_j=0\\)なので、相関係数が定義されなくても寄与は0として除きます。\n種の数だけでなく、各種が担う変動と相関の強さが重要です。正・負どちらの相関も二乗として寄与します。同じ重み・相関を持つ反応種を増やす比較なら説明率が上がる状況を作れますが、新たな種の\\(\\rho_j^2\\)が現在の\\(R^2\\)より小さければ、加えることで\\(R^2\\)は下がります。「相関する種を増やせば必ず上がる」とは言えません。\n例えば10種の分散が等しく、反応種が\\(|\\rho|=0.8\\)、残りが\\(\\rho=0\\)なら、反応種が2、5、8種のとき\\(R^2\\)はそれぞれ0.128、0.320、0.512です。一方、変動を支配する1種だけで大きな\\(R^2\\)になることもあります。\nHellinger変換後には、式を変換後の種の値に適用します。Bray–Curtisにはこの単純な相関二乗の加重平均の式を一般化できません。",
+    "crumbs": [
+      "Statistics",
+      "群集構造解析",
+      "PERMANOVAとRDA：比較と数学的同等性"
+    ]
+  },
+  {
+    "objectID": "stat/permanova-rda.html#一致しないときの確認と結果の使い分け",
+    "href": "stat/permanova-rda.html#一致しないときの確認と結果の使い分け",
+    "title": "PERMANOVAとRDA：比較と数学的同等性",
+    "section": "一致しないときの確認と結果の使い分け",
+    "text": "一致しないときの確認と結果の使い分け\n\n\n\n\n\n\n\n確認する点\n異なると何が変わるか\n\n\n\n\n応答の変換・種ごとの標準化・欠測の除去・行順\nデータと幾何学\n\n\nEuclideanとBray–Curtis、距離の平方根変換・加法補正\n距離と平方和\n\n\n説明式、交互作用、共変量による条件付け、共線性\n予測部分空間と自由度\n\n\n全体・逐次・周辺効果・軸ごとの検定\n検定する帰無仮説\n\n\n同じPermutation行列か、同じ残差置換モデルか\n置換分布とp値\n\n\n平方和か、\\(SS/(n-1)\\)のinertiaか\n表示尺度。\\(R^2\\)と\\(F\\)は共通尺度因子に不変\n\n\n生の\\(R^2\\)か、調整済み\\(R^2\\)か\n自由度補正の有無\n\n\n\n同じEuclidean解析なら、両手法は同じ内積構造に基づいて平方和を分解しています。そのため、PERMANOVAの表で全体の効果量と検定を示し、RDAの図でその説明変動の方向を示せます。手法間の一致を「頑健性の独立な確認」と書かず、同じモデルを相補的に表示したと説明します。\n時系列の季節性、処理の割付単位、群内分散の不均一、共線性、因果と相関の区別は、手法を選び直すだけでは解決しません。図とp値を出す前に、PERMANOVAの置換設計とRDAの解釈に立ち戻ります。",
+    "crumbs": [
+      "Statistics",
+      "群集構造解析",
+      "PERMANOVAとRDA：比較と数学的同等性"
+    ]
+  },
+  {
+    "objectID": "stat/permanova-rda.html#参考文献と関連ページ",
+    "href": "stat/permanova-rda.html#参考文献と関連ページ",
+    "title": "PERMANOVAとRDA：比較と数学的同等性",
+    "section": "参考文献と関連ページ",
+    "text": "参考文献と関連ページ\n\nPERMANOVAの詳しい解説 · RDAの詳しい解説 · 統計の入口\nGower, J. C. (1966). Some distance properties of latent root and vector methods used in multivariate analysis. Biometrika, 53, 325–338. DOI\nAnderson, M. J. (2001). A new method for non-parametric multivariate analysis of variance. Austral Ecology, 26, 32–46. DOI\nMcArdle, B. H. & Anderson, M. J. (2001). Fitting multivariate models to community data: a comment on distance-based redundancy analysis. Ecology, 82, 290–297. DOI\nLegendre, P. & Anderson, M. J. (1999). Distance-based redundancy analysis: testing multispecies responses in multifactorial ecological experiments. Ecological Monographs, 69, 1–24. DOI\nLegendre, P. & Gallagher, E. D. (2001). Ecologically meaningful transformations for ordination of species data. Oecologia, 129, 271–280. DOI\n実装の参考資料：PERMANOVA、RDA、置換検定、db-RDA。",
+    "crumbs": [
+      "Statistics",
+      "群集構造解析",
+      "PERMANOVAとRDA：比較と数学的同等性"
+    ]
+  },
+  {
+    "objectID": "stat/index.html",
+    "href": "stat/index.html",
+    "title": "統計・群集構造解析",
+    "section": "",
+    "text": "群集データと環境の関係や、群集全体の時間変動を、検定・序列化・数式の視点から学ぶためのノートです。各解説の作成者はChatGPTです。",
+    "crumbs": [
+      "Statistics",
+      "統計・群集構造解析"
+    ]
+  },
+  {
+    "objectID": "stat/index.html#群集構造と環境を調べる",
+    "href": "stat/index.html#群集構造と環境を調べる",
+    "title": "統計・群集構造解析",
+    "section": "群集構造と環境を調べる",
+    "text": "群集構造と環境を調べる\n\n\n\nページ\n学べること\nおもな問い\n\n\n\n\nPERMANOVA：距離に基づく検定\n連続環境変数、距離の平方和、pseudo-\\(F\\)、置換設計\n水温と群集構造に関連があるか？\n\n\nRDA：回帰と序列化\n多変量回帰、射影、SVD、バイプロット、Hellinger変換\n環境で説明される群集変動は、どの方向か？\n\n\nPERMANOVAとRDAの比較・数学的同等性\nGower二重中心化、同等性の証明、数値例、共通Permutationでのp値の比較\nEuclidean距離なら、なぜ同じ検定結果になるのか？\n\n\n\nはじめて学ぶ場合はPERMANOVA、RDA、比較の順に読むと、直感から数式へ進めます。検定の一致だけを確認したい場合は、比較ページの数値例とp値の比較から読めます。\n\n\n\n\n\n\n3ページをつなぐ要点\n\n\n\n同じ応答行列に基づくEuclidean距離、同じ説明モデル、同じ検定対象・置換方式を使うと、PERMANOVAとRDAの全体検定は同じ平方和の分解に基づきます。RDAは、さらに説明された変動を序列化軸として可視化します。",
+    "crumbs": [
+      "Statistics",
+      "統計・群集構造解析"
+    ]
+  },
+  {
+    "objectID": "stat/index.html#群集の時間変動を分解する",
+    "href": "stat/index.html#群集の時間変動を分解する",
+    "title": "統計・群集構造解析",
+    "section": "群集の時間変動を分解する",
+    "text": "群集の時間変動を分解する\n\n\n\nページ\n学べること\nおもな問い\n\n\n\n\nCVの分解と群間の増幅・相殺\n5つの分解方法、共同変動指数、群内・群間の共分散、オイラー分解\n各種・各群は群集全体の変動をどれだけ増幅・相殺しているか？",
+    "crumbs": [
+      "Statistics",
+      "統計・群集構造解析"
+    ]
+  },
+  {
+    "objectID": "stat/index.html#既存のメモ",
+    "href": "stat/index.html#既存のメモ",
+    "title": "統計・群集構造解析",
+    "section": "既存のメモ",
+    "text": "既存のメモ\n\n一般化線形モデル\nLifemap",
+    "crumbs": [
+      "Statistics",
+      "統計・群集構造解析"
+    ]
   }
 ]

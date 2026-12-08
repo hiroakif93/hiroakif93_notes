@@ -1,0 +1,231 @@
+---
+title: "RDA：多変量回帰から群集の序列化へ"
+subtitle: "環境で説明された変動を、射影とSVDで読み解く"
+author: "ChatGPT"
+date: 2026-11-20
+date-format: "YYYY年M月D日"
+lang: ja
+format: html
+---
+
+**作成者：ChatGPT** · [統計の入口](index.qmd) · [PERMANOVA](permanova.qmd) · [比較・数学的同等性](permanova-rda.qmd)
+
+## RDAは何を可視化するのか
+
+RDA（redundancy analysis、冗長性分析）は、**群集データのうち、指定した環境変数で線形に説明できる変動を取り出し、その大きな方向から順に図にする方法**です。
+
+発想は「各種を環境変数に重回帰する」「その予測値の行列をPCAする」という2段階です。多変量回帰は環境との関係を取り出し、PCAに相当する特異値分解（SVD）はそれを少数の軸に整理します。veganでの仕様は[rda公式ヘルプ](https://vegandevs.github.io/vegan/reference/cca.html)で確認できます。
+
+| 方法 | 取り出す変動 | 典型的な目的 |
+|:--|:--|:--|
+| PCA | 応答データ全体の大きな変動 | 環境を指定せず群集パターンを見る |
+| RDA | 指定した環境で説明される変動 | 環境に対応する群集の変化方向を見る |
+| PERMANOVA | 距離で定義した変動をモデルで分解 | 関連の効果量と置換検定を示す |
+
+::: {.callout-note title="RDAの図と検定は異なる役割"}
+図は、モデルが説明する変動の方向を示します。環境との関連が置換の下で有意かどうかは、別に置換検定で調べます。同じデータ・Euclidean距離・モデル・置換方式なら、その全体検定はPERMANOVAと一致します。[証明と数値例](permanova-rda.qmd)を参照してください。
+:::
+
+## データと中心化
+
+群集行列を$\mathbf Y\in\mathbb R^{n\times s}$、切片以外のモデル行列を$\mathbf X\in\mathbb R^{n\times k}$とします。行は同じ$n$サンプル、応答の列は$s$種、モデル行列の列は連続変数や因子のコントラストです。
+
+$$
+\mathbf J=\mathbf I_n-\frac1n\mathbf1\mathbf1^\mathsf T,
+\qquad \mathbf Y_c=\mathbf J\mathbf Y,
+\qquad \mathbf X_c=\mathbf J\mathbf X.
+$$
+
+中心化は列平均を引く操作です。切片は平均群集を表し、RDAでは平均からの変動を分解します。ここからの基本式は、切片あり、条件付けする共変量なし、観測への等しい重み、応答列の標準化なしを仮定します。
+
+水温が1変数なら$\mathbf X_c$は中心化した水温の1列です。処理区などの因子は複数の列に展開されます。水温を℃から別の単位に線形変換してもモデルの部分空間は同じなので、理論上、予測値と全体の$R^2$は変わりません。一方、応答の種ごとの標準化は群集変動への重みを変えます。
+
+## 第1段階：多変量回帰で説明される部分を求める
+
+### 最小二乗回帰
+
+$$
+\mathbf Y_c=\mathbf X_c\mathbf B+\mathbf E.
+$$
+
+係数行列$\mathbf B$は$k\times s$です。各種の回帰を横に並べたものと考えられます。$\mathbf X_c$の列が一次独立なら、最小二乗解は、
+
+$$
+\widehat{\mathbf B}=
+(\mathbf X_c^\mathsf T\mathbf X_c)^{-1}
+\mathbf X_c^\mathsf T\mathbf Y_c.
+$$
+
+ここで$\mathbf X_c$の列空間への直交射影を
+
+$$
+\boxed{\mathbf H=
+\mathbf X_c(\mathbf X_c^\mathsf T\mathbf X_c)^{-1}
+\mathbf X_c^\mathsf T}
+$$
+
+とおくと、
+
+$$
+\widehat{\mathbf Y}_c=\mathbf H\mathbf Y_c,\qquad
+\mathbf E=(\mathbf I_n-\mathbf H)\mathbf Y_c.
+$$
+
+$\mathbf H$は$s\times s$の種の関係行列ではなく、**$n\times n$のサンプルに作用する行列**です。各種の$n$観測を、環境モデルで表せるベクトルへ射影します。実装では不安定な逆行列の直接計算を避け、QR分解などを使います。共線性がある場合にも予測部分空間は定まりますが、個々の係数は一意とは限りません。
+
+### 平方和の直交分解
+
+$\mathbf H^\mathsf T=\mathbf H$、$\mathbf H^2=\mathbf H$なので、予測部分と残差は直交します。Frobeniusノルム$\|\cdot\|_F$は全要素の二乗和の平方根です。
+
+$$
+\underbrace{\|\mathbf Y_c\|_F^2}_{SS_T}
+=\underbrace{\|\widehat{\mathbf Y}_c\|_F^2}_{SS_M}
++\underbrace{\|\mathbf E\|_F^2}_{SS_E},
+$$
+
+$$
+\boxed{SS_M=
+\operatorname{tr}(\mathbf Y_c^\mathsf T\mathbf H\mathbf Y_c)}.
+$$
+
+この最後の式が[PERMANOVAの$\operatorname{tr}(\mathbf H\mathbf G)$](permanova.qmd#sec-gower)とつながります。
+
+## 第2段階：SVDでRDA軸を求める {#sec-svd}
+
+予測行列を特異値分解します。
+
+$$
+\widehat{\mathbf Y}_c=\mathbf U\boldsymbol\Sigma\mathbf V^\mathsf T,
+\qquad \mathbf U^\mathsf T\mathbf U=\mathbf I,
+\qquad \mathbf V^\mathsf T\mathbf V=\mathbf I.
+$$
+
+$\boldsymbol\Sigma=\operatorname{diag}(\sigma_1,\ldots,\sigma_q)$、$\sigma_1\ge\cdots\ge\sigma_q>0$とします。$q$は予測行列のランクで、
+
+$$q\le\min\{\operatorname{rank}(\mathbf X_c),s,n-1\}$$
+
+です。第$a$軸の種方向は$\mathbf v_a$、その方向への予測サンプル座標は$\sigma_a\mathbf u_a$です。第1軸は予測行列の変動を最大に捉える方向、第2軸は第1軸と直交する中で次に大きい方向です。
+
+$$
+SS_M=\sum_{a=1}^q\sigma_a^2,
+\qquad \lambda_a=\frac{\sigma_a^2}{n-1}.
+$$
+
+通常の共分散型RDAでは$\lambda_a$が固有値です。veganのRDAのinertia（慣性）は、このように平方和を$n-1$で割った尺度です。PERMANOVAの平方和と直接比較するときは、同じ尺度にそろえます。
+
+### 軸の寄与率には分母が2種類ある
+
+$$
+\text{説明部分内の寄与率}=\frac{\sigma_a^2}{SS_M},\qquad
+\text{全変動に対する寄与率}=\frac{\sigma_a^2}{SS_T}.
+$$
+
+例えばモデルが全変動の40%を説明し、RDA1が説明部分の75%を表すなら、RDA1は全変動の30%を表します。図に「75%」と書くなら、分母が説明部分であることを明記します。環境1変数の線形モデルでは制約軸は最大1本です。残差のPC軸をRDA2と読み替えてはいけません。
+
+## 手計算できる例
+
+比較ページと共通の人工例を使います。
+
+$$
+\mathbf Y=\begin{pmatrix}1&4\\2&3\\2&2\\4&2\end{pmatrix},
+\qquad\mathbf x=\begin{pmatrix}1\\2\\3\\4\end{pmatrix}.
+$$
+
+種平均は$(2.25,2.75)$、$\mathbf x_c=(-1.5,-0.5,0.5,1.5)^\mathsf T$です。
+
+$$
+\mathbf x_c^\mathsf T\mathbf x_c=5,\quad
+\mathbf x_c^\mathsf T\mathbf Y_c=(4.5,-3.5),\quad
+\widehat{\mathbf B}=(0.9,-0.7).
+$$
+
+元の尺度の回帰式は$\widehat Y_{i1}=0.9x_i$、$\widehat Y_{i2}=4.5-0.7x_i$です。水温の増加に沿って種1は増え、種2は減ります。
+
+$$
+\widehat{\mathbf Y}_c=
+\begin{pmatrix}-1.35&1.05\\-0.45&0.35\\0.45&-0.35\\1.35&-1.05\end{pmatrix},
+\qquad SS_M=6.5.
+$$
+
+予測値はすべて1本の直線上にあり、RDA軸は1本です。その特異値は$\sqrt{6.5}$、種方向の単位ベクトルの1つは$(0.9,-0.7)^\mathsf T/\sqrt{1.3}$です。軸の符号は反転しても同じ解です。
+
+## 群集データの前処理：Hellinger変換 {#sec-hellinger}
+
+生の存在量をそのまま使うRDAは、変動の大きい種や総存在量の差に強く影響されます。相対組成を重視する場合には、目的に応じてHellinger変換を検討できます。
+
+$$
+Z_{ij}=\sqrt{\frac{Y_{ij}}{\sum_{k=1}^sY_{ik}}}.
+$$
+
+これは「サンプルごとに相対存在量にする」「平方根を取る」の2段階です。変換後の$\mathbf Z$でRDAを行うと、Hellinger距離に基づく解析になります。この距離には、定義によって定数$1/\sqrt2$を付ける流儀もあります。全距離への共通の定数倍は$R^2$やpseudo-$F$を変えません。
+
+全ゼロ行では式の分母が0になります。解析前に検出し、そのサンプルが空の群集なのか欠測・失敗なのかを確認して扱いを決めます。Hellinger変換は総存在量の情報を取り除き、組成を解析する選択です。単なる数値安定化ではありません。[Legendre & Gallagher (2001)](https://doi.org/10.1007/s004420100716)と[decostand公式ヘルプ](https://vegandevs.github.io/vegan/reference/decostand.html)を参照してください。
+
+種ごとに分散をそろえる標準化は、Hellinger変換とは別の操作です。変換の後に標準化を加えると、さらに応答の幾何学が変わります。RDAと比較するPERMANOVAにも、同じ前処理を施した行列のEuclidean距離を使う必要があります。
+
+## 序列化図の例 {#sec-ordination}
+
+砂丘植生の20サンプルを例に、Hellinger変換した種組成と環境の関係を示します。土壌A1層の厚さを連続変数、管理区分を因子として用います。植生データはveganの付属データに基づきます。
+
+全体検定とは別に、項ごとの逐次検定・周辺検定、軸ごとの検定もできます。目的に合うものを事前に選びます。[置換検定の解説](https://vegandevs.github.io/vegan/reference/anova.cca.html)に検定対象と置換方式が整理されています。
+
+### 予測サンプルの配置を描く
+
+以下では予測されたサンプル（LC scores）を示します。生のサンプル座標とは異なり、環境で説明された成分だけの配置です。
+
+![Hellinger変換後の砂丘植生のRDA。点は環境から予測されたサンプル座標（LC）、色は管理区分、矢印は連続環境変数A1、文字は管理区分の重心。最初の2制約軸を表示し、サンプル間の距離を重視する規格化を用いた。](figures/rda-ordination.svg){#fig-rda-ordination width=100% fig-alt="環境から予測された20サンプルをRDA1とRDA2に配置した図。管理区分ごとの色分けと重心、土壌A1層の厚さの矢印を示す。"}
+
+### 図を読むときの区別
+
+| 要素 | 読み方 | 限界 |
+|:--|:--|:--|
+| サンプル点 | 似た座標は、表示された軸上で似た説明成分を持つ | 2軸に捨てた変動と残差がある |
+| 環境矢印 | その変数が増える方向の目安 | 長さはスコアの規格化にも依存し、p値や因果効果を示さない |
+| 因子の重心 | 各水準に対応する位置 | 因子を連続勾配の矢印のように解釈しない |
+| 種スコア | 種が序列化軸のどの方向に対応するか | 大きな種別の効果や有意性を単独で証明しない |
+
+スコアの規格化には、サンプル間の距離を重視するものと、種側の関係を読み取ることを重視するものがあります。軸数と規格化によって近似の意味が変わるため、種とサンプルの点同士の単純な距離を存在量と同一視せず、軸の表す割合とスコアの定義を確認します。
+
+観測した応答から得るサンプルスコア（WA scores）と、環境の線形結合による予測サンプルスコア（LC scores）は異なります。最初に、どちらを図示したかを記録します。スコアの定義は[序列化スコアの解説](https://vegandevs.github.io/vegan/reference/cca.object.html)も参照してください。
+
+## $R^2$、調整済み$R^2$、partial RDA
+
+### 説明率と過剰適合
+
+$$
+R^2=\frac{SS_M}{SS_T},\qquad
+R_{\mathrm{adj}}^2=1-(1-R^2)\frac{n-1}{n-1-r}.
+$$
+
+これは通常の、条件付けを伴わないRDAでの式です。説明変数を増やすと標本内の$R^2$は下がりませんが、調整済み$R^2$は自由度を考慮し、負になることもあります。予測性能の保証ではなく、検証データに対する予測とは区別します。
+
+### 共変量を取り除くpartial RDA
+
+例えば地点間の平均差を取り除き、水温との地点内の関連を調べる場合、地点を共変量として条件付けるpartial RDAを用います。
+
+中心化した共変量の列空間への射影を$\mathbf H_Z$、$\mathbf M_Z=\mathbf I-\mathbf H_Z$とおくと、応答と説明変数の両方から共変量の成分を取り除きます。
+
+$$\mathbf Y_*=\mathbf M_Z\mathbf Y_c,\qquad
+\mathbf X_*=\mathbf M_Z\mathbf X_c.$$
+
+この$\mathbf Y_*$を$\mathbf X_*$に回帰します。地点の平均差を共変量で除く操作と、置換を地点内に制限する操作は役割が異なります。条件付けだけで自己相関や反復測定の依存がなくなるとは限りません。自由度、置換対象、$R^2$の分母も、通常の全体モデルと区別して記載します。
+
+## Bray–Curtisを使うならdb-RDA
+
+通常のRDAは、解析に使った応答行列のEuclidean幾何に基づきます。Bray–Curtis距離での序列化・モデル検定が目的なら、distance-based RDA（db-RDA）を使います。
+
+非Euclidean距離のGower中心化行列には、負の固有値が生じることがあります。負の成分も含む距離分解と、正の主座標だけを用いる近似では、結果が同じとは限りません。PERMANOVAとの同等性を比較する際は、同じ距離分解を用います。平方根変換やLingoes補正を使う場合も、両手法の設定をそろえます。補正後は解析対象の距離が変わります。[db-RDAの解説](https://vegandevs.github.io/vegan/reference/dbrda.html)を参照してください。
+
+## 解釈と報告
+
+RDAの線形性は、前処理した応答とモデル行列の間の線形性です。Hellinger変換や多項式を使えば、元の存在量と水温の直線関係を仮定しているわけではありません。それでも、応答曲線の取り違え、共線性、外れ値、季節性・空間構造による交絡を検討する必要があります。
+
+結果には、応答の前処理、説明式、条件付け、応答列の標準化の有無、全体の$R^2$と調整済み$R^2$、置換の設計・回数・p値、図のスコアの種類・規格化・軸寄与率の分母を記載します。軸の見やすい分離だけで関連や因果を判断しません。
+
+## 次に読む・参考文献
+
+- [PERMANOVA：距離の平方和と置換検定](permanova.qmd)
+- [比較・数学的同等性：RDAとPERMANOVAの検定が一致する条件](permanova-rda.qmd)
+- Legendre, P. & Gallagher, E. D. (2001). *Ecologically meaningful transformations for ordination of species data*. Oecologia, 129, 271–280. [DOI](https://doi.org/10.1007/s004420100716)
+- Legendre, P. & Anderson, M. J. (1999). *Distance-based redundancy analysis: testing multispecies responses in multifactorial ecological experiments*. Ecological Monographs, 69, 1–24. [DOI](https://doi.org/10.1890/0012-9615%281999%29069%5B0001%3ADBRATM%5D2.0.CO%3B2)
+- 実装の参考資料：[RDA](https://vegandevs.github.io/vegan/reference/cca.html)、[置換検定](https://vegandevs.github.io/vegan/reference/anova.cca.html)、[序列化図とスコア](https://vegandevs.github.io/vegan/reference/plot.cca.html)、[調整済み説明率](https://vegandevs.github.io/vegan/reference/RsquareAdj.html)、[db-RDA](https://vegandevs.github.io/vegan/reference/dbrda.html)。
